@@ -176,6 +176,9 @@ def run_training(args: argparse.Namespace) -> dict[str, Any]:
     os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
     import torch
     import torch.nn.functional as F
+    from training.eval_hf_backend import disable_incompatible_torchao
+
+    disable_incompatible_torchao()
     from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
     from torch.utils.data import Dataset
     from transformers import AutoModelForCausalLM, AutoTokenizer, Trainer, TrainingArguments, set_seed

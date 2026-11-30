@@ -524,3 +524,26 @@ def test_benchmark_runner_and_hf_backend_contract_on_cpu(tmp_path: Path) -> None
     # On noisy_oracle with max_semantic_retries=2, semantic retry recovers errors so final F1 >= first-pass F1
     noisy_id = by_label["noisy_retry"]["suites"]["synth_id_hard"]
     assert noisy_id["metrics"]["value_f1"]["value"] >= noisy_id["first_pass"]["first_pass_value_f1"]["value"]
+
+
+def test_disable_incompatible_torchao_patches_peft_dispatch() -> None:
+    """Verify Colab's preinstalled incompatible `torchao` (<0.16) is cleanly neutralized."""
+    from types import SimpleNamespace
+    from training.eval_hf_backend import disable_incompatible_torchao
+
+    def _raising_torchao() -> bool:
+        raise ImportError("Found an incompatible version of torchao. Found version 0.10.0")
+
+    fake_utils = SimpleNamespace(is_torchao_available=_raising_torchao)
+    fake_lora_ao = SimpleNamespace(is_torchao_available=_raising_torchao)
+    modules = {
+        "peft.import_utils": fake_utils,
+        "peft.tuners.lora.torchao": fake_lora_ao,
+    }
+
+    assert disable_incompatible_torchao(_import_module=lambda name: modules[name]) is True
+    assert fake_utils.is_torchao_available() is False
+    assert fake_lora_ao.is_torchao_available() is False
+    # Idempotent on subsequent calls
+    assert disable_incompatible_torchao(_import_module=lambda name: modules[name]) is False
+

@@ -32,6 +32,38 @@ def _slugify(text: str, max_len: int = 80) -> str:
     return (cleaned or "hf-model")[:max_len]
 
 
+def disable_incompatible_torchao(*, _import_module: Any = None) -> bool:
+    """Guard against PEFT raising ImportError when Colab preinstalls old `torchao` (<0.16)."""
+    import importlib
+
+    loader = _import_module or importlib.import_module
+    try:
+        peft_import_utils = loader("peft.import_utils")
+    except ImportError:
+        return False
+
+    check_fn = getattr(peft_import_utils, "is_torchao_available", None)
+    if not callable(check_fn):
+        return False
+    try:
+        check_fn()
+        return False
+    except ImportError:
+        pass
+
+    def _not_available() -> bool:
+        return False
+
+    setattr(peft_import_utils, "is_torchao_available", _not_available)
+    try:
+        peft_lora_torchao = loader("peft.tuners.lora.torchao")
+        if hasattr(peft_lora_torchao, "is_torchao_available"):
+            setattr(peft_lora_torchao, "is_torchao_available", _not_available)
+    except ImportError:
+        pass
+    return True
+
+
 class TransformersExtractionBackend:
     """Satisfies `citecell.interfaces.ExtractionBackend` via local/Colab GPU `model.generate`.
 
@@ -135,6 +167,7 @@ class TransformersExtractionBackend:
             model.to("cuda")
 
         if self.adapter_path is not None:
+            disable_incompatible_torchao()
             from peft import PeftModel
 
             model = PeftModel.from_pretrained(model, str(self.adapter_path))
@@ -247,4 +280,4 @@ class TransformersExtractionBackend:
             pass
 
 
-__all__ = ["TransformersExtractionBackend"]
+__all__ = ["TransformersExtractionBackend", "disable_incompatible_torchao"]
