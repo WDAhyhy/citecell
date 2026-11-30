@@ -95,8 +95,11 @@ def _load_sections(path: Path) -> dict[str, str]:
 # ---------------------------------------------------------------------------
 
 
+_CLEAN_TRANS = str.maketrans(dict.fromkeys("\r\n\t\v\f\x1c\x1d\x1e\x85\u2028\u2029", " "))
+
+
 def _clean(text: str) -> str:
-    return text.replace("\r", " ").replace("\n", " ").replace("\t", " ")
+    return text.translate(_CLEAN_TRANS)
 
 
 def _col_letter(index0: int) -> str:
@@ -133,8 +136,8 @@ def render_block_line(block: Block, table_style: str = "cell_lines") -> str:
             head = _join_nonempty(
                 [
                     f"{block.block_id}{_hidden(block)}",
-                    " / ".join(block.table.column_headers),
-                    " / ".join(block.table.row_headers),
+                    " / ".join(_clean(h) for h in block.table.column_headers),
+                    " / ".join(_clean(h) for h in block.table.row_headers),
                 ]
             )
             return f"[{head}] {text}".rstrip()
@@ -153,14 +156,14 @@ def _render_table_rows(run: Sequence[Block], doc: ParsedDocument) -> list[str]:
     if m and doc.info.sheet_names:
         idx = int(m.group(1)) - 1
         if 0 <= idx < len(doc.info.sheet_names):
-            title = f"「{doc.info.sheet_names[idx]}」"
+            title = f"「{_clean(doc.info.sheet_names[idx])}」"
 
     col_headers: dict[str, str] = {}
     for cell in run:
         assert cell.table is not None
         letter = _cell_letter(cell)
         if letter not in col_headers and cell.table.column_headers:
-            col_headers[letter] = " / ".join(cell.table.column_headers)
+            col_headers[letter] = " / ".join(_clean(h) for h in cell.table.column_headers)
     header = f"表 {table_id}{title}"
     if col_headers:
         header += " 列: " + " | ".join(f"{k}={v}" for k, v in col_headers.items())
