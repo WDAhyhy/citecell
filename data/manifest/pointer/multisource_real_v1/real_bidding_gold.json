@@ -1,0 +1,6381 @@
+[
+  {
+    "doc_sha256": "65b4eeeb0301782892e72562cb5382c630ae535584c32c7d797d73f88b6c97d6",
+    "format": "pdf",
+    "source": "pointer",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-11-20/1225679531.PDF",
+    "license_note": "Public disclosure from static.cninfo.com.cn; pointer + SHA-256 + annotation only, raw file never redistributed.",
+    "generator": null,
+    "keyset_name": "bidding_award_v1",
+    "keyset_version": "1",
+    "records": [
+      {
+        "key": "项目编号",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo"
+        ]
+      },
+      {
+        "key": "招标人",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "中车物流有限公司"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 362.159,
+                  "y0": 289.537,
+                  "x1": 458.159,
+                  "y1": 301.537
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "中车物流有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 362.159,
+                  "y0": 289.537,
+                  "x1": 410.159,
+                  "y1": 301.537
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "中车物流"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 113.64,
+                  "y0": 312.937,
+                  "x1": 161.64,
+                  "y1": 324.937
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "中车物流"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 68.759,
+                  "y0": 434.145,
+                  "x1": 110.648,
+                  "y1": 444.595
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "中车物流"
+          }
+        ],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 206.28,
+                  "y0": 418.545,
+                  "x1": 353.165,
+                  "y1": 428.995
+                },
+                {
+                  "x0": 208.44,
+                  "y0": 434.145,
+                  "x1": 229.33,
+                  "y1": 444.595
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "中车青岛四方机车车辆股份有限\n公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 201.24,
+                  "y0": 142.637,
+                  "x1": 393.826,
+                  "y1": 158.587
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "浙江永贵电器股份有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 114.0,
+                  "y0": 266.137,
+                  "x1": 258.0,
+                  "y1": 278.137
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "浙江永贵电器股份有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 325.32,
+                  "y0": 171.337,
+                  "x1": 469.32,
+                  "y1": 183.337
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "浙江永贵电器股份有限公司"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=cninfo"
+        ]
+      },
+      {
+        "key": "中标人",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "江苏永贵新能源科技有限公司"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 433.32,
+                  "y0": 266.137,
+                  "x1": 505.32,
+                  "y1": 278.137
+                },
+                {
+                  "x0": 90.0,
+                  "y0": 289.537,
+                  "x1": 174.0,
+                  "y1": 301.537
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "江苏永贵新能源科技有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 433.32,
+                  "y0": 266.137,
+                  "x1": 481.32,
+                  "y1": 278.137
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "江苏永贵"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 244.08,
+                  "y0": 289.537,
+                  "x1": 292.08,
+                  "y1": 301.537
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "江苏永贵"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 140.64,
+                  "y0": 434.145,
+                  "x1": 182.529,
+                  "y1": 444.595
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "江苏永贵"
+          }
+        ],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 201.24,
+                  "y0": 142.637,
+                  "x1": 393.826,
+                  "y1": 158.587
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "浙江永贵电器股份有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 114.0,
+                  "y0": 266.137,
+                  "x1": 258.0,
+                  "y1": 278.137
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "浙江永贵电器股份有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 325.32,
+                  "y0": 171.337,
+                  "x1": 469.32,
+                  "y1": 183.337
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "浙江永贵电器股份有限公司"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=cninfo"
+        ]
+      },
+      {
+        "key": "中标金额",
+        "expected": "present",
+        "value": {
+          "type": "money",
+          "amount": "32770000.00",
+          "currency": "CNY"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 367.8,
+                  "y0": 312.937,
+                  "x1": 451.8,
+                  "y1": 326.762
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "32,770,000.00元"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 254.52,
+                  "y0": 530.978,
+                  "x1": 338.52,
+                  "y1": 544.922
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "32,770,000.00元"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 367.8,
+                  "y0": 314.762,
+                  "x1": 436.68,
+                  "y1": 326.762
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "32,770,000.00"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 453.84,
+                  "y0": 435.838,
+                  "x1": 514.141,
+                  "y1": 446.288
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "32,770,000.00"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 453.84,
+                  "y0": 470.998,
+                  "x1": 514.141,
+                  "y1": 481.448
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "32,770,000.00"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 254.52,
+                  "y0": 532.922,
+                  "x1": 323.4,
+                  "y1": 544.922
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "32,770,000.00"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo"
+        ]
+      },
+      {
+        "key": "中标日期",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 406.8,
+                  "y0": 194.737,
+                  "x1": 505.319,
+                  "y1": 208.681
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2026 年 11 月 20 日"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "announcement_date_distractor"
+        ]
+      },
+      {
+        "key": "履约保证金比例",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo"
+        ]
+      },
+      {
+        "key": "工期要求",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo"
+        ]
+      },
+      {
+        "key": "评标办法",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo"
+        ]
+      },
+      {
+        "key": "联合体形式",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo"
+        ]
+      }
+    ]
+  },
+  {
+    "doc_sha256": "f37a01362dd90b883096552dc6b9ebdd2a1ce0b338562305acce5a496db0b3e7",
+    "format": "pdf",
+    "source": "pointer",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-11-19/1225679626.PDF",
+    "license_note": "Public disclosure from static.cninfo.com.cn; pointer + SHA-256 + annotation only, raw file never redistributed.",
+    "generator": null,
+    "keyset_name": "bidding_award_v1",
+    "keyset_version": "1",
+    "records": [
+      {
+        "key": "项目编号",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "2026BFFGZ51274"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 210.0,
+                  "y0": 598.658,
+                  "x1": 293.88,
+                  "y1": 610.658
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2026BFFGZ51274"
+          }
+        ],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 457.32,
+                  "y0": 42.818,
+                  "x1": 505.199,
+                  "y1": 54.818
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2026-052"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=cninfo"
+        ]
+      },
+      {
+        "key": "招标人",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "合肥水务集团有限公司"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 186.0,
+                  "y0": 341.858,
+                  "x1": 306.0,
+                  "y1": 353.858
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "合肥水务集团有限公司"
+          }
+        ],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 322.2,
+                  "y0": 225.098,
+                  "x1": 505.317,
+                  "y1": 237.098
+                },
+                {
+                  "x0": 90.0,
+                  "y0": 248.498,
+                  "x1": 126.239,
+                  "y1": 260.498
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "安徽公共资源交易集团项目管理有\n限公司"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=cninfo"
+        ]
+      },
+      {
+        "key": "中标人",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "中建安装集团有限公司和中节能国祯工程有限公司联合体"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 186.0,
+                  "y0": 621.937,
+                  "x1": 476.394,
+                  "y1": 633.937
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "中建安装集团有限公司和中节能国祯工程有限公司联合体"
+          }
+        ],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 177.12,
+                  "y0": 87.797,
+                  "x1": 417.945,
+                  "y1": 103.747
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "中节能国祯环保科技股份有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 149.64,
+                  "y0": 201.818,
+                  "x1": 322.675,
+                  "y1": 213.818
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "中节能国祯环保科技股份有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 289.32,
+                  "y0": 420.937,
+                  "x1": 469.32,
+                  "y1": 432.937
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "中节能国祯环保科技股份有限公司"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=cninfo"
+        ]
+      },
+      {
+        "key": "中标金额",
+        "expected": "present",
+        "value": {
+          "type": "money",
+          "amount": "396232293.71",
+          "currency": "CNY"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 186.0,
+                  "y0": 645.337,
+                  "x1": 282.0,
+                  "y1": 657.337
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "396,232,293.71元"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo"
+        ]
+      },
+      {
+        "key": "中标日期",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 352.32,
+                  "y0": 444.937,
+                  "x1": 451.32,
+                  "y1": 456.937
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2026 年 11 月 19 日"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "announcement_date_distractor"
+        ]
+      },
+      {
+        "key": "履约保证金比例",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 438.0,
+                  "y0": 505.297,
+                  "x1": 455.88,
+                  "y1": 517.297
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "70%"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 438.0,
+                  "y0": 528.578,
+                  "x1": 455.88,
+                  "y1": 540.578
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "30%"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "consortium_share_distractor"
+        ]
+      },
+      {
+        "key": "工期要求",
+        "expected": "present",
+        "value": {
+          "type": "number",
+          "value": "730",
+          "unit": "天"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 186.0,
+                  "y0": 458.618,
+                  "x1": 240.0,
+                  "y1": 470.618
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "730日历天"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo"
+        ]
+      },
+      {
+        "key": "评标办法",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo"
+        ]
+      },
+      {
+        "key": "联合体形式",
+        "expected": "present",
+        "value": {
+          "type": "boolean",
+          "value": true
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 161.4,
+                  "y0": 271.778,
+                  "x1": 220.318,
+                  "y1": 283.778
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "联合体中标"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo"
+        ]
+      }
+    ]
+  },
+  {
+    "doc_sha256": "26ecbfcb92f3875e7a90d1fa6e374fb45151837063cf238f7b6c325c2834b6d0",
+    "format": "pdf",
+    "source": "pointer",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-11-19/1225679407.PDF",
+    "license_note": "Public disclosure from static.cninfo.com.cn; pointer + SHA-256 + annotation only, raw file never redistributed.",
+    "generator": null,
+    "keyset_name": "bidding_award_v1",
+    "keyset_version": "1",
+    "records": [
+      {
+        "key": "项目编号",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "E3702002313500096001003"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 208.2,
+                  "y0": 65.704,
+                  "x1": 367.973,
+                  "y1": 79.754
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "E3702002313500096001003"
+          }
+        ],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 467.64,
+                  "y0": 65.704,
+                  "x1": 523.624,
+                  "y1": 79.754
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2026-088"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=cninfo"
+        ]
+      },
+      {
+        "key": "招标人",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "平度市自然资源局"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 208.198,
+                  "y0": 112.504,
+                  "x1": 319.565,
+                  "y1": 126.554
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "平度市自然资源局"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo"
+        ]
+      },
+      {
+        "key": "中标人",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "青岛冠中生态股份有限公司"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 213.6,
+                  "y0": 136.836,
+                  "x1": 406.187,
+                  "y1": 152.786
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "青岛冠中生态股份有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 158.64,
+                  "y0": 358.384,
+                  "x1": 325.566,
+                  "y1": 372.434
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "青岛冠中生态股份有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 222.0,
+                  "y0": 252.904,
+                  "x1": 388.926,
+                  "y1": 266.954
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "青岛冠中生态股份有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 367.44,
+                  "y0": 736.504,
+                  "x1": 531.009,
+                  "y1": 750.554
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "青岛冠中生态股份有限公司"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo"
+        ]
+      },
+      {
+        "key": "中标金额",
+        "expected": "present",
+        "value": {
+          "type": "money",
+          "amount": "49832868.05",
+          "currency": "CNY"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 369.117,
+                  "y0": 576.784,
+                  "x1": 516.13,
+                  "y1": 590.834
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "人民币49,832,868.05元"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 208.198,
+                  "y0": 159.304,
+                  "x1": 354.25,
+                  "y1": 173.354
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "人民币49,832,868.05元"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo"
+        ]
+      },
+      {
+        "key": "中标日期",
+        "expected": "present",
+        "value": {
+          "type": "date",
+          "iso": "2026-11-18",
+          "precision": "day"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 481.319,
+                  "y0": 420.784,
+                  "x1": 530.105,
+                  "y1": 434.834
+                },
+                {
+                  "x0": 90.0,
+                  "y0": 451.984,
+                  "x1": 138.97,
+                  "y1": 466.034
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2026年11月18日"
+          }
+        ],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 208.2,
+                  "y0": 377.704,
+                  "x1": 305.65,
+                  "y1": 391.754
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2026年11月19日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 3,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 399.12,
+                  "y0": 65.704,
+                  "x1": 497.17,
+                  "y1": 79.754
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2026年11月19日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 319.32,
+                  "y0": 377.704,
+                  "x1": 416.77,
+                  "y1": 391.754
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2026年11月21日"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=cninfo"
+        ]
+      },
+      {
+        "key": "履约保证金比例",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo"
+        ]
+      },
+      {
+        "key": "工期要求",
+        "expected": "present",
+        "value": {
+          "type": "number",
+          "value": "517",
+          "unit": "天"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 180.359,
+                  "y0": 206.104,
+                  "x1": 243.129,
+                  "y1": 220.154
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "517日历天"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo"
+        ]
+      },
+      {
+        "key": "评标办法",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo"
+        ]
+      },
+      {
+        "key": "联合体形式",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo"
+        ]
+      }
+    ]
+  },
+  {
+    "doc_sha256": "89f9e829d8e3cb2d3023a79bb3e21895eab0b5b99925088545a212499841a007",
+    "format": "pdf",
+    "source": "pointer",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-11-19/1225678262.PDF",
+    "license_note": "Public disclosure from static.cninfo.com.cn; pointer + SHA-256 + annotation only, raw file never redistributed.",
+    "generator": null,
+    "keyset_name": "bidding_award_v1",
+    "keyset_version": "1",
+    "records": [
+      {
+        "key": "项目编号",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "TC260V0GQ/01、TC260V0GQ/02"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 179.28,
+                  "y0": 452.985,
+                  "x1": 330.78,
+                  "y1": 465.128
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "TC260V0GQ/01、TC260V0GQ/02"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 235.559,
+                  "y0": 310.678,
+                  "x1": 306.059,
+                  "y1": 321.128
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "TC260V0GQ/01"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 179.28,
+                  "y0": 454.678,
+                  "x1": 249.78,
+                  "y1": 465.128
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "TC260V0GQ/01"
+          }
+        ],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 441.478,
+                  "y0": 74.985,
+                  "x1": 494.824,
+                  "y1": 87.128
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "临 2026-048"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=cninfo"
+        ]
+      },
+      {
+        "key": "招标人",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "中国农业银行股份有限公司"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 223.68,
+                  "y0": 284.985,
+                  "x1": 349.566,
+                  "y1": 295.435
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "中国农业银行股份有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 326.76,
+                  "y0": 308.985,
+                  "x1": 452.765,
+                  "y1": 319.435
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "中国农业银行股份有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 179.397,
+                  "y0": 404.985,
+                  "x1": 305.523,
+                  "y1": 415.435
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "中国农业银行股份有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 142.44,
+                  "y0": 428.985,
+                  "x1": 268.446,
+                  "y1": 439.435
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "中国农业银行股份有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 168.718,
+                  "y0": 476.985,
+                  "x1": 294.724,
+                  "y1": 487.435
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "中国农业银行股份有限公司"
+          }
+        ],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 389.758,
+                  "y0": 260.985,
+                  "x1": 494.765,
+                  "y1": 271.435
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "中招国际招标有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 200.277,
+                  "y0": 500.985,
+                  "x1": 305.164,
+                  "y1": 511.435
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "中招国际招标有限公司"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=cninfo"
+        ]
+      },
+      {
+        "key": "中标人",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "广电运通集团股份有限公司"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 213.24,
+                  "y0": 118.943,
+                  "x1": 381.848,
+                  "y1": 132.993
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "广电运通集团股份有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 111.0,
+                  "y0": 260.985,
+                  "x1": 236.886,
+                  "y1": 271.435
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "广电运通集团股份有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 168.718,
+                  "y0": 524.985,
+                  "x1": 294.724,
+                  "y1": 535.435
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "广电运通集团股份有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 356.04,
+                  "y0": 292.545,
+                  "x1": 481.926,
+                  "y1": 302.995
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "广电运通集团股份有限公司"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo"
+        ]
+      },
+      {
+        "key": "中标金额",
+        "expected": "present",
+        "value": {
+          "type": "money",
+          "amount": "300000000",
+          "currency": "CNY"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 249.0,
+                  "y0": 692.985,
+                  "x1": 277.69,
+                  "y1": 705.128
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "3亿元"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "unit_yi"
+        ]
+      },
+      {
+        "key": "中标日期",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 384.0,
+                  "y0": 340.545,
+                  "x1": 470.17,
+                  "y1": 352.688
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2026 年 11 月 19 日"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "announcement_date_distractor"
+        ]
+      },
+      {
+        "key": "履约保证金比例",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo"
+        ]
+      },
+      {
+        "key": "工期要求",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo"
+        ]
+      },
+      {
+        "key": "评标办法",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo"
+        ]
+      },
+      {
+        "key": "联合体形式",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo"
+        ]
+      }
+    ]
+  },
+  {
+    "doc_sha256": "9d6d7755100c74086078991bb9bf3eb19fcd1823dc2d4007aef282230fbfb431",
+    "format": "pdf",
+    "source": "pointer",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-11-19/1225677357.PDF",
+    "license_note": "Public disclosure from static.cninfo.com.cn; pointer + SHA-256 + annotation only, raw file never redistributed.",
+    "generator": null,
+    "keyset_name": "bidding_award_v1",
+    "keyset_version": "1",
+    "records": [
+      {
+        "key": "项目编号",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo"
+        ]
+      },
+      {
+        "key": "招标人",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "哈密市交通运输事业综合服务中心"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 206.4,
+                  "y0": 389.137,
+                  "x1": 383.633,
+                  "y1": 401.137
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "哈密市交通运输事业综合服务中心"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo"
+        ]
+      },
+      {
+        "key": "中标人",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "新疆北新路桥集团股份有限公司"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 195.0,
+                  "y0": 81.65,
+                  "x1": 400.557,
+                  "y1": 96.65
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "新疆北新路桥集团股份有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 113.64,
+                  "y0": 249.218,
+                  "x1": 279.956,
+                  "y1": 261.218
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "新疆北新路桥集团股份有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 292.32,
+                  "y0": 392.137,
+                  "x1": 458.997,
+                  "y1": 404.137
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "新疆北新路桥集团股份有限公司"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo"
+        ]
+      },
+      {
+        "key": "中标金额",
+        "expected": "present",
+        "value": {
+          "type": "money",
+          "amount": "145491394.14",
+          "currency": "CNY"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 198.959,
+                  "y0": 305.137,
+                  "x1": 505.194,
+                  "y1": 317.137
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "人民币壹亿肆仟伍佰肆拾玖万壹仟叁佰玖拾肆元壹角肆分"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 96.0,
+                  "y0": 333.218,
+                  "x1": 198.0,
+                  "y1": 345.218
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "¥145,491,394.14元"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "uppercase_money"
+        ]
+      },
+      {
+        "key": "中标日期",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 349.559,
+                  "y0": 420.218,
+                  "x1": 447.12,
+                  "y1": 432.218
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2026 年 11 月 19 日"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "announcement_date_distractor"
+        ]
+      },
+      {
+        "key": "履约保证金比例",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 383.52,
+                  "y0": 725.137,
+                  "x1": 412.919,
+                  "y1": 737.137
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "1.29%"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "revenue_share_distractor"
+        ]
+      },
+      {
+        "key": "工期要求",
+        "expected": "present",
+        "value": {
+          "type": "number",
+          "value": "598",
+          "unit": "天"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 204.359,
+                  "y0": 444.218,
+                  "x1": 256.2,
+                  "y1": 456.218
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "598日历天"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo"
+        ]
+      },
+      {
+        "key": "评标办法",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo"
+        ]
+      },
+      {
+        "key": "联合体形式",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo"
+        ]
+      }
+    ]
+  },
+  {
+    "doc_sha256": "dad992bd9851d4b1b3827652a27163659b0d634b645beaccdc6ca97bffcb565d",
+    "format": "pdf",
+    "source": "pointer",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-11-18/1225677992.PDF",
+    "license_note": "Public disclosure from static.cninfo.com.cn; pointer + SHA-256 + annotation only, raw file never redistributed.",
+    "generator": null,
+    "keyset_name": "bidding_award_v1",
+    "keyset_version": "1",
+    "records": [
+      {
+        "key": "项目编号",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo"
+        ]
+      },
+      {
+        "key": "招标人",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "A客户"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 117.24,
+                  "y0": 344.858,
+                  "x1": 153.12,
+                  "y1": 358.802
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "A 客户"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 408.72,
+                  "y0": 532.058,
+                  "x1": 444.72,
+                  "y1": 546.002
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "A 客户"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 282.0,
+                  "y0": 555.458,
+                  "x1": 317.64,
+                  "y1": 569.402
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "A 客户"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 348.0,
+                  "y0": 233.737,
+                  "x1": 383.879,
+                  "y1": 247.681
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "A 客户"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "exempted_counterparty"
+        ]
+      },
+      {
+        "key": "中标人",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "Efore Telecom Finland Oy"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 326.4,
+                  "y0": 323.402,
+                  "x1": 454.199,
+                  "y1": 335.402
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "Efore Telecom Finland Oy"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 105.12,
+                  "y0": 534.002,
+                  "x1": 233.28,
+                  "y1": 546.002
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "Efore Telecom Finland Oy"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 326.4,
+                  "y0": 323.402,
+                  "x1": 352.954,
+                  "y1": 335.402
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "Efore"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 105.12,
+                  "y0": 534.002,
+                  "x1": 131.674,
+                  "y1": 546.002
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "Efore"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 306.24,
+                  "y0": 534.002,
+                  "x1": 332.794,
+                  "y1": 546.002
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "Efore"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 476.64,
+                  "y0": 557.402,
+                  "x1": 503.316,
+                  "y1": 569.402
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "Efore"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 198.359,
+                  "y0": 635.402,
+                  "x1": 224.913,
+                  "y1": 647.402
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "Efore"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 114.0,
+                  "y0": 110.881,
+                  "x1": 140.554,
+                  "y1": 122.881
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "Efore"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 319.68,
+                  "y0": 134.281,
+                  "x1": 346.234,
+                  "y1": 146.281
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "Efore"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 222.48,
+                  "y0": 344.881,
+                  "x1": 249.034,
+                  "y1": 356.881
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "Efore"
+          }
+        ],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 192.24,
+                  "y0": 166.463,
+                  "x1": 403.087,
+                  "y1": 180.513
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "深圳市科信通信技术股份有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 149.04,
+                  "y0": 508.658,
+                  "x1": 329.04,
+                  "y1": 520.658
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "深圳市科信通信技术股份有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 289.32,
+                  "y0": 639.337,
+                  "x1": 469.32,
+                  "y1": 651.337
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "深圳市科信通信技术股份有限公司"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "english_entity"
+        ]
+      },
+      {
+        "key": "中标金额",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo"
+        ]
+      },
+      {
+        "key": "中标日期",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 309.72,
+                  "y0": 680.258,
+                  "x1": 372.84,
+                  "y1": 694.202
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2027 年 6 月"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 406.8,
+                  "y0": 670.537,
+                  "x1": 505.319,
+                  "y1": 684.481
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2026 年 11 月 18 日"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "date_distractor"
+        ]
+      },
+      {
+        "key": "履约保证金比例",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo"
+        ]
+      },
+      {
+        "key": "工期要求",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 457.199,
+                  "y0": 680.258,
+                  "x1": 481.199,
+                  "y1": 692.258
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "三年"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "non_exact_year_duration"
+        ]
+      },
+      {
+        "key": "评标办法",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo"
+        ]
+      },
+      {
+        "key": "联合体形式",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo"
+        ]
+      }
+    ]
+  },
+  {
+    "doc_sha256": "77683c539bd5d6ff30da91d91a77f4887a3b0e66630bf314d08272ae27872583",
+    "format": "pdf",
+    "source": "pointer",
+    "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/1127/2025112701376_c.pdf",
+    "license_note": "Public disclosure from www1.hkexnews.hk; pointer + SHA-256 + annotation only, raw file never redistributed.",
+    "generator": null,
+    "keyset_name": "bidding_award_v1",
+    "keyset_version": "1",
+    "records": [
+      {
+        "key": "项目编号",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=hkex",
+          "script=mixed_tc_sc"
+        ]
+      },
+      {
+        "key": "招标人",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.35,
+              "page_height": 841.95,
+              "regions": [
+                {
+                  "x0": 221.158,
+                  "y0": 578.486,
+                  "x1": 389.285,
+                  "y1": 592.536
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "中国电能成套设备有限公司"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=hkex",
+          "script=mixed_tc_sc",
+          "agency_distractor"
+        ]
+      },
+      {
+        "key": "中标人",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "沈阳院与六冶、七冶、云南建投机械、二十三冶组成的联合体"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.35,
+              "page_height": 841.95,
+              "regions": [
+                {
+                  "x0": 207.12,
+                  "y0": 662.486,
+                  "x1": 515.169,
+                  "y1": 676.536
+                },
+                {
+                  "x0": 81.24,
+                  "y0": 690.447,
+                  "x1": 151.329,
+                  "y1": 704.497
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "沈阳院与六冶、七冶、云南建投机械、二十三冶组成的联合体"
+          }
+        ],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.35,
+              "page_height": 841.95,
+              "regions": [
+                {
+                  "x0": 168.0,
+                  "y0": 122.304,
+                  "x1": 428.176,
+                  "y1": 143.804
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "中铝国际工程股份有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.35,
+              "page_height": 841.95,
+              "regions": [
+                {
+                  "x0": 221.159,
+                  "y0": 354.447,
+                  "x1": 389.166,
+                  "y1": 368.497
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "中铝国际工程股份有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 3,
+              "page_width": 595.35,
+              "page_height": 841.95,
+              "regions": [
+                {
+                  "x0": 305.04,
+                  "y0": 529.886,
+                  "x1": 473.047,
+                  "y1": 543.936
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "中铝国际工程股份有限公司"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=hkex",
+          "script=mixed_tc_sc"
+        ]
+      },
+      {
+        "key": "中标金额",
+        "expected": "present",
+        "value": {
+          "type": "money",
+          "amount": "2908685800",
+          "currency": "CNY"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.35,
+              "page_height": 841.95,
+              "regions": [
+                {
+                  "x0": 221.158,
+                  "y0": 746.486,
+                  "x1": 361.33,
+                  "y1": 760.536
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "人民币290,868.58万元"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=hkex",
+          "script=mixed_tc_sc",
+          "unit_wan"
+        ]
+      },
+      {
+        "key": "中标日期",
+        "expected": "present",
+        "value": {
+          "type": "date",
+          "iso": "2025-11-27",
+          "precision": "day"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 125.393,
+                  "y0": 510.478,
+                  "x1": 219.893,
+                  "y1": 525.73
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2025年11月27日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.35,
+              "page_height": 841.95,
+              "regions": [
+                {
+                  "x0": 109.2,
+                  "y0": 354.447,
+                  "x1": 207.25,
+                  "y1": 368.497
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2025年11月27日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 3,
+              "page_width": 595.35,
+              "page_height": 841.95,
+              "regions": [
+                {
+                  "x0": 372.24,
+                  "y0": 557.967,
+                  "x1": 470.29,
+                  "y1": 572.017
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2025年11月27日"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=hkex",
+          "script=mixed_tc_sc"
+        ]
+      },
+      {
+        "key": "履约保证金比例",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=hkex",
+          "script=mixed_tc_sc"
+        ]
+      },
+      {
+        "key": "工期要求",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=hkex",
+          "script=mixed_tc_sc"
+        ]
+      },
+      {
+        "key": "评标办法",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=hkex",
+          "script=mixed_tc_sc"
+        ]
+      },
+      {
+        "key": "联合体形式",
+        "expected": "present",
+        "value": {
+          "type": "boolean",
+          "value": true
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.35,
+              "page_height": 841.95,
+              "regions": [
+                {
+                  "x0": 305.04,
+                  "y0": 494.486,
+                  "x1": 417.13,
+                  "y1": 508.536
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "组成联合体，中标"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=hkex",
+          "script=mixed_tc_sc"
+        ]
+      }
+    ]
+  },
+  {
+    "doc_sha256": "fe67f7a88c76bb6a6666179c1417bef5ae40f78df017267b06e482c6e5dd1c71",
+    "format": "pdf",
+    "source": "pointer",
+    "url": "https://www.crcc.cn/cms_files/jcms1/web1/site/attach/0/0621f69bd25647c59fcd06f4b8287adb.pdf",
+    "license_note": "Public disclosure from www.crcc.cn; pointer + SHA-256 + annotation only, raw file never redistributed.",
+    "generator": null,
+    "keyset_name": "bidding_award_v1",
+    "keyset_version": "1",
+    "records": [
+      {
+        "key": "项目编号",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=soe"
+        ]
+      },
+      {
+        "key": "招标人",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=soe"
+        ]
+      },
+      {
+        "key": "中标人",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "中铁十二局集团有限公司"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.32,
+              "page_height": 841.92,
+              "regions": [
+                {
+                  "x0": 229.957,
+                  "y0": 297.59,
+                  "x1": 384.018,
+                  "y1": 311.63
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "中铁十二局集团有限公司"
+          }
+        ],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.32,
+              "page_height": 841.92,
+              "regions": [
+                {
+                  "x0": 187.22,
+                  "y0": 92.156,
+                  "x1": 407.9,
+                  "y1": 114.116
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "中国铁建股份有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.32,
+              "page_height": 841.92,
+              "regions": [
+                {
+                  "x0": 286.13,
+                  "y0": 473.41,
+                  "x1": 426.151,
+                  "y1": 487.45
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "中国铁建股份有限公司"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=soe"
+        ]
+      },
+      {
+        "key": "中标金额",
+        "expected": "present",
+        "value": {
+          "type": "money",
+          "amount": "3523000000",
+          "currency": "CNY"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.32,
+              "page_height": 841.92,
+              "regions": [
+                {
+                  "x0": 370.39,
+                  "y0": 325.67,
+                  "x1": 436.87,
+                  "y1": 339.71
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "35.23亿元"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=soe",
+          "unit_yi"
+        ]
+      },
+      {
+        "key": "中标日期",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.32,
+              "page_height": 841.92,
+              "regions": [
+                {
+                  "x0": 321.05,
+                  "y0": 504.61,
+                  "x1": 429.79,
+                  "y1": 518.65
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2020 年 4 月 17 日"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=soe",
+          "announcement_date_distractor"
+        ]
+      },
+      {
+        "key": "履约保证金比例",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.32,
+              "page_height": 841.92,
+              "regions": [
+                {
+                  "x0": 324.67,
+                  "y0": 353.63,
+                  "x1": 359.65,
+                  "y1": 367.67
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "0.42%"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=soe",
+          "revenue_share_distractor"
+        ]
+      },
+      {
+        "key": "工期要求",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.32,
+              "page_height": 841.92,
+              "regions": [
+                {
+                  "x0": 274.01,
+                  "y0": 325.67,
+                  "x1": 298.61,
+                  "y1": 339.71
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2 年"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=soe",
+          "non_exact_year_duration"
+        ]
+      },
+      {
+        "key": "评标办法",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=soe"
+        ]
+      },
+      {
+        "key": "联合体形式",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=soe"
+        ]
+      }
+    ]
+  },
+  {
+    "doc_sha256": "4f37a34671aeef974856671e2eb26111e01a2e9e510439e66875a5657e05bad4",
+    "format": "pdf",
+    "source": "pointer",
+    "url": "https://www.bjmy.gov.cn/zwgk/zfcg/ztbxx/202305/P020240102595997074752.pdf",
+    "license_note": "Public disclosure from www.bjmy.gov.cn; pointer + SHA-256 + annotation only, raw file never redistributed.",
+    "generator": null,
+    "keyset_name": "bidding_award_v1",
+    "keyset_version": "1",
+    "records": [
+      {
+        "key": "项目编号",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "11011823210200002060-XM001"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 163.8,
+                  "y0": 77.973,
+                  "x1": 323.765,
+                  "y1": 88.423
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "11011823210200002060-XM001"
+          }
+        ],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 307.92,
+                  "y0": 317.066,
+                  "x1": 407.038,
+                  "y1": 328.116
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "911101131025618107"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=gov"
+        ]
+      },
+      {
+        "key": "招标人",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "北京市密云区不老屯镇人民政府预算（本级）"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 126.719,
+                  "y0": 466.022,
+                  "x1": 336.602,
+                  "y1": 476.472
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "北京市密云区不老屯镇人民政府预算（本级）"
+          }
+        ],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 126.719,
+                  "y0": 570.422,
+                  "x1": 263.165,
+                  "y1": 580.872
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "居察士（北京）科技有限公司"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=gov"
+        ]
+      },
+      {
+        "key": "中标人",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "北京博强建筑工程有限公司"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 194.996,
+                  "y0": 206.222,
+                  "x1": 320.882,
+                  "y1": 216.672
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "北京博强建筑工程有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 94.68,
+                  "y0": 311.066,
+                  "x1": 171.729,
+                  "y1": 322.116
+                },
+                {
+                  "x0": 94.68,
+                  "y0": 323.066,
+                  "x1": 149.769,
+                  "y1": 334.116
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "北京博强建筑工程有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 94.68,
+                  "y0": 558.867,
+                  "x1": 127.689,
+                  "y1": 569.917
+                },
+                {
+                  "x0": 94.68,
+                  "y0": 574.466,
+                  "x1": 127.689,
+                  "y1": 585.516
+                },
+                {
+                  "x0": 94.68,
+                  "y0": 590.066,
+                  "x1": 127.689,
+                  "y1": 601.116
+                },
+                {
+                  "x0": 94.68,
+                  "y0": 605.666,
+                  "x1": 127.689,
+                  "y1": 616.716
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "北京博强建筑工程有限公司"
+          }
+        ],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 126.719,
+                  "y0": 570.422,
+                  "x1": 263.165,
+                  "y1": 580.872
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "居察士（北京）科技有限公司"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=gov"
+        ]
+      },
+      {
+        "key": "中标金额",
+        "expected": "present",
+        "value": {
+          "type": "money",
+          "amount": "4817847.04",
+          "currency": "CNY"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 174.0,
+                  "y0": 153.183,
+                  "x1": 253.33,
+                  "y1": 166.465
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "481.784704万元"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 142.44,
+                  "y0": 257.943,
+                  "x1": 219.13,
+                  "y1": 271.225
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "481.784704万元"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 440.64,
+                  "y0": 311.066,
+                  "x1": 495.721,
+                  "y1": 322.116
+                },
+                {
+                  "x0": 440.64,
+                  "y0": 323.066,
+                  "x1": 462.73,
+                  "y1": 334.116
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "481.784704万元"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 309.959,
+                  "y0": 574.466,
+                  "x1": 359.521,
+                  "y1": 585.516
+                },
+                {
+                  "x0": 309.959,
+                  "y0": 590.066,
+                  "x1": 340.33,
+                  "y1": 601.116
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "481.784704万元"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 375.6,
+                  "y0": 574.743,
+                  "x1": 445.57,
+                  "y1": 585.193
+                },
+                {
+                  "x0": 375.6,
+                  "y0": 590.343,
+                  "x1": 386.05,
+                  "y1": 600.793
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "481.784704万元"
+          }
+        ],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 195.359,
+                  "y0": 231.543,
+                  "x1": 264.129,
+                  "y1": 245.024
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "3.696389万元"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=gov",
+          "unit_wan"
+        ]
+      },
+      {
+        "key": "中标日期",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=gov"
+        ]
+      },
+      {
+        "key": "履约保证金比例",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=gov"
+        ]
+      },
+      {
+        "key": "工期要求",
+        "expected": "present",
+        "value": {
+          "type": "number",
+          "value": "60",
+          "unit": "天"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 167.04,
+                  "y0": 126.05,
+                  "x1": 217.09,
+                  "y1": 138.05
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "60日历天"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=gov"
+        ]
+      },
+      {
+        "key": "评标办法",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=gov"
+        ]
+      },
+      {
+        "key": "联合体形式",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=gov"
+        ]
+      }
+    ]
+  },
+  {
+    "doc_sha256": "79ca80f3206d6e41f71efed9ce6c838d3ce3abb9532ef002739e797869ddbe8f",
+    "format": "pdf",
+    "source": "pointer",
+    "url": "https://info.shmtu.edu.cn/_upload/article/files/25/55/544452874895b54b5d63af03aa3c/3eb8ee46-1a5f-425a-8dd9-a91be383f83a.pdf",
+    "license_note": "Public disclosure from info.shmtu.edu.cn; pointer + SHA-256 + annotation only, raw file never redistributed.",
+    "generator": null,
+    "keyset_name": "bidding_award_v1",
+    "keyset_version": "1",
+    "records": [
+      {
+        "key": "项目编号",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "24LGPD0096"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 594.96,
+              "page_height": 841.92,
+              "regions": [
+                {
+                  "x0": 159.309,
+                  "y0": 108.64,
+                  "x1": 217.901,
+                  "y1": 117.64
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "24LGPD0096"
+          }
+        ],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 594.96,
+              "page_height": 841.92,
+              "regions": [
+                {
+                  "x0": 379.34,
+                  "y0": 108.64,
+                  "x1": 397.067,
+                  "y1": 117.64
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "C01"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=edu_hosp"
+        ]
+      },
+      {
+        "key": "招标人",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "上海海事大学"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 594.96,
+              "page_height": 841.92,
+              "regions": [
+                {
+                  "x0": 159.309,
+                  "y0": 154.855,
+                  "x1": 213.309,
+                  "y1": 163.855
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "上海海事大学"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 594.96,
+              "page_height": 841.92,
+              "regions": [
+                {
+                  "x0": 159.309,
+                  "y0": 177.355,
+                  "x1": 213.309,
+                  "y1": 186.355
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "上海海事大学"
+          }
+        ],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 594.96,
+              "page_height": 841.92,
+              "regions": [
+                {
+                  "x0": 159.309,
+                  "y0": 199.855,
+                  "x1": 285.309,
+                  "y1": 208.855
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "上海教育建设管理咨询有限公司"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=edu_hosp"
+        ]
+      },
+      {
+        "key": "中标人",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "河南贵兴建筑工程有限公司"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 594.96,
+              "page_height": 841.92,
+              "regions": [
+                {
+                  "x0": 159.309,
+                  "y0": 222.355,
+                  "x1": 267.309,
+                  "y1": 231.355
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "河南贵兴建筑工程有限公司"
+          }
+        ],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 594.96,
+              "page_height": 841.92,
+              "regions": [
+                {
+                  "x0": 159.309,
+                  "y0": 199.855,
+                  "x1": 285.309,
+                  "y1": 208.855
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "上海教育建设管理咨询有限公司"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=edu_hosp"
+        ]
+      },
+      {
+        "key": "中标金额",
+        "expected": "present",
+        "value": {
+          "type": "money",
+          "amount": "20044944",
+          "currency": "CNY"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 594.96,
+              "page_height": 841.92,
+              "regions": [
+                {
+                  "x0": 159.309,
+                  "y0": 244.39,
+                  "x1": 229.52,
+                  "y1": 253.855
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2004.4944万元"
+          }
+        ],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 594.96,
+              "page_height": 841.92,
+              "regions": [
+                {
+                  "x0": 204.309,
+                  "y0": 266.89,
+                  "x1": 233.752,
+                  "y1": 276.355
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "30万元"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=edu_hosp",
+          "unit_wan"
+        ]
+      },
+      {
+        "key": "中标日期",
+        "expected": "present",
+        "value": {
+          "type": "date",
+          "iso": "2024-06-26",
+          "precision": "day"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 594.96,
+              "page_height": 841.92,
+              "regions": [
+                {
+                  "x0": 379.34,
+                  "y0": 244.39,
+                  "x1": 452.113,
+                  "y1": 253.855
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2024年06月26日"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=edu_hosp"
+        ]
+      },
+      {
+        "key": "履约保证金比例",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=edu_hosp"
+        ]
+      },
+      {
+        "key": "工期要求",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=edu_hosp"
+        ]
+      },
+      {
+        "key": "评标办法",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=edu_hosp"
+        ]
+      },
+      {
+        "key": "联合体形式",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=edu_hosp"
+        ]
+      }
+    ]
+  },
+  {
+    "doc_sha256": "93bc14221f1c64b9b859f3855034f8a5bebe5dd90c37ebc44f15dacf38dc3176",
+    "format": "docx",
+    "source": "pointer",
+    "url": "https://www.hbgs.com.cn/upload/resources/file/2026/11/12/424460.docx",
+    "license_note": "Public disclosure from www.hbgs.com.cn; pointer + SHA-256 + annotation only, raw file never redistributed.",
+    "generator": null,
+    "keyset_name": "bidding_award_v1",
+    "keyset_version": "1",
+    "records": [
+      {
+        "key": "项目编号",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=soe"
+        ]
+      },
+      {
+        "key": "招标人",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "河北高速集团资源开发运营有限公司"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 5,
+              "paragraph_number": null,
+              "table_number": 3,
+              "row_index": 0,
+              "col_index": 0,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 4,
+            "char_end": 20,
+            "surface_text": "河北高速集团资源开发运营有限公司"
+          }
+        ],
+        "distractors": [
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 1,
+              "paragraph_number": null,
+              "table_number": 1,
+              "row_index": 4,
+              "col_index": 1,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 0,
+            "char_end": 11,
+            "surface_text": "河北省成套招标有限公司"
+          },
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 5,
+              "paragraph_number": null,
+              "table_number": 3,
+              "row_index": 0,
+              "col_index": 1,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 7,
+            "char_end": 18,
+            "surface_text": "河北省成套招标有限公司"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=soe"
+        ]
+      },
+      {
+        "key": "中标人",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "杭州禾迈电力电子股份有限公司"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 3,
+              "paragraph_number": null,
+              "table_number": 2,
+              "row_index": 1,
+              "col_index": 0,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 0,
+            "char_end": 14,
+            "surface_text": "杭州禾迈电力电子股份有限公司"
+          }
+        ],
+        "distractors": [
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 1,
+              "paragraph_number": null,
+              "table_number": 1,
+              "row_index": 4,
+              "col_index": 1,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 0,
+            "char_end": 11,
+            "surface_text": "河北省成套招标有限公司"
+          },
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 5,
+              "paragraph_number": null,
+              "table_number": 3,
+              "row_index": 0,
+              "col_index": 1,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 7,
+            "char_end": 18,
+            "surface_text": "河北省成套招标有限公司"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=soe"
+        ]
+      },
+      {
+        "key": "中标金额",
+        "expected": "present",
+        "value": {
+          "type": "money",
+          "amount": "1080540",
+          "currency": "CNY"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 3,
+              "paragraph_number": null,
+              "table_number": 2,
+              "row_index": 1,
+              "col_index": 2,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 0,
+            "char_end": 11,
+            "surface_text": "壹佰零捌万零伍佰肆拾元"
+          },
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 3,
+              "paragraph_number": null,
+              "table_number": 2,
+              "row_index": 1,
+              "col_index": 1,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 0,
+            "char_end": 7,
+            "surface_text": "1080540"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=soe",
+          "unit_from_header",
+          "uppercase_money"
+        ]
+      },
+      {
+        "key": "中标日期",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 1,
+              "paragraph_number": null,
+              "table_number": 1,
+              "row_index": 3,
+              "col_index": 1,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 0,
+            "char_end": 10,
+            "surface_text": "2026-10-23"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=soe",
+          "open_or_pub_date_distractor"
+        ]
+      },
+      {
+        "key": "履约保证金比例",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=soe"
+        ]
+      },
+      {
+        "key": "工期要求",
+        "expected": "present",
+        "value": {
+          "type": "number",
+          "value": "30",
+          "unit": "天"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 3,
+              "paragraph_number": null,
+              "table_number": 2,
+              "row_index": 1,
+              "col_index": 4,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 28,
+            "char_end": 33,
+            "surface_text": "30日历天"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=soe"
+        ]
+      },
+      {
+        "key": "评标办法",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=soe"
+        ]
+      },
+      {
+        "key": "联合体形式",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=soe"
+        ]
+      }
+    ]
+  },
+  {
+    "doc_sha256": "5f12126e39790da5173f1d0df9ee9fcc3b3893aa58148e8b4f121f5b345ffaf5",
+    "format": "docx",
+    "source": "pointer",
+    "url": "https://www.hbgs.com.cn/upload/resources/file/2026/11/18/425041.docx",
+    "license_note": "Public disclosure from www.hbgs.com.cn; pointer + SHA-256 + annotation only, raw file never redistributed.",
+    "generator": null,
+    "keyset_name": "bidding_award_v1",
+    "keyset_version": "1",
+    "records": [
+      {
+        "key": "项目编号",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=soe"
+        ]
+      },
+      {
+        "key": "招标人",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "河北冀翔通电子科技有限公司"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 6,
+              "paragraph_number": null,
+              "table_number": 3,
+              "row_index": 0,
+              "col_index": 0,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 6,
+            "char_end": 19,
+            "surface_text": "河北冀翔通电子科技有限公司"
+          }
+        ],
+        "distractors": [
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 6,
+              "paragraph_number": null,
+              "table_number": 3,
+              "row_index": 0,
+              "col_index": 1,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 7,
+            "char_end": 18,
+            "surface_text": "河北省成套招标有限公司"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=soe"
+        ]
+      },
+      {
+        "key": "中标人",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "河北港口集团数联科技（雄安）有限公司"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 4,
+              "paragraph_number": null,
+              "table_number": 2,
+              "row_index": 1,
+              "col_index": 0,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 0,
+            "char_end": 18,
+            "surface_text": "河北港口集团数联科技（雄安）有限公司"
+          }
+        ],
+        "distractors": [
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 6,
+              "paragraph_number": null,
+              "table_number": 3,
+              "row_index": 0,
+              "col_index": 1,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 7,
+            "char_end": 18,
+            "surface_text": "河北省成套招标有限公司"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=soe"
+        ]
+      },
+      {
+        "key": "中标金额",
+        "expected": "present",
+        "value": {
+          "type": "money",
+          "amount": "1860000.00",
+          "currency": "CNY"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 4,
+              "paragraph_number": null,
+              "table_number": 2,
+              "row_index": 1,
+              "col_index": 2,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 0,
+            "char_end": 8,
+            "surface_text": "壹佰捌拾陆万元整"
+          },
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 4,
+              "paragraph_number": null,
+              "table_number": 2,
+              "row_index": 1,
+              "col_index": 1,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 0,
+            "char_end": 10,
+            "surface_text": "1860000.00"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=soe",
+          "unit_from_header",
+          "uppercase_money"
+        ]
+      },
+      {
+        "key": "中标日期",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 2,
+              "paragraph_number": null,
+              "table_number": 1,
+              "row_index": 3,
+              "col_index": 1,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 0,
+            "char_end": 9,
+            "surface_text": "2026-11-2"
+          },
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 2,
+              "paragraph_number": null,
+              "table_number": 1,
+              "row_index": 3,
+              "col_index": 3,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 0,
+            "char_end": 10,
+            "surface_text": "2026-11-18"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=soe",
+          "open_or_pub_date_distractor"
+        ]
+      },
+      {
+        "key": "履约保证金比例",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=soe"
+        ]
+      },
+      {
+        "key": "工期要求",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 4,
+              "paragraph_number": null,
+              "table_number": 2,
+              "row_index": 1,
+              "col_index": 4,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 9,
+            "char_end": 13,
+            "surface_text": "4 个月"
+          },
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 4,
+              "paragraph_number": null,
+              "table_number": 2,
+              "row_index": 1,
+              "col_index": 5,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 24,
+            "char_end": 28,
+            "surface_text": "4 个月"
+          },
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 4,
+              "paragraph_number": null,
+              "table_number": 2,
+              "row_index": 1,
+              "col_index": 5,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 23,
+            "char_end": 28,
+            "surface_text": "24 个月"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=soe",
+          "non_exact_month_duration"
+        ]
+      },
+      {
+        "key": "评标办法",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=soe"
+        ]
+      },
+      {
+        "key": "联合体形式",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=soe"
+        ]
+      }
+    ]
+  },
+  {
+    "doc_sha256": "f0343e832cfca17b2feb86b0b8190ff7e953b42bf0350134231b903609f6d777",
+    "format": "docx",
+    "source": "pointer",
+    "url": "https://www.hbgs.com.cn/upload/resources/file/2026/11/18/425043.docx",
+    "license_note": "Public disclosure from www.hbgs.com.cn; pointer + SHA-256 + annotation only, raw file never redistributed.",
+    "generator": null,
+    "keyset_name": "bidding_award_v1",
+    "keyset_version": "1",
+    "records": [
+      {
+        "key": "项目编号",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=soe"
+        ]
+      },
+      {
+        "key": "招标人",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "河北冀翔通电子科技有限公司"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 6,
+              "paragraph_number": null,
+              "table_number": 3,
+              "row_index": 0,
+              "col_index": 0,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 6,
+            "char_end": 19,
+            "surface_text": "河北冀翔通电子科技有限公司"
+          }
+        ],
+        "distractors": [
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 6,
+              "paragraph_number": null,
+              "table_number": 3,
+              "row_index": 0,
+              "col_index": 1,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 7,
+            "char_end": 18,
+            "surface_text": "河北省成套招标有限公司"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=soe"
+        ]
+      },
+      {
+        "key": "中标人",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "河北数港科技有限公司"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 4,
+              "paragraph_number": null,
+              "table_number": 2,
+              "row_index": 1,
+              "col_index": 0,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 0,
+            "char_end": 10,
+            "surface_text": "河北数港科技有限公司"
+          }
+        ],
+        "distractors": [
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 6,
+              "paragraph_number": null,
+              "table_number": 3,
+              "row_index": 0,
+              "col_index": 1,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 7,
+            "char_end": 18,
+            "surface_text": "河北省成套招标有限公司"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=soe"
+        ]
+      },
+      {
+        "key": "中标金额",
+        "expected": "present",
+        "value": {
+          "type": "money",
+          "amount": "1918000.00",
+          "currency": "CNY"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 4,
+              "paragraph_number": null,
+              "table_number": 2,
+              "row_index": 1,
+              "col_index": 2,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 0,
+            "char_end": 10,
+            "surface_text": "壹佰玖拾壹万捌仟元整"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=soe",
+          "unit_from_header",
+          "uppercase_money"
+        ]
+      },
+      {
+        "key": "中标日期",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 2,
+              "paragraph_number": null,
+              "table_number": 1,
+              "row_index": 3,
+              "col_index": 1,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 0,
+            "char_end": 9,
+            "surface_text": "2026-11-2"
+          },
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 2,
+              "paragraph_number": null,
+              "table_number": 1,
+              "row_index": 3,
+              "col_index": 3,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 0,
+            "char_end": 10,
+            "surface_text": "2026-11-18"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=soe",
+          "open_or_pub_date_distractor"
+        ]
+      },
+      {
+        "key": "履约保证金比例",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=soe"
+        ]
+      },
+      {
+        "key": "工期要求",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 4,
+              "paragraph_number": null,
+              "table_number": 2,
+              "row_index": 1,
+              "col_index": 4,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 8,
+            "char_end": 11,
+            "surface_text": "4个月"
+          },
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 4,
+              "paragraph_number": null,
+              "table_number": 2,
+              "row_index": 1,
+              "col_index": 5,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 23,
+            "char_end": 28,
+            "surface_text": "24 个月"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=soe",
+          "non_exact_month_duration"
+        ]
+      },
+      {
+        "key": "评标办法",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=soe"
+        ]
+      },
+      {
+        "key": "联合体形式",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=soe"
+        ]
+      }
+    ]
+  },
+  {
+    "doc_sha256": "1725c52f642b4bae70df9b25d551c5a770dd0ea587039798dd6346e543b2509f",
+    "format": "docx",
+    "source": "pointer",
+    "url": "https://www.hbgs.com.cn/upload/resources/file/2026/11/16/424727.docx",
+    "license_note": "Public disclosure from www.hbgs.com.cn; pointer + SHA-256 + annotation only, raw file never redistributed.",
+    "generator": null,
+    "keyset_name": "bidding_award_v1",
+    "keyset_version": "1",
+    "records": [
+      {
+        "key": "项目编号",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=soe",
+          "nested_table_docx"
+        ]
+      },
+      {
+        "key": "招标人",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "河北唐廊高速公路有限公司"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 0,
+              "paragraph_number": null,
+              "table_number": 1,
+              "row_index": 3,
+              "col_index": 0,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 10,
+            "char_end": 22,
+            "surface_text": "河北唐廊高速公路有限公司"
+          }
+        ],
+        "distractors": [
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 0,
+              "paragraph_number": null,
+              "table_number": 1,
+              "row_index": 3,
+              "col_index": 0,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 31,
+            "char_end": 45,
+            "surface_text": "瑞和安惠项目管理集团有限公司"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=soe",
+          "nested_table_docx"
+        ]
+      },
+      {
+        "key": "中标人",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "中国电建集团河北省电力勘测设计研究院有限公司"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 0,
+              "paragraph_number": null,
+              "table_number": 1,
+              "row_index": 2,
+              "col_index": 0,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 62,
+            "char_end": 84,
+            "surface_text": "中国电建集团河北省电力勘测设计研究院有限公司"
+          }
+        ],
+        "distractors": [
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 0,
+              "paragraph_number": null,
+              "table_number": 1,
+              "row_index": 3,
+              "col_index": 0,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 31,
+            "char_end": 45,
+            "surface_text": "瑞和安惠项目管理集团有限公司"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=soe",
+          "nested_table_docx"
+        ]
+      },
+      {
+        "key": "中标金额",
+        "expected": "present",
+        "value": {
+          "type": "money",
+          "amount": "4720000",
+          "currency": "CNY"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 0,
+              "paragraph_number": null,
+              "table_number": 1,
+              "row_index": 2,
+              "col_index": 0,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 85,
+            "char_end": 93,
+            "surface_text": "4720000元"
+          },
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 0,
+              "paragraph_number": null,
+              "table_number": 1,
+              "row_index": 2,
+              "col_index": 0,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 94,
+            "char_end": 102,
+            "surface_text": "肆佰柒拾贰万元整"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=soe",
+          "nested_table_docx",
+          "uppercase_money"
+        ]
+      },
+      {
+        "key": "中标日期",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 0,
+              "paragraph_number": null,
+              "table_number": 1,
+              "row_index": 1,
+              "col_index": 0,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 76,
+            "char_end": 85,
+            "surface_text": "2026-11-5"
+          },
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 0,
+              "paragraph_number": null,
+              "table_number": 1,
+              "row_index": 1,
+              "col_index": 0,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 117,
+            "char_end": 127,
+            "surface_text": "2026-11-16"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=soe",
+          "nested_table_docx",
+          "open_or_pub_date_distractor"
+        ]
+      },
+      {
+        "key": "履约保证金比例",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=soe",
+          "nested_table_docx"
+        ]
+      },
+      {
+        "key": "工期要求",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 0,
+              "paragraph_number": null,
+              "table_number": 1,
+              "row_index": 2,
+              "col_index": 0,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 144,
+            "char_end": 150,
+            "surface_text": "60个工作日"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=soe",
+          "nested_table_docx",
+          "workday_vs_calendarday_distractor"
+        ]
+      },
+      {
+        "key": "评标办法",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=soe",
+          "nested_table_docx"
+        ]
+      },
+      {
+        "key": "联合体形式",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=soe",
+          "nested_table_docx"
+        ]
+      }
+    ]
+  },
+  {
+    "doc_sha256": "32abad4313ec692c321995666804f0e15893bfab6525f350e110d2266ff198c4",
+    "format": "docx",
+    "source": "pointer",
+    "url": "https://www.leshan.gov.cn/lsswszf/zzzqgsgg/844956778266693/rBoA12qZMfyATO8nAAA-Tkv7t1A80.docx",
+    "license_note": "Public disclosure from www.leshan.gov.cn; pointer + SHA-256 + annotation only, raw file never redistributed.",
+    "generator": null,
+    "keyset_name": "bidding_award_v1",
+    "keyset_version": "1",
+    "records": [
+      {
+        "key": "项目编号",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=gov"
+        ]
+      },
+      {
+        "key": "招标人",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 2,
+              "paragraph_number": null,
+              "table_number": 1,
+              "row_index": 3,
+              "col_index": 1,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 0,
+            "char_end": 10,
+            "surface_text": "调查监测与测绘管理科"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=gov",
+          "dept_not_legal_entity_distractor"
+        ]
+      },
+      {
+        "key": "中标人",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "四川省测绘产品质量监督检验站"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 2,
+              "paragraph_number": null,
+              "table_number": 1,
+              "row_index": 6,
+              "col_index": 1,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 8,
+            "char_end": 22,
+            "surface_text": "四川省测绘产品质量监督检验站"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=gov"
+        ]
+      },
+      {
+        "key": "中标金额",
+        "expected": "present",
+        "value": {
+          "type": "money",
+          "amount": "199000",
+          "currency": "CNY"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 2,
+              "paragraph_number": null,
+              "table_number": 1,
+              "row_index": 5,
+              "col_index": 1,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 0,
+            "char_end": 6,
+            "surface_text": "19.9万元"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=gov",
+          "unit_wan"
+        ]
+      },
+      {
+        "key": "中标日期",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 2,
+              "paragraph_number": null,
+              "table_number": 1,
+              "row_index": 2,
+              "col_index": 1,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 0,
+            "char_end": 9,
+            "surface_text": "2026年9月3日"
+          },
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 2,
+              "paragraph_number": null,
+              "table_number": 1,
+              "row_index": 7,
+              "col_index": 1,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 5,
+            "char_end": 16,
+            "surface_text": "2026年12月30日"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=gov",
+          "pub_or_end_date_distractor"
+        ]
+      },
+      {
+        "key": "履约保证金比例",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=gov"
+        ]
+      },
+      {
+        "key": "工期要求",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=gov"
+        ]
+      },
+      {
+        "key": "评标办法",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=gov"
+        ]
+      },
+      {
+        "key": "联合体形式",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=gov"
+        ]
+      }
+    ]
+  },
+  {
+    "doc_sha256": "6402b14e108b8936a9cb79a82358d860c6c93eab4154045137e2ec3903e05893",
+    "format": "docx",
+    "source": "pointer",
+    "url": "http://jinan.customs.gov.cn/hhht_customs/attachDir/2026/11/2026110414404150658.docx",
+    "license_note": "Public disclosure from jinan.customs.gov.cn; pointer + SHA-256 + annotation only, raw file never redistributed.",
+    "generator": null,
+    "keyset_name": "bidding_award_v1",
+    "keyset_version": "1",
+    "records": [
+      {
+        "key": "项目编号",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=gov",
+          "doc_stage=solicitation"
+        ]
+      },
+      {
+        "key": "招标人",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "中华人民共和国东乌海关"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 3,
+              "paragraph_number": null,
+              "table_number": 1,
+              "row_index": 2,
+              "col_index": 1,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 0,
+            "char_end": 11,
+            "surface_text": "中华人民共和国东乌海关"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=gov",
+          "doc_stage=solicitation"
+        ]
+      },
+      {
+        "key": "中标人",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=gov",
+          "doc_stage=solicitation"
+        ]
+      },
+      {
+        "key": "中标金额",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 3,
+              "paragraph_number": null,
+              "table_number": 1,
+              "row_index": 3,
+              "col_index": 1,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 0,
+            "char_end": 4,
+            "surface_text": "25万元"
+          },
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 3,
+              "paragraph_number": null,
+              "table_number": 1,
+              "row_index": 13,
+              "col_index": 1,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 50,
+            "char_end": 54,
+            "surface_text": "25万元"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=gov",
+          "doc_stage=solicitation",
+          "budget_distractor"
+        ]
+      },
+      {
+        "key": "中标日期",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=gov",
+          "doc_stage=solicitation"
+        ]
+      },
+      {
+        "key": "履约保证金比例",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 3,
+              "paragraph_number": null,
+              "table_number": 1,
+              "row_index": 13,
+              "col_index": 1,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 447,
+            "char_end": 449,
+            "surface_text": "3%"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=gov",
+          "doc_stage=solicitation",
+          "penalty_percent_distractor"
+        ]
+      },
+      {
+        "key": "工期要求",
+        "expected": "present",
+        "value": {
+          "type": "number",
+          "value": "15",
+          "unit": "天"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 3,
+              "paragraph_number": null,
+              "table_number": 1,
+              "row_index": 13,
+              "col_index": 1,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 155,
+            "char_end": 158,
+            "surface_text": "15天"
+          }
+        ],
+        "distractors": [
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 3,
+              "paragraph_number": null,
+              "table_number": 1,
+              "row_index": 15,
+              "col_index": 1,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 7,
+            "char_end": 12,
+            "surface_text": "3个工作日"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=gov",
+          "doc_stage=solicitation"
+        ]
+      },
+      {
+        "key": "评标办法",
+        "expected": "present",
+        "value": {
+          "type": "enum",
+          "value": "经评审的最低投标价法"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 3,
+              "paragraph_number": null,
+              "table_number": 1,
+              "row_index": 6,
+              "col_index": 1,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 0,
+            "char_end": 4,
+            "surface_text": "最低价法"
+          }
+        ],
+        "distractors": [
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 3,
+              "paragraph_number": null,
+              "table_number": 1,
+              "row_index": 6,
+              "col_index": 1,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 7,
+            "char_end": 12,
+            "surface_text": "综合评分法"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=gov",
+          "doc_stage=solicitation",
+          "checkbox_unchecked_distractor"
+        ]
+      },
+      {
+        "key": "联合体形式",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=gov",
+          "doc_stage=solicitation"
+        ]
+      }
+    ]
+  },
+  {
+    "doc_sha256": "6513fdaaf285028d23a54ce68ddf75ff052cfc7c651e6fb7546227909114525f",
+    "format": "docx",
+    "source": "pointer",
+    "url": "http://www.nbfeyy.com/module/download/downfile.jsp?classid=0&showname=test.docx&filename=b1d561f919304f46802480fcfd786dd8.docx",
+    "license_note": "Public disclosure from www.nbfeyy.com; pointer + SHA-256 + annotation only, raw file never redistributed.",
+    "generator": null,
+    "keyset_name": "bidding_award_v1",
+    "keyset_version": "1",
+    "records": [
+      {
+        "key": "项目编号",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=edu_hosp",
+          "doc_stage=solicitation"
+        ]
+      },
+      {
+        "key": "招标人",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "宁波大学附属妇女儿童医院"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 1,
+              "paragraph_number": 2,
+              "table_number": null,
+              "row_index": null,
+              "col_index": null,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 19,
+            "char_end": 31,
+            "surface_text": "宁波大学附属妇女儿童医院"
+          },
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 38,
+              "paragraph_number": 38,
+              "table_number": null,
+              "row_index": null,
+              "col_index": null,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 2,
+            "char_end": 14,
+            "surface_text": "宁波大学附属妇女儿童医院"
+          },
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 70,
+              "paragraph_number": 70,
+              "table_number": null,
+              "row_index": null,
+              "col_index": null,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 7,
+            "char_end": 19,
+            "surface_text": "宁波大学附属妇女儿童医院"
+          },
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 131,
+              "paragraph_number": 130,
+              "table_number": null,
+              "row_index": null,
+              "col_index": null,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 2,
+            "char_end": 14,
+            "surface_text": "宁波大学附属妇女儿童医院"
+          },
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 132,
+              "paragraph_number": 131,
+              "table_number": null,
+              "row_index": null,
+              "col_index": null,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 29,
+            "char_end": 41,
+            "surface_text": "宁波大学附属妇女儿童医院"
+          },
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 170,
+              "paragraph_number": 169,
+              "table_number": null,
+              "row_index": null,
+              "col_index": null,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 2,
+            "char_end": 14,
+            "surface_text": "宁波大学附属妇女儿童医院"
+          },
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 171,
+              "paragraph_number": 170,
+              "table_number": null,
+              "row_index": null,
+              "col_index": null,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 39,
+            "char_end": 51,
+            "surface_text": "宁波大学附属妇女儿童医院"
+          },
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 190,
+              "paragraph_number": 189,
+              "table_number": null,
+              "row_index": null,
+              "col_index": null,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 2,
+            "char_end": 14,
+            "surface_text": "宁波大学附属妇女儿童医院"
+          },
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 191,
+              "paragraph_number": 190,
+              "table_number": null,
+              "row_index": null,
+              "col_index": null,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 8,
+            "char_end": 20,
+            "surface_text": "宁波大学附属妇女儿童医院"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=edu_hosp",
+          "doc_stage=solicitation"
+        ]
+      },
+      {
+        "key": "中标人",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=edu_hosp",
+          "doc_stage=solicitation"
+        ]
+      },
+      {
+        "key": "中标金额",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 29,
+              "paragraph_number": 29,
+              "table_number": null,
+              "row_index": null,
+              "col_index": null,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 116,
+            "char_end": 121,
+            "surface_text": "4000元"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=edu_hosp",
+          "doc_stage=solicitation",
+          "min_fee_distractor"
+        ]
+      },
+      {
+        "key": "中标日期",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=edu_hosp",
+          "doc_stage=solicitation"
+        ]
+      },
+      {
+        "key": "履约保证金比例",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=edu_hosp",
+          "doc_stage=solicitation"
+        ]
+      },
+      {
+        "key": "工期要求",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 134,
+              "paragraph_number": 133,
+              "table_number": null,
+              "row_index": null,
+              "col_index": null,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 26,
+            "char_end": 32,
+            "surface_text": "90个自然日"
+          },
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 100,
+              "paragraph_number": 100,
+              "table_number": null,
+              "row_index": null,
+              "col_index": null,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 10,
+            "char_end": 13,
+            "surface_text": "60天"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=edu_hosp",
+          "doc_stage=solicitation",
+          "validity_or_force_majeure_distractor"
+        ]
+      },
+      {
+        "key": "评标办法",
+        "expected": "present",
+        "value": {
+          "type": "enum",
+          "value": "综合评估法"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 118,
+              "paragraph_number": 118,
+              "table_number": null,
+              "row_index": null,
+              "col_index": null,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 7,
+            "char_end": 12,
+            "surface_text": "综合评分法"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=edu_hosp",
+          "doc_stage=solicitation"
+        ]
+      },
+      {
+        "key": "联合体形式",
+        "expected": "present",
+        "value": {
+          "type": "boolean",
+          "value": false
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "docx",
+              "body_index": 15,
+              "paragraph_number": 15,
+              "table_number": null,
+              "row_index": null,
+              "col_index": null,
+              "row_span": 1,
+              "col_span": 1,
+              "style_name": null
+            },
+            "char_start": 5,
+            "char_end": 11,
+            "surface_text": "不接受联合体"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=edu_hosp",
+          "doc_stage=solicitation"
+        ]
+      }
+    ]
+  },
+  {
+    "doc_sha256": "60f512b3cce410e76ac216e8c9a73adf33bffe8f77a8b97432fa88eb9d3b809b",
+    "format": "xlsx",
+    "source": "pointer",
+    "url": "http://www.dg.gov.cn/attachment/0/325/325622/4357861.xlsx",
+    "license_note": "Public disclosure from www.dg.gov.cn; pointer + SHA-256 + annotation only, raw file never redistributed.",
+    "generator": null,
+    "keyset_name": "bidding_award_v1",
+    "keyset_version": "1",
+    "records": [
+      {
+        "key": "项目编号",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=gov",
+          "doc_stage=negative_budget_sheet"
+        ]
+      },
+      {
+        "key": "招标人",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [
+          {
+            "locator": {
+              "format": "xlsx",
+              "sheet_index": 0,
+              "sheet_name": "Page1",
+              "cell": "C5",
+              "cell_range": null,
+              "row_number": 5,
+              "column_number": 3,
+              "hidden": false,
+              "formula": null,
+              "number_format": null,
+              "raw_value": null
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "东莞市东城文化服务中心"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=gov",
+          "doc_stage=negative_budget_sheet",
+          "budget_entity_distractor"
+        ]
+      },
+      {
+        "key": "中标人",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=gov",
+          "doc_stage=negative_budget_sheet"
+        ]
+      },
+      {
+        "key": "中标金额",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [
+          {
+            "locator": {
+              "format": "xlsx",
+              "sheet_index": 0,
+              "sheet_name": "Page1",
+              "cell": "C8",
+              "cell_range": null,
+              "row_number": 8,
+              "column_number": 3,
+              "hidden": false,
+              "formula": null,
+              "number_format": null,
+              "raw_value": null
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "250000"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=gov",
+          "doc_stage=negative_budget_sheet",
+          "budget_distractor"
+        ]
+      },
+      {
+        "key": "中标日期",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=gov",
+          "doc_stage=negative_budget_sheet"
+        ]
+      },
+      {
+        "key": "履约保证金比例",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=gov",
+          "doc_stage=negative_budget_sheet"
+        ]
+      },
+      {
+        "key": "工期要求",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=gov",
+          "doc_stage=negative_budget_sheet"
+        ]
+      },
+      {
+        "key": "评标办法",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=gov",
+          "doc_stage=negative_budget_sheet"
+        ]
+      },
+      {
+        "key": "联合体形式",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=gov",
+          "doc_stage=negative_budget_sheet"
+        ]
+      }
+    ]
+  },
+  {
+    "doc_sha256": "dd557e23b80dd693fe05da0c63b1fa5cc8222bcd3cf60a963124aaf14f3e3df3",
+    "format": "xlsx",
+    "source": "pointer",
+    "url": "http://www.dg.gov.cn/attachment/0/325/325623/4357861.xlsx",
+    "license_note": "Public disclosure from www.dg.gov.cn; pointer + SHA-256 + annotation only, raw file never redistributed.",
+    "generator": null,
+    "keyset_name": "bidding_award_v1",
+    "keyset_version": "1",
+    "records": [
+      {
+        "key": "项目编号",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=gov",
+          "doc_stage=negative_budget_sheet"
+        ]
+      },
+      {
+        "key": "招标人",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [
+          {
+            "locator": {
+              "format": "xlsx",
+              "sheet_index": 0,
+              "sheet_name": "Page1",
+              "cell": "C5",
+              "cell_range": null,
+              "row_number": 5,
+              "column_number": 3,
+              "hidden": false,
+              "formula": null,
+              "number_format": null,
+              "raw_value": null
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "东莞市东城文化服务中心"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=gov",
+          "doc_stage=negative_budget_sheet",
+          "budget_entity_distractor"
+        ]
+      },
+      {
+        "key": "中标人",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=gov",
+          "doc_stage=negative_budget_sheet"
+        ]
+      },
+      {
+        "key": "中标金额",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [
+          {
+            "locator": {
+              "format": "xlsx",
+              "sheet_index": 0,
+              "sheet_name": "Page1",
+              "cell": "C8",
+              "cell_range": null,
+              "row_number": 8,
+              "column_number": 3,
+              "hidden": false,
+              "formula": null,
+              "number_format": null,
+              "raw_value": null
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "590000"
+          },
+          {
+            "locator": {
+              "format": "xlsx",
+              "sheet_index": 0,
+              "sheet_name": "Page1",
+              "cell": "G14",
+              "cell_range": null,
+              "row_number": 14,
+              "column_number": 7,
+              "hidden": false,
+              "formula": null,
+              "number_format": null,
+              "raw_value": null
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "59万元"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=gov",
+          "doc_stage=negative_budget_sheet",
+          "budget_distractor"
+        ]
+      },
+      {
+        "key": "中标日期",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=gov",
+          "doc_stage=negative_budget_sheet"
+        ]
+      },
+      {
+        "key": "履约保证金比例",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=gov",
+          "doc_stage=negative_budget_sheet"
+        ]
+      },
+      {
+        "key": "工期要求",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=gov",
+          "doc_stage=negative_budget_sheet"
+        ]
+      },
+      {
+        "key": "评标办法",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=gov",
+          "doc_stage=negative_budget_sheet"
+        ]
+      },
+      {
+        "key": "联合体形式",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=gov",
+          "doc_stage=negative_budget_sheet"
+        ]
+      }
+    ]
+  }
+]

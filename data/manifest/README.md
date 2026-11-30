@@ -33,3 +33,13 @@ size of the file as it was downloaded, and the search keyword. **No documents ar
 - The Shanghai Stock Exchange site was **not** used for downloading: its file server answers automated requests
   with a JavaScript challenge, and this project does not try to get around it.
 - Verification: the hash lets a user who has downloaded the same file check that it is identical.
+
+## Multi-source annotated pointer benchmark: `pointer/multisource_real_v1/`
+
+37 public documents across **13 web domains / 7 institutional source families** and **all 3 formats** (`22 PDF`, `10 DOCX`, `4 XLSX`, plus 1 additional listed-company bidding PDF = `23 PDF + 10 DOCX + 4 XLSX = 37` files, `333` field-level ground-truth records across `procurement_v1` and `bidding_award_v1`):
+
+- `pointer_manifest.jsonl` — source URL, SHA-256, byte size, format, institutional source family, domain, and non-redistribution note for each document.
+- `real_procurement_gold.json` — 18 `GoldDocument`s (`source="pointer"`, `keyset="procurement_v1"`, 162 records: 64 `present`, 98 `absent`).
+- `real_bidding_gold.json` — 19 `GoldDocument`s (`source="pointer"`, `keyset="bidding_award_v1"` unseen in LoRA training, 171 records: 62 `present`, 109 `absent`).
+- `scripts/download_real_benchmark.py` — polite downloader and SHA-256 verifier (stores raw files strictly outside the git repository; never bypasses anti-bot challenges). All native coordinates in `GoldDocument` were extracted independently (`pdfminer.six` LTChar boxes, `python-docx` XML elements, `openpyxl` cells) and audited against the raw documents, with zero PII (0 personal mobile numbers, 0 personal ID cards).
+
