@@ -19,6 +19,7 @@
 
 from __future__ import annotations
 
+import math
 import statistics
 import unicodedata
 from collections.abc import Mapping, Sequence
@@ -138,7 +139,7 @@ def _glyphs(chars: Sequence[PdfChar]) -> list[_Glyph]:
             continue
         b = c.bbox
         h = b.y1 - b.y0
-        size = c.font_size if c.font_size and c.font_size > 0 else max(h, 1.0)
+        size = c.font_size if (c.font_size is not None and math.isfinite(c.font_size) and c.font_size > 0) else max(h, 1.0)
         if t.isspace():
             out.append(_Glyph(" ", b.x0, b.y0, b.x1, b.y1, size, True))
             continue

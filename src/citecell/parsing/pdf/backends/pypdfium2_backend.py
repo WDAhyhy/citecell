@@ -14,8 +14,13 @@ from pathlib import Path
 import pypdfium2 as pdfium
 import pypdfium2.raw as pdfium_c
 
-from citecell.models import BBox, PdfChar, PdfPageInfo
 from citecell.interfaces import UnsupportedDocumentError
+from citecell.models import PdfChar, PdfPageInfo
+from citecell.parsing.pdf.backends._geometry import (
+    normalize_char_bbox,
+    normalize_font_size,
+    normalize_page_box,
+)
 
 logger = logging.getLogger("citecell.parsing.pdf")
 
@@ -34,9 +39,11 @@ class Pypdfium2Backend:
     def open(self, path: Path) -> None:
         try:
             self._doc = pdfium.PdfDocument(str(path))
-        except pdfium.PdfiumError as exc:
+        except UnsupportedDocumentError:
+            raise
+        except Exception:
             # 异常信息里可能含路径，统一替换为通用说明（隐私，ARCH §12）。
-            raise UnsupportedDocumentError("PDF 无法打开（加密、损坏或格式不受支持）") from exc
+            raise UnsupportedDocumentError("PDF 无法打开（加密、损坏或格式不受支持）") from None
 
     def _require(self) -> pdfium.PdfDocument:
         if self._doc is None:
@@ -45,57 +52,76 @@ class Pypdfium2Backend:
 
     def pages(self) -> list[PdfPageInfo]:
         doc = self._require()
-        out: list[PdfPageInfo] = []
-        for i in range(len(doc)):
-            page = doc[i]
-            left, bottom, right, top = page.get_cropbox()
-            out.append(
-                PdfPageInfo(
-                    page_number=i + 1,
-                    width=float(right - left),
-                    height=float(top - bottom),
-                    rotation=int(page.get_rotation()),
+        try:
+            out: list[PdfPageInfo] = []
+            for i in range(len(doc)):
+                page = doc[i]
+                left, bottom, right, top = normalize_page_box(page.get_cropbox())
+                out.append(
+                    PdfPageInfo(
+                        page_number=i + 1,
+                        width=float(right - left),
+                        height=float(top - bottom),
+                        rotation=int(page.get_rotation()),
+                    )
                 )
-            )
-        return out
+            return out
+        except UnsupportedDocumentError:
+            raise
+        except Exception:
+            raise UnsupportedDocumentError("PDF 页面尺寸无效") from None
 
     def iter_chars(self, page_number: int):
         doc = self._require()
-        page = doc[page_number - 1]
-        left, bottom, right, top = page.get_cropbox()
-        textpage = page.get_textpage()
+        try:
+            page = doc[page_number - 1]
+            left, _bottom, _right, top = normalize_page_box(page.get_cropbox())
+            textpage = page.get_textpage()
+        except UnsupportedDocumentError:
+            raise
+        except Exception:
+            raise UnsupportedDocumentError("PDF 页面解析失败") from None
+
         try:
             n = textpage.count_chars()
             i = 0
             while i < n:
-                text = textpage.get_text_range(i, 1)
-                step = 1
-                # PDFium 按 UTF-16 代码单元计数：非 BMP 字符以代理对出现，需要合并。
-                # 未用真实非 BMP 字体验证（T4 测试未覆盖），见最终回复的已知缺陷。
-                if text and ord(text[0]) in _HIGH_SURROGATE and i + 1 < n:
-                    pair = text + textpage.get_text_range(i + 1, 1)
-                    text = pair.encode("utf-16", "surrogatepass").decode("utf-16", "replace")
-                    step = 2
-                generated = bool(pdfium_c.FPDFText_IsGenerated(textpage.raw, i))
-                fx0, fbottom, fx1, ftop = textpage.get_charbox(i, loose=True)
-                size = float(pdfium_c.FPDFText_GetFontSize(textpage.raw, i))
-                bbox = BBox(
-                    x0=float(fx0 - left),
-                    y0=float(top - ftop),
-                    x1=float(fx1 - left),
-                    y1=float(top - fbottom),
-                )
-                yield PdfChar(
-                    text=text,
-                    bbox=bbox,
-                    font_size=size if size > 0 else None,
-                    generated=generated,
-                )
+                try:
+                    text = textpage.get_text_range(i, 1)
+                    step = 1
+                    # PDFium 按 UTF-16 代码单元计数：非 BMP 字符以代理对出现，需要合并。
+                    # 未用真实非 BMP 字体验证（T4 测试未覆盖），见最终回复的已知缺陷。
+                    if text and ord(text[0]) in _HIGH_SURROGATE and i + 1 < n:
+                        pair = text + textpage.get_text_range(i + 1, 1)
+                        text = pair.encode("utf-16", "surrogatepass").decode("utf-16", "replace")
+                        step = 2
+                    generated = bool(pdfium_c.FPDFText_IsGenerated(textpage.raw, i))
+                    fx0, fbottom, fx1, ftop = textpage.get_charbox(i, loose=True)
+                    raw_size = pdfium_c.FPDFText_GetFontSize(textpage.raw, i)
+                    bbox = normalize_char_bbox(fx0, fbottom, fx1, ftop, left=left, top=top)
+                    char_obj = PdfChar(
+                        text=text,
+                        bbox=bbox,
+                        font_size=normalize_font_size(raw_size),
+                        generated=generated,
+                    )
+                except UnsupportedDocumentError:
+                    raise
+                except Exception:
+                    raise UnsupportedDocumentError("PDF 页面解析失败") from None
+                yield char_obj
                 i += step
         finally:
-            textpage.close()
+            try:
+                textpage.close()
+            except Exception:
+                pass
 
     def close(self) -> None:
         if self._doc is not None:
-            self._doc.close()
+            doc = self._doc
             self._doc = None
+            try:
+                doc.close()
+            except Exception:
+                pass
