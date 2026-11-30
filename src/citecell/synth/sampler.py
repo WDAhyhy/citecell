@@ -59,7 +59,7 @@ def sample_value(spec: KeySpec, rng: random.Random) -> NormalizedValue:
     """按键的值类型随机生成一个规范化真值。"""
     vt = spec.value_type
     if vt == ValueType.TEXT:
-        if spec.key in ("甲方", "乙方"):
+        if spec.key.endswith(("方", "人", "单位", "商")):
             return TextValue(text=_fake_name(rng))
         return TextValue(text=f"HT-{rng.randint(2024, 2026)}-{rng.randint(1, 9999):04d}")
     if vt == ValueType.MONEY:

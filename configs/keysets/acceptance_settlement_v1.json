@@ -1,0 +1,72 @@
+{
+  "name": "acceptance_settlement_v1",
+  "version": "1",
+  "keys": [
+    {
+      "key": "验收单号",
+      "description": "项目验收结算单的编号",
+      "value_type": "text",
+      "aliases": ["结算单号", "验收编号"]
+    },
+    {
+      "key": "建设单位",
+      "description": "项目业主或建设委托单位（虚构名称）",
+      "value_type": "text",
+      "aliases": ["业主方", "发包人"]
+    },
+    {
+      "key": "承建单位",
+      "description": "项目实施或承建供应商（虚构名称）",
+      "value_type": "text",
+      "aliases": ["施工方", "承包人"]
+    },
+    {
+      "key": "结算金额",
+      "description": "经审定的项目最终结算总额，统一换算为元",
+      "value_type": "money",
+      "aliases": ["审定结算价", "最终结算总额", "决算金额"],
+      "currency": "CNY"
+    },
+    {
+      "key": "验收日期",
+      "description": "项目竣工或终验完成日期",
+      "value_type": "date",
+      "aliases": ["竣工验收日", "终验日期"]
+    },
+    {
+      "key": "质保金比例",
+      "description": "留存的质量保证金占结算金额的百分比",
+      "value_type": "percent",
+      "aliases": ["质量保证金比例", "留存质保比例"]
+    },
+    {
+      "key": "缺陷责任期",
+      "description": "验收后承建单位承担缺陷修复责任的月数",
+      "value_type": "number",
+      "unit": "月",
+      "aliases": ["质保责任期", "保修责任期"]
+    },
+    {
+      "key": "验收结论",
+      "description": "验收组出具的最终评定结论",
+      "value_type": "enum",
+      "aliases": ["评定结论", "验收意见"],
+      "enum_options": [
+        {"value": "验收合格", "aliases": ["综合评定合格"]},
+        {"value": "有条件通过", "aliases": ["附条件验收通过"]},
+        {"value": "限期整改", "aliases": ["责令限期整改"]},
+        {"value": "暂缓验收", "aliases": ["延期复验"]}
+      ]
+    },
+    {
+      "key": "一次性通过",
+      "description": "项目是否在首次验收时即获通过",
+      "value_type": "boolean",
+      "aliases": ["初验情况", "验收批次口径"],
+      "enum_options": [
+        {"value": "true", "aliases": ["一次验收通过", "初验合格"]},
+        {"value": "false", "aliases": ["复验通过", "整改后通过"]}
+      ]
+    }
+  ]
+}

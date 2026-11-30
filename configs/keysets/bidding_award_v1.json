@@ -1,0 +1,72 @@
+{
+  "name": "bidding_award_v1",
+  "version": "1",
+  "keys": [
+    {
+      "key": "项目编号",
+      "description": "招标采购项目的编号",
+      "value_type": "text",
+      "aliases": ["招标编号", "采购项目号"]
+    },
+    {
+      "key": "招标人",
+      "description": "组织招标的采购单位（虚构名称）",
+      "value_type": "text",
+      "aliases": ["采购人", "发包单位"]
+    },
+    {
+      "key": "中标人",
+      "description": "获评中标或成交的供应商（虚构名称）",
+      "value_type": "text",
+      "aliases": ["成交供应商", "中标单位"]
+    },
+    {
+      "key": "中标金额",
+      "description": "中标或成交总金额，统一换算为元",
+      "value_type": "money",
+      "aliases": ["成交金额", "中标总价", "成交总价"],
+      "currency": "CNY"
+    },
+    {
+      "key": "中标日期",
+      "description": "中标成交通知书签发日期",
+      "value_type": "date",
+      "aliases": ["定标日期", "通知书发出日期"]
+    },
+    {
+      "key": "履约保证金比例",
+      "description": "履约保证金占中标金额的百分比",
+      "value_type": "percent",
+      "aliases": ["履约担保比例", "保证金占比"]
+    },
+    {
+      "key": "工期要求",
+      "description": "项目履约或交付所需总天数",
+      "value_type": "number",
+      "unit": "天",
+      "aliases": ["施工工期", "履约工期"]
+    },
+    {
+      "key": "评标办法",
+      "description": "项目采用的评审与定标方法",
+      "value_type": "enum",
+      "aliases": ["评审办法", "定标方式"],
+      "enum_options": [
+        {"value": "综合评估法", "aliases": ["综合评分法"]},
+        {"value": "经评审的最低投标价法", "aliases": ["最低评标价法"]},
+        {"value": "竞争性磋商", "aliases": ["磋商评审"]},
+        {"value": "单一来源谈判", "aliases": ["单一来源评审"]}
+      ]
+    },
+    {
+      "key": "联合体形式",
+      "description": "是否接受或采用联合体投标中标",
+      "value_type": "boolean",
+      "aliases": ["联合体情况", "投标组织口径"],
+      "enum_options": [
+        {"value": "true", "aliases": ["接受联合体", "联合体中标"]},
+        {"value": "false", "aliases": ["不接受联合体", "独立中标"]}
+      ]
+    }
+  ]
+}

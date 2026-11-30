@@ -1,0 +1,72 @@
+{
+  "name": "equipment_quote_v1",
+  "version": "1",
+  "keys": [
+    {
+      "key": "报价单号",
+      "description": "设备采购报价单的编号",
+      "value_type": "text",
+      "aliases": ["报价编号", "询报价单号"]
+    },
+    {
+      "key": "询价单位",
+      "description": "发起设备询价的采购单位（虚构名称）",
+      "value_type": "text",
+      "aliases": ["采购单位", "需求方"]
+    },
+    {
+      "key": "报价单位",
+      "description": "提交设备报价的供货单位（虚构名称）",
+      "value_type": "text",
+      "aliases": ["供货商", "报价商"]
+    },
+    {
+      "key": "报价总额",
+      "description": "设备报价总金额，统一换算为元",
+      "value_type": "money",
+      "aliases": ["设备总价", "报价合计", "总报价"],
+      "currency": "CNY"
+    },
+    {
+      "key": "报价日期",
+      "description": "报价单出具日期",
+      "value_type": "date",
+      "aliases": ["出价日期", "报价时间"]
+    },
+    {
+      "key": "增值税率",
+      "description": "设备报价适用的增值税税率百分比",
+      "value_type": "percent",
+      "aliases": ["税率", "适用税率"]
+    },
+    {
+      "key": "供货周期",
+      "description": "确认订单后完成设备供货所需天数",
+      "value_type": "number",
+      "unit": "天",
+      "aliases": ["备货期", "交付天数"]
+    },
+    {
+      "key": "运输方式",
+      "description": "设备发运与物流方式",
+      "value_type": "enum",
+      "aliases": ["配送方式", "发运方式"],
+      "enum_options": [
+        {"value": "公路运输", "aliases": ["汽运", "陆路汽运"]},
+        {"value": "铁路运输", "aliases": ["铁运", "铁路货运"]},
+        {"value": "航空运输", "aliases": ["空运", "航空快运"]},
+        {"value": "专车直达", "aliases": ["专车配送", "整车直发"]}
+      ]
+    },
+    {
+      "key": "安装调试",
+      "description": "报价是否包含现场安装调试服务",
+      "value_type": "boolean",
+      "aliases": ["安装情况", "调试安排"],
+      "enum_options": [
+        {"value": "true", "aliases": ["含安装调试", "包安装"]},
+        {"value": "false", "aliases": ["不含安装", "仅设备交货"]}
+      ]
+    }
+  ]
+}

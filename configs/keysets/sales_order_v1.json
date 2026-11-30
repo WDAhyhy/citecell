@@ -1,0 +1,72 @@
+{
+  "name": "sales_order_v1",
+  "version": "1",
+  "keys": [
+    {
+      "key": "订单编号",
+      "description": "销售供货订单的编号",
+      "value_type": "text",
+      "aliases": ["订单号", "供货单号"]
+    },
+    {
+      "key": "买受人",
+      "description": "购买货物的采购方（虚构名称）",
+      "value_type": "text",
+      "aliases": ["采购方", "需方"]
+    },
+    {
+      "key": "出卖人",
+      "description": "提供货物的销售方（虚构名称）",
+      "value_type": "text",
+      "aliases": ["供货方", "销方"]
+    },
+    {
+      "key": "订单总额",
+      "description": "订单货款总价，统一换算为元",
+      "value_type": "money",
+      "aliases": ["订单金额", "货款总额", "总价款"],
+      "currency": "CNY"
+    },
+    {
+      "key": "交货日期",
+      "description": "约定的货物交付日期",
+      "value_type": "date",
+      "aliases": ["交付日期", "到货日期"]
+    },
+    {
+      "key": "预付款比例",
+      "description": "预付款占订单总额的百分比",
+      "value_type": "percent",
+      "aliases": ["定金比例", "首付款比例"]
+    },
+    {
+      "key": "交货期",
+      "description": "自订单生效起至完成交货的天数",
+      "value_type": "number",
+      "unit": "天",
+      "aliases": ["供货期", "发货周期"]
+    },
+    {
+      "key": "结算方式",
+      "description": "货款结算支付方式",
+      "value_type": "enum",
+      "aliases": ["付款方式", "支付方式"],
+      "enum_options": [
+        {"value": "电汇", "aliases": ["T/T电汇", "银行电汇"]},
+        {"value": "银行承兑汇票", "aliases": ["银承", "承兑汇票"]},
+        {"value": "信用证", "aliases": ["国内信用证"]},
+        {"value": "转账", "aliases": ["对公转账", "银行转账"]}
+      ]
+    },
+    {
+      "key": "运费承担",
+      "description": "订单价格是否包含运费（由卖方承担）",
+      "value_type": "boolean",
+      "aliases": ["运费方式", "运费口径"],
+      "enum_options": [
+        {"value": "true", "aliases": ["含运费", "卖方承担运费"]},
+        {"value": "false", "aliases": ["不含运费", "买方自提"]}
+      ]
+    }
+  ]
+}

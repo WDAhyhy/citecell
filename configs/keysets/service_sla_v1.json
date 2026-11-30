@@ -1,0 +1,72 @@
+{
+  "name": "service_sla_v1",
+  "version": "1",
+  "keys": [
+    {
+      "key": "协议编号",
+      "description": "技术服务协议的编号",
+      "value_type": "text",
+      "aliases": ["服务协议号", "单据编号"]
+    },
+    {
+      "key": "委托方",
+      "description": "接受技术服务的委托单位（虚构名称）",
+      "value_type": "text",
+      "aliases": ["客户方", "发包方"]
+    },
+    {
+      "key": "服务商",
+      "description": "提供技术服务的承接单位（虚构名称）",
+      "value_type": "text",
+      "aliases": ["受托方", "技术服务方"]
+    },
+    {
+      "key": "服务费总额",
+      "description": "技术服务总费用，统一换算为元",
+      "value_type": "money",
+      "aliases": ["服务总价", "协议金额", "技术服务费"],
+      "currency": "CNY"
+    },
+    {
+      "key": "生效日期",
+      "description": "技术服务协议正式生效日期",
+      "value_type": "date",
+      "aliases": ["起始日期", "协议生效日"]
+    },
+    {
+      "key": "尾款比例",
+      "description": "终验后支付的尾款占服务费总额的百分比",
+      "value_type": "percent",
+      "aliases": ["终验付款比例", "结算尾款占比"]
+    },
+    {
+      "key": "服务周期",
+      "description": "技术支持与维保服务持续时长",
+      "value_type": "number",
+      "unit": "月",
+      "aliases": ["维保期限", "服务时长"]
+    },
+    {
+      "key": "服务等级",
+      "description": "约定的服务级别（SLA）档次",
+      "value_type": "enum",
+      "aliases": ["SLA等级", "保障级别"],
+      "enum_options": [
+        {"value": "标准级", "aliases": ["标准服务级", "基础标准级"]},
+        {"value": "金牌级", "aliases": ["金牌服务级"]},
+        {"value": "关键业务级", "aliases": ["核心业务级"]},
+        {"value": "驻场专属级", "aliases": ["专属驻场级"]}
+      ]
+    },
+    {
+      "key": "驻场安排",
+      "description": "是否提供工程师现场驻场服务",
+      "value_type": "boolean",
+      "aliases": ["驻场方式", "支持形式"],
+      "enum_options": [
+        {"value": "true", "aliases": ["提供驻场", "现场驻点"]},
+        {"value": "false", "aliases": ["远程支持", "非驻场"]}
+      ]
+    }
+  ]
+}
