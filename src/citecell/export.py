@@ -41,23 +41,29 @@ from citecell.models import (
     XlsxLocator,
 )
 
-# 可能被电子表格解释为公式的开头字符（ASCII 与全角），以及制表符、回车。
+# XML 1.0 与 openpyxl 禁止的控制字符、孤立代理项与非字符；保留合法的 \t (0x09)、\n (0x0a)、\r (0x0d)。
+_ILLEGAL_XML_CHARS = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff\ufffe\uffff]")
+_LONE_SURROGATES = re.compile(r"[\ud800-\udfff]")
+# 可能被电子表格解释为公式的开头字符（ASCII 与全角），以及制表符、回车、换行。
 _FORMULA_START = frozenset("=+-@＝＋－＠")
-_CONTROL_START = ("\t", "\r")
-# 电子表格可能忽略的前导填充字符：零宽字符、BOM、全角空格、不换行空格、ASCII 空格。
-_LEADING_FILLER = "​‌‍⁠﻿　  "
+_CONTROL_START = ("\t", "\r", "\n")
+# 电子表格可能忽略的前导填充字符：零宽字符、BOM、全角空格、不换行空格、ASCII 空格与控制空白。
+_LEADING_FILLER = "​‌‍⁠﻿　  \t\r\n"
 # 真正的数字（千分位、小数、百分号、"元"）原样输出，不加防护。
 _REAL_NUMBER = re.compile(r"-?(\d{1,3}(,\d{3})+|\d+)(\.\d+)?(%|元)?")
 
 
 def guard_cell(text: str) -> str:
-    """公式注入防护（幂等）。
+    """XML 非法字符清洗 + 公式注入防护（严格先剥离非法字符再做公式检查，整体幂等）。
 
+    * 第一步剥离 XML 非法控制字符，防止 ``"\\x07=1+1"`` 绕过公式注入检查，
+      同时避免 openpyxl 抛出嵌入单元格正文的 ``IllegalCharacterError``；
     * 纯数字白名单原样返回；
-    * 去掉前导填充字符后以 ``= + - @``（或全角等价字符）开头，或以制表符/回车开头，
+    * 去掉前导填充字符后以 ``= + - @``（或全角等价字符）开头，或以制表符/回车/换行开头，
       则在前面加单引号；
     * 已经带单引号的内容不再加第二个（只有公式型开头才加，而 ``'`` 本身不在该集合中）。
     """
+    text = _ILLEGAL_XML_CHARS.sub("", text)
     if not text or _REAL_NUMBER.fullmatch(text):
         return text
     core = text.lstrip(_LEADING_FILLER)
@@ -196,7 +202,7 @@ def correction_table(corrections: Mapping[tuple[str, str], Correction]) -> list[
 
 
 def write_results_json(result: RunResult, path: Path) -> None:
-    path.write_text(canonical_json(result), encoding="utf-8")
+    path.write_text(_LONE_SURROGATES.sub("\ufffd", canonical_json(result)), encoding="utf-8")
 
 
 def write_csv(rows: Sequence[Sequence[str]], path: Path) -> None:
@@ -256,7 +262,7 @@ def append_correction(path: Path, correction: Correction) -> None:
     """追加一条人工复核动作（JSONL，每行一条规范 JSON）。不修改已有行。"""
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf-8") as fh:
-        fh.write(canonical_json(correction) + "\n")
+        fh.write(_LONE_SURROGATES.sub("\ufffd", canonical_json(correction)) + "\n")
 
 
 def load_corrections(path: Path) -> dict[tuple[str, str], Correction]:

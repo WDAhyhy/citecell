@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import importlib.metadata
 import platform
+import re
 from collections.abc import Sequence
 from datetime import datetime
 
@@ -32,6 +33,14 @@ from citecell.verify.verifier import VERIFIER_VERSION
 
 _CORE_DISTRIBUTIONS = ("pydantic", "httpx", "python-docx", "openpyxl", "defusedxml", "pypdfium2")
 _PDF_DISTRIBUTIONS = {"pypdfium2": "pypdfium2", "pdfminer": "pdfminer.six"}
+RUN_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$")
+
+
+def validate_run_id(run_id: str) -> str:
+    """校验 ``run_id``：1–64 个 ASCII 字母/数字/下划线/连字符，首字符必须为字母或数字。"""
+    if not isinstance(run_id, str) or not RUN_ID_RE.fullmatch(run_id):
+        raise ValueError("run_id 只能包含字母、数字、下划线与连字符（1–64 字符）")
+    return run_id
 
 
 def collect_dependencies(pdf_backend: str) -> dict[str, str]:
@@ -82,6 +91,7 @@ def build_manifest(
     usage: UsageStats,
     notes: str | None = None,
 ) -> RunManifest:
+    run_id = validate_run_id(run_id)
     return RunManifest(
         run_id=run_id,
         citecell_version=__version__,
@@ -107,4 +117,4 @@ def build_manifest(
     )
 
 
-__all__ = ["build_manifest", "collect_dependencies", "static_components"]
+__all__ = ["RUN_ID_RE", "build_manifest", "collect_dependencies", "static_components", "validate_run_id"]

@@ -17,6 +17,8 @@ from collections import Counter
 from collections.abc import Sequence
 from pathlib import Path
 
+from pydantic import ValidationError
+
 from citecell.backends import (
     DEFAULT_CACHE_ROOT,
     PROFILE_NAMES,
@@ -35,6 +37,8 @@ from citecell.export import (
     write_xlsx,
 )
 from citecell.extract.pipeline import build_pipeline
+from citecell.interfaces import BackendError, UnsupportedDocumentError
+from citecell.manifest import validate_run_id
 from citecell.models import (
     DifficultyConfig,
     DocFormat,
@@ -52,7 +56,16 @@ logger = logging.getLogger("citecell.cli")
 
 # ---------------------------------------------------------------- extract
 def _cmd_extract(args: argparse.Namespace) -> int:
+    run_id = validate_run_id(args.run_id) if args.run_id is not None else uuid.uuid4().hex[:16]
+    out_root = Path(args.out)
+    out_dir = out_root / run_id
+    if out_dir.resolve().parent != out_root.resolve():
+        raise ValueError("run_id 只能包含字母、数字、下划线与连字符（1–64 字符）")
+    if out_dir.exists() or out_dir.is_symlink():
+        raise FileExistsError("运行输出目录已存在，请指定新的 --run-id")
+
     keyset = KeySet.model_validate_json(Path(args.keyset).read_text(encoding="utf-8"))
+    corrections = load_corrections(Path(args.corrections)) if args.corrections else None
     cache = None if args.no_cache else FileResponseCache(Path(args.cache_dir))
     inner = OpenAICompatibleBackend(
         base_url=args.base_url,
@@ -74,19 +87,17 @@ def _cmd_extract(args: argparse.Namespace) -> int:
         overrides["max_semantic_retries"] = args.max_semantic_retries
     config = base.model_copy(update=overrides)
 
-    run_id = args.run_id or uuid.uuid4().hex[:16]
     pipeline = build_pipeline(backend, config)
     result: RunResult = asyncio.run(
         pipeline.run([Path(p) for p in args.paths], keyset, config, run_id=run_id)
     )
 
-    out_dir = Path(args.out) / run_id
-    out_dir.mkdir(parents=True, exist_ok=True)
+    out_root.mkdir(parents=True, exist_ok=True)
+    out_dir.mkdir(parents=False, exist_ok=False)
     (out_dir / "manifest.json").write_text(canonical_json(result.manifest), encoding="utf-8")
     write_results_json(result, out_dir / "results.json")
     write_csv(values_table(result, keyset), out_dir / "results_values.csv")
     write_csv(evidence_table(result), out_dir / "results_evidence.csv")
-    corrections = load_corrections(Path(args.corrections)) if args.corrections else None
     write_xlsx(result, keyset, out_dir / "results.xlsx", corrections=corrections)
 
     counts = Counter(r.status.value for d in result.documents for r in d.records)
@@ -196,18 +207,48 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _format_validation_error(exc: ValidationError) -> str:
+    """仅格式化字段位置与错误类型，绝不输出原始输入值、额外键名或校验器回显内容。"""
+    items: list[str] = []
+    for err in exc.errors(include_input=False, include_url=False, include_context=False):
+        etype = str(err.get("type", "validation_error"))
+        raw_loc = err.get("loc", ())
+        if etype == "extra_forbidden" and raw_loc:
+            loc_parts = [*(str(p) for p in raw_loc[:-1]), "<extra>"]
+        else:
+            loc_parts = [str(p) for p in raw_loc]
+        loc_str = ".".join(loc_parts) or "<root>"
+        items.append(f"{loc_str}:{etype}")
+    summary = ", ".join(items[:10])
+    if len(items) > 10:
+        summary += f" (+{len(items) - 10} more)"
+    return f"数据校验失败（{exc.title}）：{summary}"
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     parser = build_parser()
-    args = parser.parse_args(argv)
+    try:
+        args = parser.parse_args(argv)
+    except SystemExit as exc:
+        return exc.code if isinstance(exc.code, int) else (0 if exc.code is None else 2)
     if not hasattr(args, "func"):
         parser.print_help()
         return 2
     try:
         return int(args.func(args))
-    except (OSError, ValueError) as exc:
+    except ValidationError as exc:
+        print(f"错误（ValidationError）：{_format_validation_error(exc)}", file=sys.stderr)
+        return 2
+    except json.JSONDecodeError as exc:
+        print(f"错误（JSONDecodeError）：JSON 解析失败（行 {exc.lineno} 列 {exc.colno}）", file=sys.stderr)
+        return 2
+    except (UnsupportedDocumentError, BackendError, ValueError, OSError) as exc:
         print(f"错误（{type(exc).__name__}）：{str(exc)[:300]}", file=sys.stderr)
         return 2
+    except Exception as exc:
+        print(f"内部错误（{type(exc).__name__}）", file=sys.stderr)
+        return 1
 
 
 __all__ = ["build_parser", "main"]

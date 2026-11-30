@@ -95,6 +95,15 @@ class LLMCandidateProducer:
         self._verifier = verifier
         self.producer_id = producer_id or f"llm:{backend.backend_id}"
 
+    def _request_hash(self, request: ChatRequest, model: str) -> str:
+        key_fn = getattr(self._backend, "key_for", None)
+        if callable(key_fn):
+            return key_fn(request)
+        try:
+            return request_sha256(request, self._backend.info())
+        except TypeError:
+            return request_sha256(request, model)
+
     async def produce(self, doc: ParsedDocument, keys: Sequence[KeySpec], config: RunConfig) -> ProducerOutput:
         specs = list(keys)
         if not specs:
@@ -160,7 +169,7 @@ class LLMCandidateProducer:
                 max_tokens=config.backend.max_tokens,
                 timeout_s=config.backend.timeout_s,
             )
-            req_hash = request_sha256(request, model)
+            req_hash = self._request_hash(request, model)
             started = datetime.now(timezone.utc)
             try:
                 async with sem:

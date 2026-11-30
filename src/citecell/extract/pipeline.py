@@ -27,7 +27,7 @@ from citecell.interfaces import (
     UnsupportedDocumentError,
     Verifier,
 )
-from citecell.manifest import build_manifest, collect_dependencies, static_components
+from citecell.manifest import build_manifest, collect_dependencies, static_components, validate_run_id
 from citecell.models import (
     DocFormat,
     DocumentInfo,
@@ -88,7 +88,7 @@ class CiteCellPipeline:
         *,
         run_id: str | None = None,
     ) -> RunResult:
-        run_id = run_id or uuid.uuid4().hex[:16]
+        run_id = validate_run_id(run_id) if run_id is not None else uuid.uuid4().hex[:16]
         created = datetime.now(timezone.utc)
         t0 = time.perf_counter()
 
@@ -117,13 +117,13 @@ class CiteCellPipeline:
             )
             try:
                 parsed = self._registry.for_path(path).parse(path, display_name=display)
-            except UnsupportedDocumentError as exc:
-                # 只记录异常类型：异常消息可能含路径或正文片段。
+                if parsed.info.doc_id != fp.doc_id:
+                    raise UnsupportedDocumentError("解析器返回的 doc_id 与文件哈希不一致")
+            except Exception as exc:
+                # 只记录异常类型：异常消息可能含路径或正文片段；单文档异常不得中断整批。
                 logger.warning("文档无法解析（doc_id=%s，%s）", fp.doc_id, type(exc).__name__)
                 doc_results.append(self._unsupported(fp, fmt, display, keyset))
                 continue
-            if parsed.info.doc_id != fp.doc_id:
-                raise RuntimeError("解析器返回的 doc_id 与文件哈希不一致")
             doc_results.append(await self._process(parsed, keyset, config))
             logger.info("文档完成（doc_id=%s，键=%d）", fp.doc_id, len(keyset.keys))
 
