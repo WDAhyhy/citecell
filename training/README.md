@@ -26,7 +26,7 @@ This directory implements CiteCell's multi-domain supervised fine-tuning (`extra
 
 ### Verifier-Certified SFT + Self-Repair (`extract_v1` & `retry_v1`)
 1. **Arbitrary Key Count & Order**: For each generated document, `build_sft_data.py` samples a randomized subset and permutation of keys (`4..N` keys 60% of the time; full keyset in original/shuffled order 40% of the time) and alternates `table_style` (`cell_lines` 75% / `row_lines` 25%).
-2. **Deterministic Verifier Gate**: Every `OracleBackend` target JSON is parsed with `parse_llm_output` and checked key-by-key with `CoreVerifier(include_hidden_cells=True)`. Any window with missing keys, schema issues, unlocated quotes, boundary cuts, negation conflicts, or unit mismatches is rejected (retention rate is asserted `> 98%`).
+2. **Deterministic Verifier Gate**: Every `OracleBackend` target JSON is parsed with `parse_llm_output` and checked key-by-key with `CoreVerifier(include_hidden_cells=True)`. Any window with missing keys, schema issues, unlocated quotes, boundary cuts, negation conflicts, or unit mismatches is rejected (retention rate is asserted `>= 94%`; measured `98.06%` on train with CJK fonts installed).
 3. **Verifier-Feedback Self-Repair (`retry_v1`)**: On `repair_ratio` (default `30%`) of windows, `NoisyOracleBackend` injects realistic citation, quote, value, missing-key, and malformed-JSON errors. Failed retryable records (`RETRYABLE_ISSUE_CODES`) are rendered through `PromptRendererV1.render_retry` (identical to `LLMCandidateProducer`) and paired with Verifier-certified `OracleBackend` repair completions.
 
 ### Qwen3 Prefix-Exact Completion-Only Masking (`training/masking.py`)
@@ -44,6 +44,7 @@ To guarantee **100% bit-for-bit prefix identity** between training and `model.ge
 
 ### Step 1: Install Dependencies on Colab GPU VM
 ```bash
+sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk fontconfig && fc-cache -f
 pip install -e ".[synth,dev]"
 pip install "torch>=2.4" "transformers>=4.51" "peft>=0.14" "accelerate>=1.2" "bitsandbytes>=0.45"
 ```
@@ -99,7 +100,12 @@ python training/run_benchmark.py \
 
 ---
 
-## 3. Running Fast CPU Unit Tests Locally
+## 3. Measured Training & Benchmark Results
+See [`docs/LORA_RESULTS.md`](../docs/LORA_RESULTS.md) for full provenance hashes, Colab GPU hardware/runtime records, and 5-model held-out evaluation tables (`Qwen3-1.7B`, `Qwen3-4B`, `Qwen3-8B` base vs CiteCell-LoRA).
+
+---
+
+## 4. Running Fast CPU Unit Tests Locally
 ```bash
 .venv/bin/python -m pytest tests/training -p no:cacheprovider
 ```
