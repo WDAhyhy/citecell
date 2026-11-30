@@ -10,10 +10,11 @@
   同一行内的单元格以 ``\\t`` 连接，行之间以 ``\\n`` 连接。
 * 表头（M1 启发式，与 XLSX 一致）：第一行为表头，``column_headers`` 取其在该列覆盖的文本；ARCH 未规定 DOCX 的表头语义，属于本实现选择。
 * 不纳入：批注、页眉页脚、文本框、脚注。含修订（``w:ins`` / ``w:del``）或文本框时给文档级警告。
-* 解析前校验 zip 容器（条目数、实际解压量、拒绝 DTD/实体声明）。
+* 解析前校验 zip 容器（条目数、实际解压量、拒绝 DTD/实体声明），并在调用 ``row.cells`` 前预检
+  ``w:tbl`` 的嵌套深度、``w:gridSpan``/``w:gridBefore``/``w:gridAfter``、``w:vMerge`` 与表格总单元格数。
 
 构造参数：``max_block_chars``（超长块只警告，不切分：块 ID 模式不允许子块后缀，见交付说明）；
-zip 限制参数。
+zip 限制参数与表格资源上限参数。
 """
 
 from __future__ import annotations
@@ -23,6 +24,7 @@ import re
 from pathlib import Path
 
 from docx import Document
+from docx.exceptions import PythonDocxError
 from docx.oxml.ns import qn
 from docx.table import Table
 from docx.text.paragraph import Paragraph
@@ -48,10 +50,36 @@ from citecell.parsing.common import (
 
 logger = logging.getLogger("citecell.parsing")
 
+DEFAULT_MAX_GRID_SPAN = 1_000
+DEFAULT_MAX_TABLE_CELLS = 200_000
+DEFAULT_MAX_TABLE_NESTING = 8
+
 _HEADING_ID = re.compile(r"^heading([1-9])$", re.IGNORECASE)
 _HEADING_INTERNAL = re.compile(r"^heading ([1-9])$", re.IGNORECASE)
 _HEADING_UI_CN = re.compile(r"^标题 ?([1-9])$")
+_ASCII_INT_RE = re.compile(r"^[+-]?[0-9]+$")
 _STYLE_NAME_MAX = 200
+
+_W_P = qn("w:p")
+_W_TBL = qn("w:tbl")
+_W_TR = qn("w:tr")
+_W_TRPR = qn("w:trPr")
+_W_TC = qn("w:tc")
+_W_TCPR = qn("w:tcPr")
+_W_GRID_SPAN = qn("w:gridSpan")
+_W_GRID_BEFORE = qn("w:gridBefore")
+_W_GRID_AFTER = qn("w:gridAfter")
+_W_VMERGE = qn("w:vMerge")
+_W_VAL = qn("w:val")
+
+
+def _parse_span_attr(raw: str | None, *, min_val: int, max_val: int, doc_id: str) -> int:
+    if raw is None or not _ASCII_INT_RE.match(raw):
+        raise UnsupportedDocumentError(f"doc {doc_id}: 表格列跨度异常或超过上限")
+    val = int(raw)
+    if val < min_val or val > max_val:
+        raise UnsupportedDocumentError(f"doc {doc_id}: 表格列跨度异常或超过上限")
+    return val
 
 
 def _heading_level(paragraph: Paragraph) -> int | None:
@@ -115,11 +143,11 @@ def _cell_content(cell) -> tuple[str, bool]:
     parts: list[str] = []
     nested = False
     for child in cell._tc.iterchildren():
-        if child.tag == qn("w:p"):
+        if child.tag == _W_P:
             text = Paragraph(child, cell).text
             if text:
                 parts.append(text)
-        elif child.tag == qn("w:tbl"):
+        elif child.tag == _W_TBL:
             nested = True
             text = _table_text(Table(child, cell))
             if text:
@@ -149,10 +177,16 @@ class DocxParser:
         max_block_chars: int = 800,
         max_uncompressed_bytes: int = DEFAULT_MAX_UNCOMPRESSED_BYTES,
         max_zip_entries: int = DEFAULT_MAX_ZIP_ENTRIES,
+        max_grid_span: int = DEFAULT_MAX_GRID_SPAN,
+        max_table_cells: int = DEFAULT_MAX_TABLE_CELLS,
+        max_table_nesting: int = DEFAULT_MAX_TABLE_NESTING,
     ) -> None:
         self._max_block_chars = max_block_chars
         self._max_uncompressed_bytes = max_uncompressed_bytes
         self._max_zip_entries = max_zip_entries
+        self._max_grid_span = max_grid_span
+        self._max_table_cells = max_table_cells
+        self._max_table_nesting = max_table_nesting
 
     def parse(self, path: Path, *, display_name: str | None = None) -> ParsedDocument:
         path = Path(path)
@@ -179,11 +213,26 @@ class DocxParser:
             warnings.append("文档含文本框；文本框内容未纳入")
 
         try:
+            self._validate_tables(body, fp.doc_id)
             blocks, long_count = self._build_blocks(document, fp.doc_id)
-        except ValidationError:
+        except UnsupportedDocumentError:
+            raise
+        except ValidationError as exc:
             # pydantic 错误信息会回显输入值（正文），这里丢弃细节。
-            logger.warning("docx 块构造校验失败 doc_id=%s", fp.doc_id)
+            logger.warning("docx 块构造校验失败 doc_id=%s exc=%s", fp.doc_id, type(exc).__name__)
             raise UnsupportedDocumentError(f"doc {fp.doc_id}: 块结构校验失败") from None
+        except (
+            PythonDocxError,
+            ValueError,
+            IndexError,
+            KeyError,
+            TypeError,
+            OverflowError,
+            MemoryError,
+            RecursionError,
+        ) as exc:
+            logger.warning("docx 解析异常 doc_id=%s exc=%s", fp.doc_id, type(exc).__name__)
+            raise UnsupportedDocumentError(f"doc {fp.doc_id}: 文档结构异常或超出限制") from None
 
         if long_count:
             warnings.append(
@@ -203,6 +252,67 @@ class DocxParser:
         return ParsedDocument(info=info, blocks=blocks)
 
     # ------------------------------------------------------------------
+    def _validate_tables(self, body, doc_id: str) -> None:
+        """在调用 python-docx ``table.rows`` / ``row.cells`` 之前校验底层 ``<w:tbl>`` XML。"""
+        total_cells = 0
+        for tbl in body.iter(_W_TBL):
+            depth = 1
+            parent = tbl.getparent()
+            while parent is not None and parent is not body:
+                if parent.tag == _W_TBL:
+                    depth += 1
+                    if depth > self._max_table_nesting:
+                        raise UnsupportedDocumentError(f"doc {doc_id}: 表格嵌套层级超过上限")
+                parent = parent.getparent()
+            if depth > self._max_table_nesting:
+                raise UnsupportedDocumentError(f"doc {doc_id}: 表格嵌套层级超过上限")
+
+            prev_row_spans: dict[int, int] = {}
+            for row_idx, tr in enumerate(tbl.iterchildren(_W_TR)):
+                grid_before = 0
+                for tr_pr in tr.iterchildren(_W_TRPR):
+                    for gb in tr_pr.iterchildren(_W_GRID_BEFORE):
+                        grid_before = _parse_span_attr(
+                            gb.get(_W_VAL), min_val=0, max_val=self._max_grid_span, doc_id=doc_id
+                        )
+                    for ga in tr_pr.iterchildren(_W_GRID_AFTER):
+                        _parse_span_attr(
+                            ga.get(_W_VAL), min_val=0, max_val=self._max_grid_span, doc_id=doc_id
+                        )
+
+                grid_offset = grid_before
+                curr_row_spans: dict[int, int] = {}
+                for tc in tr.iterchildren(_W_TC):
+                    span = 1
+                    vmerge_continue = False
+                    for tc_pr in tc.iterchildren(_W_TCPR):
+                        for gs in tc_pr.iterchildren(_W_GRID_SPAN):
+                            span = _parse_span_attr(
+                                gs.get(_W_VAL), min_val=1, max_val=self._max_grid_span, doc_id=doc_id
+                            )
+                        for vm in tc_pr.iterchildren(_W_VMERGE):
+                            vm_val = vm.get(_W_VAL)
+                            if vm_val is None or vm_val == "continue":
+                                vmerge_continue = True
+                            elif vm_val == "restart":
+                                vmerge_continue = False
+                            else:
+                                raise UnsupportedDocumentError(f"doc {doc_id}: 表格合并属性无效")
+
+                    if vmerge_continue:
+                        if row_idx == 0 or grid_offset not in prev_row_spans:
+                            raise UnsupportedDocumentError(f"doc {doc_id}: 表格纵向合并结构异常")
+                        effective_span = prev_row_spans[grid_offset]
+                    else:
+                        effective_span = span
+
+                    curr_row_spans[grid_offset] = effective_span
+                    grid_offset += span
+                    total_cells += effective_span
+                    if total_cells > self._max_table_cells:
+                        raise UnsupportedDocumentError(f"doc {doc_id}: 表格单元格总数超过上限")
+                prev_row_spans = curr_row_spans
+
     def _build_blocks(self, document, doc_id: str) -> tuple[list[Block], int]:
         body = document.element.body
         body_parent = document._body
@@ -221,7 +331,7 @@ class DocxParser:
             blocks.append(Block(doc_id=doc_id, order=len(blocks), **kwargs))
 
         for child in body.iterchildren():
-            if child.tag == qn("w:p"):
+            if child.tag == _W_P:
                 para = Paragraph(child, body_parent)
                 para_no += 1
                 text = para.text
@@ -245,7 +355,7 @@ class DocxParser:
                         ),
                     )
                 body_index += 1
-            elif child.tag == qn("w:tbl"):
+            elif child.tag == _W_TBL:
                 table_no += 1
                 table = Table(child, body_parent)
                 self._add_table(table, table_no, body_index, [t for _lvl, t in headings], add)

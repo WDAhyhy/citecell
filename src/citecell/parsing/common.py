@@ -144,6 +144,11 @@ class DefaultParserRegistry:
         pdf_options: Mapping[str, Any] | None = None,
         max_uncompressed_bytes: int = DEFAULT_MAX_UNCOMPRESSED_BYTES,
         max_zip_entries: int = DEFAULT_MAX_ZIP_ENTRIES,
+        max_cells: int = 200_000,
+        max_merged_cells: int = 100_000,
+        max_grid_span: int = 1_000,
+        max_table_cells: int = 200_000,
+        max_table_nesting: int = 8,
     ) -> None:
         self._include_hidden_sheets = include_hidden_sheets
         self._include_hidden_cells = include_hidden_cells
@@ -152,6 +157,11 @@ class DefaultParserRegistry:
         self._pdf_options = dict(pdf_options or {})
         self._max_uncompressed_bytes = max_uncompressed_bytes
         self._max_zip_entries = max_zip_entries
+        self._max_cells = max_cells
+        self._max_merged_cells = max_merged_cells
+        self._max_grid_span = max_grid_span
+        self._max_table_cells = max_table_cells
+        self._max_table_nesting = max_table_nesting
         self._cache: dict[str, Parser] = {}
 
     def for_path(self, path: Path) -> Parser:
@@ -182,6 +192,9 @@ class DefaultParserRegistry:
                 max_block_chars=self._max_block_chars,
                 max_uncompressed_bytes=self._max_uncompressed_bytes,
                 max_zip_entries=self._max_zip_entries,
+                max_grid_span=self._max_grid_span,
+                max_table_cells=self._max_table_cells,
+                max_table_nesting=self._max_table_nesting,
             )
         elif kind == "xlsx":
             from citecell.parsing.xlsx_parser import XlsxParser
@@ -192,6 +205,8 @@ class DefaultParserRegistry:
                 max_block_chars=self._max_block_chars,
                 max_uncompressed_bytes=self._max_uncompressed_bytes,
                 max_zip_entries=self._max_zip_entries,
+                max_cells=self._max_cells,
+                max_merged_cells=self._max_merged_cells,
             )
         elif kind == "pdf":
             parser = self._load_pdf_parser()
