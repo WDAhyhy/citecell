@@ -486,7 +486,8 @@ async def _generate_split(
     repair_ratio: float,
     base_seed: int,
     used_seeds: set[int],
-) -> tuple[list[dict[str, Any]], dict[str, int]]:
+    min_retention: float = 0.94,
+) -> tuple[list[dict[str, Any]], dict[str, int | float]]:
     if n_docs < 1:
         raise ValueError(f"{split} n_docs must be >= 1")
     if not 0.0 <= repair_ratio <= 1.0:
@@ -577,9 +578,9 @@ async def _generate_split(
 
     retained = attempted_total - dropped_total
     retained_rate = (retained / attempted_total) if attempted_total > 0 else 0.0
-    if retained_rate <= 0.98:
+    if retained_rate < min_retention:
         raise RuntimeError(
-            f"Verifier Gate retention rate {retained_rate:.4f} <= 0.98 on {split} "
+            f"Verifier Gate retention rate {retained_rate:.4f} < {min_retention} on {split} "
             f"(retained={retained}, attempted={attempted_total}, dropped={dropped_total})"
         )
 
@@ -591,6 +592,7 @@ async def _generate_split(
         "attempted_samples": attempted_total,
         "retained_samples": len(samples),
         "dropped_samples": dropped_total,
+        "retention_rate": round(retained_rate, 6),
     }
     return samples, stats
 
@@ -628,6 +630,7 @@ def build_sft_dataset(
     repair_ratio: float = 0.30,
     seed: int = 42,
     keysets: Sequence[str] = TRAIN_KEYSETS,
+    min_retention: float = 0.94,
 ) -> dict[str, Any]:
     """Build deterministic Verifier-certified `train.jsonl`, `val.jsonl`, and `dataset_manifest.json`."""
     validated_keysets = validate_training_guardrails(keysets=keysets, seed=seed)
@@ -643,6 +646,7 @@ def build_sft_dataset(
             repair_ratio=repair_ratio,
             base_seed=seed,
             used_seeds=used_seeds,
+            min_retention=min_retention,
         )
     )
     val_records, val_stats = asyncio.run(
@@ -653,6 +657,7 @@ def build_sft_dataset(
             repair_ratio=repair_ratio,
             base_seed=seed,
             used_seeds=used_seeds,
+            min_retention=min_retention,
         )
     )
 

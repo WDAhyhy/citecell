@@ -287,6 +287,11 @@ def run_training(args: argparse.Namespace) -> dict[str, Any]:
         target_modules=list(DEFAULT_TARGET_MODULES),
     )
     model = get_peft_model(model, lora_cfg)
+    if not use_bf16:
+        # On Turing GPUs (e.g. T4, fp16=True), GradScaler requires trainable params in fp32.
+        for p in model.parameters():
+            if p.requires_grad:
+                p.data = p.data.to(torch.float32)
     model.print_trainable_parameters()
 
     steps_per_epoch = max(
