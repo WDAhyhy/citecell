@@ -7,7 +7,7 @@
 * 结构化输出的 ``response_format`` 结构可配置（``response_format_builder``），
   各后端的确切写法未核实，由 ``scripts/probe_backend.py`` 确认。
 * 远端后端默认禁止（ADR-012）：``base_url`` 的主机不是 localhost/127.0.0.1/::1 时，
-  构造即报错，除非显式设置 ``allow_remote_backend=True``。
+  构造即报错，除非显式设置 ``allow_remote_backend=True``；未开启时忽略环境代理与 ``.netrc``，且永不跟随重定向。
 * 日志只记录尝试次数与 HTTP 状态码，不记录请求体或响应正文。
 """
 
@@ -161,7 +161,12 @@ class OpenAICompatibleBackend:
                 self.http_attempts += 1
                 started = time.perf_counter()
                 try:
-                    async with httpx.AsyncClient(transport=self._transport, timeout=timeout) as client:
+                    async with httpx.AsyncClient(
+                        transport=self._transport,
+                        timeout=timeout,
+                        trust_env=self.allow_remote_backend,
+                        follow_redirects=False,
+                    ) as client:
                         resp = await client.post(self._endpoint, json=body, headers=headers)
                 except httpx.TimeoutException:
                     last_reason = "超时"

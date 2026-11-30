@@ -1,7 +1,7 @@
 """请求哈希缓存（ARCH §7、§11；ADR-011）。
 
-* 请求哈希 = 规范 JSON {model, messages, json_schema, temperature, top_p, seed, max_tokens, extra}
-  的 sha256。**不含** ``context`` 与 ``timeout_s``。
+* 请求哈希 = 规范 JSON {model, backend?, messages, json_schema, temperature, top_p, seed, max_tokens, extra}
+  的 sha256。传入 ``BackendInfo`` 时一并纳入后端身份与行为字段；**不含** ``context``、``timeout_s`` 与 ``max_concurrency``。
 * 缓存文件：``<root>/<sha[:2]>/<sha>.json``。内容含正文，永不提交；根目录应位于被 .gitignore 忽略的
   ``outputs/`` 之下（默认 ``outputs/cache/llm``）。
 * ``replay_only=True`` 时只读缓存，未命中即 BackendError（复现实验）。
@@ -15,10 +15,11 @@ import logging
 import os
 import re
 from pathlib import Path
+from typing import Any
 
 from citecell.canonical import canonical_sha256
 from citecell.interfaces import BackendError, ExtractionBackend
-from citecell.models import ChatRequest, ChatResponse
+from citecell.models import BackendInfo, ChatRequest, ChatResponse
 
 log = logging.getLogger("citecell.backends")
 
@@ -26,9 +27,28 @@ DEFAULT_CACHE_ROOT = Path("outputs/cache/llm")
 _SHA_RE = re.compile(r"^[0-9a-f]{64}$")
 
 
-def request_sha256(request: ChatRequest, model: str) -> str:
-    """请求的缓存键。``context`` 与 ``timeout_s`` 不参与哈希。"""
-    payload = {
+def request_sha256(request: ChatRequest, backend: BackendInfo | str) -> str:
+    """请求的缓存键。``context``、``timeout_s`` 与运行期并发上限不参与哈希。"""
+    if isinstance(backend, BackendInfo):
+        model = backend.model
+        backend_identity: dict[str, Any] | None = {
+            "backend_id": backend.backend_id,
+            "provider": backend.provider,
+            "base_url_host": backend.base_url_host,
+            "model": backend.model,
+            "model_sha256": backend.model_sha256,
+            "quantization": backend.quantization,
+            "structured_output": backend.structured_output,
+            "thinking": backend.thinking,
+            "extra_params": backend.extra_params,
+        }
+    elif isinstance(backend, str):
+        model = backend
+        backend_identity = None
+    else:
+        raise TypeError(f"backend 必须是 BackendInfo 或 str，收到 {type(backend).__name__}")
+
+    payload: dict[str, Any] = {
         "model": model,
         "messages": [m.model_dump() for m in request.messages],
         "json_schema": request.json_schema,
@@ -38,6 +58,8 @@ def request_sha256(request: ChatRequest, model: str) -> str:
         "max_tokens": request.max_tokens,
         "extra": request.extra,
     }
+    if backend_identity is not None:
+        payload["backend"] = backend_identity
     return canonical_sha256(payload)
 
 
@@ -92,7 +114,7 @@ class CachedBackend:
         return self.inner.info()
 
     def key_for(self, request: ChatRequest) -> str:
-        return request_sha256(request, self.inner.info().model)
+        return request_sha256(request, self.inner.info())
 
     async def chat(self, request: ChatRequest) -> ChatResponse:
         key = self.key_for(request)
