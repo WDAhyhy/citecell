@@ -173,10 +173,13 @@ def build_arg_parser() -> argparse.ArgumentParser:
 
 def run_training(args: argparse.Namespace) -> dict[str, Any]:
     """Execute GPU LoRA/QLoRA fine-tuning (lazy-imports torch, transformers, peft)."""
+    os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
     import torch
+    import torch.nn.functional as F
     from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
     from torch.utils.data import Dataset
     from transformers import AutoModelForCausalLM, AutoTokenizer, Trainer, TrainingArguments, set_seed
+    from transformers.modeling_outputs import CausalLMOutputWithPast
 
     if not torch.cuda.is_available():
         raise RuntimeError(
@@ -321,6 +324,7 @@ def run_training(args: argparse.Namespace) -> dict[str, Any]:
         "load_best_model_at_end": True,
         "metric_for_best_model": "eval_loss",
         "greater_is_better": False,
+        "prediction_loss_only": True,
         "bf16": use_bf16,
         "fp16": not use_bf16,
         "gradient_checkpointing": True,
@@ -335,6 +339,66 @@ def run_training(args: argparse.Namespace) -> dict[str, Any]:
 
     training_args = TrainingArguments(**ta_kwargs)
 
+    class _ActiveCompletionTrainer(Trainer):  # type: ignore[misc]
+        """Projects only unmasked (`labels != -100`) hidden states through `lm_head`.
+
+        For Qwen3 (`vocab_size=151,936`) at 3K-4K sequence length, standard CausalLM
+        materializes `[B, L, 151936]` fp32 logits (~3.5-5.0 GiB forward + ~3.5-5.0 GiB
+        backward) even though ~95% of positions are prompt tokens with `labels == -100`.
+        Indexing `shift_hidden[shift_labels != -100]` before `lm_head` produces the exact
+        same cross-entropy loss and gradients while reducing logit activation memory by >95%.
+        """
+
+        def compute_loss(
+            self,
+            model: Any,
+            inputs: dict[str, Any],
+            return_outputs: bool = False,
+            num_items_in_batch: Any = None,
+        ) -> Any:
+            labels = inputs["labels"]
+            unwrapped = model.module if hasattr(model, "module") else model
+            causal_lm = (
+                unwrapped.get_base_model()
+                if hasattr(unwrapped, "get_base_model")
+                else unwrapped
+            )
+            backbone = getattr(causal_lm, "model", None)
+            lm_head = getattr(causal_lm, "lm_head", None)
+            if backbone is not None and lm_head is not None:
+                backbone_out = backbone(
+                    input_ids=inputs["input_ids"],
+                    attention_mask=inputs.get("attention_mask"),
+                    use_cache=False,
+                )
+                hidden = backbone_out[0]
+                shift_hidden = hidden[:, :-1, :].reshape(-1, hidden.size(-1))
+                shift_labels = labels[:, 1:].reshape(-1)
+                mask = shift_labels != IGNORE_INDEX
+                active_labels = shift_labels[mask]
+                if active_labels.numel() == 0:
+                    loss = hidden.sum() * 0.0
+                else:
+                    logits = lm_head(shift_hidden[mask]).float()
+                    if num_items_in_batch is not None:
+                        denom = (
+                            num_items_in_batch.to(logits.device)
+                            if hasattr(num_items_in_batch, "to")
+                            else float(num_items_in_batch)
+                        )
+                        loss = F.cross_entropy(logits, active_labels, reduction="sum") / denom
+                    else:
+                        loss = F.cross_entropy(logits, active_labels, reduction="mean")
+                if return_outputs:
+                    return loss, CausalLMOutputWithPast(loss=loss)
+                return loss
+            return super().compute_loss(
+                model,
+                inputs,
+                return_outputs=return_outputs,
+                num_items_in_batch=num_items_in_batch,
+            )
+
     trainer_kwargs: dict[str, Any] = {
         "model": model,
         "args": training_args,
@@ -348,7 +412,7 @@ def run_training(args: argparse.Namespace) -> dict[str, Any]:
     elif "tokenizer" in tr_params:
         trainer_kwargs["tokenizer"] = tokenizer
 
-    trainer = Trainer(**trainer_kwargs)
+    trainer = _ActiveCompletionTrainer(**trainer_kwargs)
 
     resume_ckpt: Path | None = None
     if args.resume_auto:

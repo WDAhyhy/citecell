@@ -547,6 +547,10 @@ async def _generate_split(
                     budget_tokens=budget_tokens,
                     config=run_cfg,
                 )
+                if len(windows) > 2:
+                    # Keep first window + 1 sampled window so long_hard doesn't skew null priors 4x.
+                    extra = rng.choice(windows[1:])
+                    windows = [windows[0], extra]
                 doc_prefix = f"{split}_{doc_counter:05d}"
                 doc_counter += 1
                 for w in windows:
