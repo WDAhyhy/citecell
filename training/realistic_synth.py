@@ -422,7 +422,7 @@ class _RealisticBuilder:
         pct_k, dur_k, enum_k, bool_k = roles["percent"], roles["duration"], roles["enum"], roles["bool"]
 
         facts, aliases = self._sample_realistic_facts(
-            missing_rate=rng.uniform(0.30, 0.55),
+            missing_rate=rng.uniform(0.15, 0.30),
             trad=False,
             forced_present={buyer_k, seller_k, money_k},
         )
@@ -495,18 +495,19 @@ class _RealisticBuilder:
 
         exact_amt: Decimal = facts[money_k].amount
         if use_approx_summary:
-            # Approximate rounded overview amount (distractor), exact amount in Section 3!
+            # Approximate rounded overview amount (distractor), ONLY when Section 3 has the exact non-rounded price!
             approx_yi = (exact_amt / Decimal(10**8)).quantize(Decimal("0.1"))
             if approx_yi > 0 and approx_yi * Decimal(10**8) != exact_amt:
                 s1.append("，合同总金额约为")
                 s1.append(self.add_span(money_k, "distractor", f"人民币{approx_yi}亿元"))
-                s1.append("（具体以正式条款约定金额为准）。")
+                s1.append("（具体以第三节正式条款约定精确金额为准）。")
             else:
-                s1.append("，总金额为")
+                s1.append("，合同总金额约为")
                 s1.append(self.add_span(money_k, "value", _format_money_realistic(rng, exact_amt, pdf_space=pdf_space)))
                 s1.append("。")
         else:
-            s1.append("，总金额为")
+            prefix_approx = "约为" if rng.random() < 0.35 else "为"
+            s1.append(f"，合同总金额{prefix_approx}")
             s1.append(self.add_span(money_k, "value", _format_money_realistic(rng, exact_amt, pdf_space=pdf_space)))
             s1.append("。")
         blocks.append(ParaIR(s1))
@@ -565,6 +566,16 @@ class _RealisticBuilder:
                     ["自设备验收合格之日起不少于", self.add_span(dur_k, "value", dur_surf), "的免费保障与履约周期。"],
                 ]
             )
+        else:
+            # Teach model that contract validity / O&M period is NOT warranty/delivery duration!
+            trap_yr = rng.choice([1, 2, 3])
+            trap_lbl = rng.choice(["合同有效期", "协议有效期限", "日常运维时间"])
+            t_rows.append(
+                [
+                    [trap_lbl],
+                    [f"本协议自双方盖章之日起生效，{trap_lbl}为{trap_yr}年（不含质保/交付周期约定）。"],
+                ]
+            )
         if facts[enum_k] is not ABSENT:
             e_surf = _format_enum_or_bool(rng, self.specs[enum_k], facts[enum_k])
             t_rows.append(
@@ -608,7 +619,7 @@ class _RealisticBuilder:
         pct_k, dur_k, enum_k, bool_k = roles["percent"], roles["duration"], roles["enum"], roles["bool"]
 
         facts, aliases = self._sample_realistic_facts(
-            missing_rate=rng.uniform(0.35, 0.60),
+            missing_rate=rng.uniform(0.18, 0.35),
             trad=True,
             forced_present={buyer_k, seller_k, date_k},
         )
@@ -675,12 +686,26 @@ class _RealisticBuilder:
             dur_surf, dur_gold = _format_duration_realistic(rng, facts[dur_k], trad=True)
             facts[dur_k] = dur_gold
             blocks.append(ParaIR(["5. 期限約定：滿", self.add_span(dur_k, "value", dur_surf), "為止。"]))
+        else:
+            # Realistic HKEX contract validity period (NOT warranty period!)
+            trap_yr = rng.choice(["一年", "2年", "8個月"])
+            blocks.append(ParaIR([f"5. 合同有效期：本合同有效期{trap_yr}，自{sign_d.year}年{sign_d.month}月{sign_d.day}日起計（未另行約定質保期）。"]))
         if facts[enum_k] is not ABSENT:
             e_surf = _format_enum_or_bool(rng, self.specs[enum_k], facts[enum_k], trad=True)
             blocks.append(ParaIR(["6. 組織方式：經", self.add_span(enum_k, "value", e_surf), "程序確定。"]))
 
-        for c in _FILLER_CLAUSES_TRAD:
-            blocks.append(ParaIR([c]))
+        # Add realistic multi-section body (12-20 blocks) separating terms from distant Glossary ("釋義")
+        # so the model practices long-range alias resolution across 3,000-5,000 char HKEX disclosures!
+        blocks.append(ParaIR(["訂立本合同之理由及裨益"], heading_level=2))
+        for idx in range(rng.randint(8, 14)):
+            base_c = _FILLER_CLAUSES_TRAD[idx % len(_FILLER_CLAUSES_TRAD)]
+            blocks.append(
+                ParaIR([f"({idx + 1}) 本公司與{other_short}長期保持良好業務合作關係。{base_c}"])
+            )
+        blocks.append(ParaIR(["有關訂約方之資料"], heading_level=2))
+        blocks.append(
+            ParaIR([f"本公司主要從事核心裝備研發及綜合解決方案服務。{other_short}為依法設立之有限責任公司，主營相關配套產品供應。"])
+        )
 
         # Glossary ("釋義") — THE ONLY place with full legal names for both parties!
         blocks.append(ParaIR(["釋義"], heading_level=2))
@@ -795,7 +820,7 @@ class _RealisticBuilder:
         pct_k, dur_k, enum_k, bool_k = roles["percent"], roles["duration"], roles["enum"], roles["bool"]
 
         facts, _ = self._sample_realistic_facts(
-            missing_rate=rng.uniform(0.25, 0.55),
+            missing_rate=rng.uniform(0.15, 0.32),
             trad=False,
             forced_present={buyer_k, seller_k, money_k},
         )

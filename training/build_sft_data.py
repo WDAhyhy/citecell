@@ -753,12 +753,13 @@ async def _generate_split(
 
         # Realistic v2 archetypes (strictly TRAIN_KEYSETS & seeds < 100_000)
         if n_realistic > 0:
-            # Weighted archetype schedule emphasizing the top real-world failure modes
+            # Balanced archetype schedule: keeps executed-contract recall strong while covering
+            # pre-award negatives, long-range HKEX glossary resolution, seller role, and Excel sheets.
             weighted_archetypes = (
                 "pre_execution_negative",
-                "pre_execution_negative",
                 "listed_disclosure",
                 "listed_disclosure",
+                "hkex_traditional",
                 "hkex_traditional",
                 "seller_perspective",
                 "long_narrative_contract",

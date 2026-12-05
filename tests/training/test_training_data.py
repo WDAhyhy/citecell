@@ -339,18 +339,18 @@ def test_sft_v2_realistic_augmentation_guardrails_and_certification(tmp_path: Pa
     manifest_a = build_sft_dataset(
         out_dir=out_a,
         n_train_docs=24,
-        n_val_docs=8,
+        n_val_docs=16,
         repair_ratio=0.30,
-        realistic_ratio=0.50,
-        seed=102,
+        realistic_ratio=0.45,
+        seed=103,
     )
     manifest_b = build_sft_dataset(
         out_dir=out_b,
         n_train_docs=24,
-        n_val_docs=8,
+        n_val_docs=16,
         repair_ratio=0.30,
-        realistic_ratio=0.50,
-        seed=102,
+        realistic_ratio=0.45,
+        seed=103,
     )
     assert manifest_a == manifest_b
     assert manifest_a["builder_version"] == "sft-builder-v2"
