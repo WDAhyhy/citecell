@@ -26,9 +26,10 @@ def _fail() -> ValueParseError:
 
 
 def parse_cn_integer(text: str) -> int:
-    """解析中文整数（不含小数、负号）。失败抛 ValueParseError。"""
+    """解析中文整数（不含小数、负号；支持简体及繁体大写/萬/億）。失败抛 ValueParseError。"""
     if not text or any(c not in CN_NUMERAL_CHARS for c in text):
         raise _fail()
+    text = text.replace("億", "亿").replace("萬", "万")
     if len(text) == 1 and text in CN_DIGITS:
         return CN_DIGITS[text]
     if "亿" in text:

@@ -27,27 +27,34 @@ from citecell.values._common import (
 )
 from citecell.values.numerals import parse_cn_integer
 
-_PREFIX = r"(?:人民币|RMB|¥)"
+_PREFIX = r"(?:人民币|人民幣|RMB|¥)"
+_SUFFIX_CURR = r"(?:人民币|人民幣|RMB)"
+_SCALE = r"[千万亿萬億]"
+_YUAN = r"[元圆圓]"
 
 _CN_MONEY_FULL = re.compile(
-    rf"^(?:{_PREFIX})?"
-    rf"(?P<int>[{CN_NUMERAL_CHARS}]+)(?P<unit>[元圆])"
+    rf"^(?:{_PREFIX}\s*)?"
+    rf"(?P<int>[{CN_NUMERAL_CHARS}]+)(?P<unit>{_YUAN})"
     rf"(?:(?P<jiao>零?[{CN_DIGIT_CHARS}])角)?"
     rf"(?:(?P<fen>零?[{CN_DIGIT_CHARS}])分)?"
-    rf"(?P<z>[整正])?$"
+    rf"(?P<z>[整正])?(?:\s*{_SUFFIX_CURR})?$"
 )
 # 带前缀：允许空格分组（"￥1 234.50"）；无前缀：严格数字，空白不分组。
+# 允许数字与量级/单位之间出现排版空白（如 PDF 抽取的 "12.64 亿元"、"2004.4944 万元"）
+# 以及 "元/万元/亿元" 之后跟 "人民币/人民幣/RMB"（如 "14.28亿元人民币"、"2.5億元人民幣"）。
 _ARABIC_MONEY_PREFIXED = re.compile(
-    rf"^(?P<pre>{_PREFIX})\s?(?P<num>{NUMERIC_LOOSE})(?P<scale>[千万亿])?(?P<suf>[元圆])?(?P<z>[整正])?$"
+    rf"^(?P<pre>{_PREFIX})\s*(?P<num>{NUMERIC_LOOSE})\s*(?P<scale>{_SCALE})?\s*(?P<suf>{_YUAN})?(?P<z>[整正])?(?:\s*{_SUFFIX_CURR})?$"
 )
-_ARABIC_MONEY_PLAIN = re.compile(rf"^(?P<num>{NUMERIC})(?P<scale>[千万亿])?(?P<suf>[元圆])?(?P<z>[整正])?$")
+_ARABIC_MONEY_PLAIN = re.compile(
+    rf"^(?P<num>{NUMERIC})\s*(?P<scale>{_SCALE})?\s*(?P<suf>{_YUAN})?(?P<z>[整正])?(?:\s*(?P<csuf>{_SUFFIX_CURR}))?$"
+)
 
 # 查找用的较宽正则（之后逐个用 parse 验证，失败则丢弃）
 _CN_MONEY_FIND = re.compile(
-    rf"(?:{_PREFIX})?[{CN_NUMERAL_CHARS}]+[元圆](?:零?[{CN_DIGIT_CHARS}]角)?(?:零?[{CN_DIGIT_CHARS}]分)?[整正]?"
+    rf"(?:{_PREFIX}\s*)?[{CN_NUMERAL_CHARS}]+{_YUAN}(?:零?[{CN_DIGIT_CHARS}]角)?(?:零?[{CN_DIGIT_CHARS}]分)?[整正]?(?:\s*{_SUFFIX_CURR})?"
 )
 _ARABIC_MONEY_FIND = re.compile(
-    rf"(?<![0-9A-Za-z.,\-/])(?:(?:{_PREFIX})\s?{NUMERIC_LOOSE}|{NUMERIC})[千万亿]?[元圆]?[整正]?"
+    rf"(?<![0-9A-Za-z.,\-/])(?:(?:{_PREFIX})\s*{NUMERIC_LOOSE}|{NUMERIC})\s*{_SCALE}?\s*{_YUAN}?[整正]?(?:\s*{_SUFFIX_CURR})?"
 )
 
 
@@ -65,7 +72,8 @@ def parse_money_text(text: str) -> Decimal:
 
     m = _ARABIC_MONEY_PREFIXED.match(s) or _ARABIC_MONEY_PLAIN.match(s)
     if m:
-        if not (m.groupdict().get("pre") or m.group("suf")):
+        has_marker = bool(m.groupdict().get("pre") or m.group("suf") or m.groupdict().get("csuf"))
+        if not has_marker:
             raise ValueParseError("缺少金额标记（¥/人民币/元）")
         if m.group("z") and not m.group("suf"):
             raise ValueParseError("整/正 只能跟在 元/圆 之后")

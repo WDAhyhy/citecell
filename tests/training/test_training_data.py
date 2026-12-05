@@ -332,6 +332,50 @@ def test_sft_builder_generates_certified_extract_and_retry_samples(tmp_path: Pat
     assert len(field_counts) >= 2, "Expected randomized key subset sizes across training samples"
 
 
+def test_sft_v2_realistic_augmentation_guardrails_and_certification(tmp_path: Path) -> None:
+    """Verify `realistic_ratio=0.50` builds deterministic, Verifier-certified v2 samples with zero OOD leakage."""
+    out_a = tmp_path / "sft_v2_a"
+    out_b = tmp_path / "sft_v2_b"
+    manifest_a = build_sft_dataset(
+        out_dir=out_a,
+        n_train_docs=24,
+        n_val_docs=8,
+        repair_ratio=0.30,
+        realistic_ratio=0.50,
+        seed=102,
+    )
+    manifest_b = build_sft_dataset(
+        out_dir=out_b,
+        n_train_docs=24,
+        n_val_docs=8,
+        repair_ratio=0.30,
+        realistic_ratio=0.50,
+        seed=102,
+    )
+    assert manifest_a == manifest_b
+    assert manifest_a["builder_version"] == "sft-builder-v2"
+    assert manifest_a["max_used_doc_seed"] < 100_000 < RESERVED_EVAL_SEED_MIN
+    assert manifest_a["train"]["retention_rate"] >= 0.94
+    assert manifest_a["val"]["retention_rate"] >= 0.94
+
+    by_arch = manifest_a["train"]["by_archetype"]
+    assert by_arch.get("classic", 0) > 0
+    assert by_arch.get("pre_execution_negative", 0) > 0
+    assert by_arch.get("listed_disclosure", 0) > 0
+    assert by_arch.get("hkex_traditional", 0) > 0
+
+    rows = [
+        json.loads(line)
+        for line in (out_a / "train.jsonl").read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    for row in rows:
+        assert row["domain"] in TRAIN_KEYSETS
+        assert row["domain"] not in OOD_EVAL_KEYSETS
+        comp_obj = json.loads(row["completion"])
+        assert "fields" in comp_obj and len(comp_obj["fields"]) >= 1
+
+
 def test_certify_completion_rejects_hallucinations(tmp_path: Path) -> None:
     """Directly verify `certify_completion` catches hallucinated quotes/values while passing Oracle."""
     ks = load_keyset("sales_order_v1")

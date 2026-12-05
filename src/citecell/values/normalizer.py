@@ -44,6 +44,7 @@ from citecell.values._common import (
     NUMERIC,
     SCALE,
     strict_numeric_tokens,
+    t2s_fold,
     to_decimal,
     width_fold,
 )
@@ -51,14 +52,14 @@ from citecell.values.dates import find_date_spans, parse_date_text
 from citecell.values.money import find_money_spans, money_value
 from citecell.values.numerals import parse_cn_integer
 from citecell.values.percent import find_percent_spans, parse_percent_text
-from citecell.values.units import KNOWN_UNITS, canon_unit, match_cn_known_unit, match_unit
+from citecell.values.units import KNOWN_UNITS, canon_unit, exact_convert, match_cn_known_unit, match_unit
 
 _NUMBER_FULL = re.compile(
-    rf"^(?P<sign>[-负－])?(?P<body>{NUMERIC}|[{CN_NUMERAL_CHARS}]+)(?P<scale>[千万亿])?(?P<rest>.*)$",
+    rf"^(?P<sign>[-负－])?(?P<body>{NUMERIC}|[{CN_NUMERAL_CHARS}]+)(?P<scale>[千万亿萬億])?(?P<rest>.*)$",
     re.DOTALL,
 )
 _NUMBER_CN_RUN_FIND = re.compile(rf"(?<![0-9A-Za-z.,\-/])(?:-|负)?[{CN_NUMERAL_CHARS}]+")
-_CN_SPEC_UNIT_AFTER = re.compile(r"\s*\(?\s*(?:个\s*)?{unit}\s*\)?")
+_CN_SPEC_UNIT_AFTER = re.compile(r"\s*\(?\s*(?:[个個]\s*)?{unit}\s*\)?")
 
 
 def _fail(what: str) -> ValueParseError:
@@ -66,8 +67,8 @@ def _fail(what: str) -> ValueParseError:
 
 
 def _text_key(s: str) -> str:
-    """枚举/布尔比较用的键（仅用于 parse，不用于定位，因此可 casefold）。"""
-    return width_fold(s).strip().casefold()
+    """枚举/布尔比较用的键（仅用于 parse，不用于定位，因此可 casefold + 繁简归一）。"""
+    return t2s_fold(width_fold(s)).strip().casefold()
 
 
 def _resolve_longest(spans: list[tuple[int, int, object]]) -> list[tuple[int, int, object]]:
@@ -147,7 +148,13 @@ class ValueNormalizerV1:
             return False
         if isinstance(a, NumberValue) and isinstance(b, NumberValue):
             if a.unit and b.unit and canon_unit(a.unit) != canon_unit(b.unit):
-                return False  # 两边都写明单位且规范化后不同 → 冲突
+                conv_a = exact_convert(a.value, a.unit, b.unit)
+                if conv_a is not None:
+                    return conv_a == b.value
+                conv_b = exact_convert(b.value, b.unit, a.unit)
+                if conv_b is not None:
+                    return a.value == conv_b
+                return False  # 两边都写明单位且规范化后不同且无精确换算 → 冲突
             return a.value == b.value
         if isinstance(a, MoneyValue) and isinstance(b, MoneyValue):
             return a.amount == b.amount and a.currency == b.currency
@@ -231,11 +238,12 @@ class ValueNormalizerV1:
     def _find_options(self, text: str, spec: KeySpec, *, boolean: bool) -> list[ValueMention]:
         if not spec.enum_options:
             return []
-        folded = width_fold(text)
+        # width_fold 与 t2s_fold 均为严格 1 对 1 字符映射，原文下标保持不变。
+        folded = t2s_fold(width_fold(text))
         spans: list[tuple[int, int, object]] = []
         for opt in spec.enum_options:
             for surface in [opt.value, *opt.aliases]:
-                key = width_fold(surface).strip()
+                key = t2s_fold(width_fold(surface)).strip()
                 if not key:
                     continue
                 start = folded.find(key)

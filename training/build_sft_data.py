@@ -76,6 +76,8 @@ from citecell.synth.keysets import load_keyset, load_preset  # noqa: E402
 from citecell.verify import Verifier as CoreVerifier  # noqa: E402
 from citecell.verify.retryable import RETRYABLE_ISSUE_CODES  # noqa: E402
 from training.masking import tokenize_completion_only  # noqa: E402
+from training.realistic_synth import ARCHETYPES as REALISTIC_ARCHETYPES  # noqa: E402
+from training.realistic_synth import generate_realistic_doc  # noqa: E402
 
 TRAIN_KEYSETS: tuple[str, ...] = (
     "procurement_v1",
@@ -260,9 +262,144 @@ def certify_completion(
     return True, records, None
 
 
+_CONTEXT_STOP_CHARS = frozenset("。；;！？!?\n")
+_NEGATION_STOP_CHARS = frozenset("不未非无没否")
+
+
 def _compact_json(completion: str) -> str:
     obj = json.loads(completion)
     return json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
+
+
+def _enrich_contextual_quotes(
+    comp_text: str,
+    parsed_doc: ParsedDocument,
+    ask_specs: Sequence[KeySpec],
+    verifier: CoreVerifier,
+    rng: random.Random,
+    *,
+    prob: float = 0.70,
+) -> str:
+    """Optionally widen bare value quotes into concise, unique contextual quotes while keeping `value` atomic.
+
+    Every widened quote is individually verified via `CoreVerifier` so it NEVER breaks grounding,
+    NEVER crosses into negation words, and preserves the exact normalized value.
+    """
+    if prob <= 0.0:
+        return comp_text
+    obj = json.loads(comp_text)
+    spec_by = {s.key: s for s in ask_specs}
+    bmap = parsed_doc.block_map()
+    changed = False
+
+    for field in obj.get("fields", []):
+        val = field.get("value")
+        evs = field.get("evidence") or []
+        if val is None or len(evs) != 1 or rng.random() >= prob:
+            continue
+        bid = evs[0].get("block_id")
+        quote = evs[0].get("quote", "")
+        blk = bmap.get(bid)
+        if blk is None or not quote or len(quote) >= 28:
+            continue
+        # Skip XLSX single-value cells (already full-cell quotes)
+        if blk.locator.format == DocFormat.XLSX:
+            continue
+        text = blk.text
+        pos = text.find(quote)
+        if pos < 0 or text.count(quote) > 3:
+            continue
+        # Expand left (up to 6-14 chars) and right (up to 3-8 chars) stopping at clause/negation boundaries
+        # and avoiding mid-token ASCII/digit cuts at either edge.
+        max_l = rng.randint(6, 14)
+        max_r = rng.randint(3, 8)
+        left = pos
+        while left > 0 and (pos - left) < max_l:
+            ch = text[left - 1]
+            if ch in _CONTEXT_STOP_CHARS or ch in _NEGATION_STOP_CHARS:
+                break
+            left -= 1
+        while left < pos and left > 0 and (text[left].isascii() and text[left].isalnum()) and (
+            text[left - 1].isascii() and (text[left - 1].isalnum() or text[left - 1] in "-./:")
+        ):
+            left += 1
+        right = pos + len(quote)
+        while right < len(text) and (right - (pos + len(quote))) < max_r:
+            ch = text[right]
+            if ch in _CONTEXT_STOP_CHARS or ch in _NEGATION_STOP_CHARS:
+                break
+            right += 1
+        while right > pos + len(quote) and right < len(text) and (
+            text[right - 1].isascii() and text[right - 1].isalnum()
+        ) and (text[right].isascii() and (text[right].isalnum() or text[right] in "-./:")):
+            right -= 1
+        widened = text[left:right].strip()
+        if len(widened) <= len(quote) or len(widened) > 56 or text.count(widened) != 1:
+            continue
+        spec = spec_by[field["key"]]
+        try:
+            orig_cand = Candidate(
+                doc_id=parsed_doc.info.doc_id,
+                key=field["key"],
+                value_text=val,
+                evidence=[{"block_id": bid, "quote": quote}],
+                method=ExtractionMethod.LLM,
+                producer_id="sft:ctx_check",
+            )
+            new_cand = Candidate(
+                doc_id=parsed_doc.info.doc_id,
+                key=field["key"],
+                value_text=val,
+                evidence=[{"block_id": bid, "quote": widened}],
+                method=ExtractionMethod.LLM,
+                producer_id="sft:ctx_check",
+            )
+        except Exception:
+            continue
+        orig_rec = verifier.verify(orig_cand, parsed_doc, spec)
+        new_rec = verifier.verify(new_cand, parsed_doc, spec)
+        new_codes = {i.code for i in new_rec.issues}
+        if (
+            orig_rec.status == Status.GROUNDED
+            and new_rec.status == Status.GROUNDED
+            and new_rec.value == orig_rec.value
+            and not (new_codes & FORBIDDEN_GATE_CODES)
+        ):
+            evs[0]["quote"] = widened
+            changed = True
+
+    if not changed:
+        return comp_text
+    return json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
+
+
+def _maybe_corrupt_clause_as_value(
+    comp_text: str,
+    ask_specs: Sequence[KeySpec],
+    rng: random.Random,
+) -> str | None:
+    """Create a realistic `VALUE_UNPARSEABLE` failure where the model copied the full contextual quote into `value`."""
+    obj = json.loads(comp_text)
+    spec_by = {s.key: s for s in ask_specs}
+    candidates = [
+        f
+        for f in obj.get("fields", [])
+        if f.get("value") is not None
+        and f.get("evidence")
+        and spec_by[f["key"]].value_type in (ValueType.MONEY, ValueType.PERCENT, ValueType.NUMBER, ValueType.DATE, ValueType.BOOLEAN, ValueType.ENUM)
+        and len(f["evidence"][0].get("quote", "")) > len(str(f["value"])) + 2
+    ]
+    if not candidates:
+        return None
+    picked = rng.sample(candidates, min(len(candidates), rng.randint(1, 2)))
+    picked_keys = {f["key"] for f in picked}
+    mutated_fields = []
+    for f in obj["fields"]:
+        nf = dict(f)
+        if f["key"] in picked_keys:
+            nf["value"] = f["evidence"][0]["quote"]
+        mutated_fields.append(nf)
+    return json.dumps({"fields": mutated_fields}, ensure_ascii=False, separators=(",", ":"))
 
 
 async def _build_window_samples(
@@ -281,6 +418,8 @@ async def _build_window_samples(
     verifier: CoreVerifier,
     want_repair: bool,
     rng: random.Random,
+    archetype: str = "classic",
+    contextual_quote_prob: float = 0.0,
 ) -> tuple[list[dict[str, Any]], int, int]:
     """Generate certified `extract_v1` (and optional `retry_v1`) samples for one window.
 
@@ -306,6 +445,14 @@ async def _build_window_samples(
     )
     oracle_resp = await oracle.chat(req)
     comp_text = _compact_json(oracle_resp.content)
+    comp_text = _enrich_contextual_quotes(
+        comp_text,
+        parsed_doc,
+        ask_specs,
+        verifier,
+        rng,
+        prob=contextual_quote_prob,
+    )
     ok, oracle_recs, _reason = certify_completion(comp_text, parsed_doc, ask_specs, verifier)
     if not ok:
         return [], 1, 1
@@ -317,6 +464,7 @@ async def _build_window_samples(
             "domain": domain,
             "format": fmt,
             "difficulty": difficulty,
+            "archetype": archetype,
             "messages": [{"role": m.role, "content": m.content} for m in bundle.messages],
             "completion": comp_text,
         }
@@ -340,19 +488,26 @@ async def _build_window_samples(
     )
 
     for attempt_draw in range(4):
-        noisy_req = req.model_copy(
-            update={
-                "context": RequestContext(
-                    doc_id=doc_id,
-                    window_id=window.window_id,
-                    keys=ask_keys,
-                    block_ids=list(window.block_ids),
-                    attempt_index=attempt_draw,
-                )
-            }
-        )
-        noisy_resp = await noisy.chat(noisy_req)
-        noisy_text = noisy_resp.content
+        if attempt_draw == 0 and contextual_quote_prob > 0.0 and rng.random() < 0.35:
+            clause_corrupted = _maybe_corrupt_clause_as_value(comp_text, ask_specs, rng)
+        else:
+            clause_corrupted = None
+        if clause_corrupted is not None:
+            noisy_text = clause_corrupted
+        else:
+            noisy_req = req.model_copy(
+                update={
+                    "context": RequestContext(
+                        doc_id=doc_id,
+                        window_id=window.window_id,
+                        keys=ask_keys,
+                        block_ids=list(window.block_ids),
+                        attempt_index=attempt_draw,
+                    )
+                }
+            )
+            noisy_resp = await noisy.chat(noisy_req)
+            noisy_text = noisy_resp.content
         parsed_noisy, parse_issues = parse_llm_output(noisy_text, ask_keys)
 
         round_records: dict[str, list[ExtractionRecord]] = {k: [] for k in ask_keys}
@@ -455,6 +610,14 @@ async def _build_window_samples(
         )
         repair_resp = await oracle.chat(repair_req)
         repair_comp = _compact_json(repair_resp.content)
+        repair_comp = _enrich_contextual_quotes(
+            repair_comp,
+            parsed_doc,
+            retry_specs,
+            verifier,
+            rng,
+            prob=contextual_quote_prob,
+        )
         attempted += 1
         repair_ok, _, _ = certify_completion(repair_comp, parsed_doc, retry_specs, verifier)
         if not repair_ok:
@@ -467,6 +630,7 @@ async def _build_window_samples(
                     "domain": domain,
                     "format": fmt,
                     "difficulty": difficulty,
+                    "archetype": archetype,
                     "messages": [
                         {"role": m.role, "content": m.content} for m in retry_bundle.messages
                     ],
@@ -484,6 +648,7 @@ async def _generate_split(
     n_docs: int,
     keysets: Sequence[str],
     repair_ratio: float,
+    realistic_ratio: float,
     base_seed: int,
     used_seeds: set[int],
     min_retention: float = 0.94,
@@ -492,6 +657,8 @@ async def _generate_split(
         raise ValueError(f"{split} n_docs must be >= 1")
     if not 0.0 <= repair_ratio <= 1.0:
         raise ValueError("repair_ratio must be in [0.0, 1.0]")
+    if not 0.0 <= realistic_ratio <= 1.0:
+        raise ValueError("realistic_ratio must be in [0.0, 1.0]")
 
     rng = random.Random(f"citecell-sft-split|{base_seed}|{split}")
     registry = build_default_registry()
@@ -502,7 +669,9 @@ async def _generate_split(
     keyset_objs = {name: load_keyset(name) for name in keysets}
     preset_objs = {d: load_preset(d) for d in TRAIN_DIFFICULTIES}
 
-    schedule = _schedule_documents(n_docs, keysets)
+    n_realistic = int(round(n_docs * realistic_ratio))
+    n_classic = n_docs - n_realistic
+    schedule = _schedule_documents(n_classic, keysets) if n_classic > 0 else []
     grouped: dict[tuple[str, str, DocFormat], int] = Counter(schedule)
 
     samples: list[dict[str, Any]] = []
@@ -575,6 +744,94 @@ async def _generate_split(
                         verifier=verifier,
                         want_repair=want_repair,
                         rng=rng,
+                        archetype="classic",
+                        contextual_quote_prob=0.35 if realistic_ratio > 0.0 else 0.0,
+                    )
+                    samples.extend(win_samples)
+                    attempted_total += att
+                    dropped_total += drp
+
+        # Realistic v2 archetypes (strictly TRAIN_KEYSETS & seeds < 100_000)
+        if n_realistic > 0:
+            # Weighted archetype schedule emphasizing the top real-world failure modes
+            weighted_archetypes = (
+                "pre_execution_negative",
+                "pre_execution_negative",
+                "listed_disclosure",
+                "listed_disclosure",
+                "hkex_traditional",
+                "seller_perspective",
+                "long_narrative_contract",
+                "realistic_xlsx",
+            )
+            non_xlsx_fmts = (DocFormat.PDF, DocFormat.DOCX)
+            real_dir = Path(tmp_root) / "realistic_v2"
+            real_seed = _derive_bucket_seed(
+                base_seed, split, "realistic_v2", "hard", "mixed", used_seeds
+            )
+            for idx in range(n_realistic):
+                domain = keysets[idx % len(keysets)]
+                arch = weighted_archetypes[idx % len(weighted_archetypes)]
+                fmt = (
+                    DocFormat.XLSX
+                    if arch == "realistic_xlsx"
+                    else non_xlsx_fmts[(idx // len(keysets)) % len(non_xlsx_fmts)]
+                )
+                full_ks = keyset_objs[domain]
+                doc_path, gold = generate_realistic_doc(
+                    archetype=arch,
+                    keyset=full_ks,
+                    fmt=fmt,
+                    seed=real_seed,
+                    sample_index=idx,
+                    out_dir=real_dir,
+                )
+                parsed_doc = registry.for_path(doc_path).parse(doc_path)
+                oracle = OracleBackend([gold], [parsed_doc])
+                sub_specs = _sample_sub_keyset(full_ks, rng)
+                table_style = "cell_lines" if rng.random() < 0.75 else "row_lines"
+                diff_name = "long_hard" if arch == "long_narrative_contract" else "hard"
+                budget_tokens = 3000 if diff_name == "long_hard" else 12000
+                run_cfg = RunConfig(
+                    backend=oracle.info(),
+                    context_budget_tokens=budget_tokens,
+                    table_style=table_style,  # type: ignore[arg-type]
+                )
+                windows = planner.plan(
+                    parsed_doc,
+                    sub_specs,
+                    budget_tokens=budget_tokens,
+                    config=run_cfg,
+                )
+                if len(windows) > 2:
+                    extra = rng.choice(windows[1:])
+                    windows = [windows[0], extra]
+                doc_prefix = f"{split}_{doc_counter:05d}"
+                doc_counter += 1
+                for w in windows:
+                    want_repair = False
+                    if repair_ratio > 0.0:
+                        repair_acc += repair_ratio
+                        if repair_acc >= 1.0 - 1e-9:
+                            repair_acc -= 1.0
+                            want_repair = True
+                    win_samples, att, drp = await _build_window_samples(
+                        sample_prefix=doc_prefix,
+                        domain=domain,
+                        fmt=fmt.value,
+                        difficulty=diff_name,
+                        gold=gold,
+                        parsed_doc=parsed_doc,
+                        window=w,
+                        sub_specs=sub_specs,
+                        run_cfg=run_cfg,
+                        oracle=oracle,
+                        renderer=renderer,
+                        verifier=verifier,
+                        want_repair=want_repair,
+                        rng=rng,
+                        archetype=arch,
+                        contextual_quote_prob=0.80,
                     )
                     samples.extend(win_samples)
                     attempted_total += att
@@ -613,16 +870,19 @@ def _summarize_counts(records: Sequence[dict[str, Any]]) -> dict[str, dict[str, 
     by_domain: Counter[str] = Counter()
     by_format: Counter[str] = Counter()
     by_difficulty: Counter[str] = Counter()
+    by_archetype: Counter[str] = Counter()
     for r in records:
         by_task[str(r["task"])] += 1
         by_domain[str(r["domain"])] += 1
         by_format[str(r["format"])] += 1
         by_difficulty[str(r["difficulty"])] += 1
+        by_archetype[str(r.get("archetype", "classic"))] += 1
     return {
         "by_task": dict(sorted(by_task.items())),
         "by_domain": dict(sorted(by_domain.items())),
         "by_format": dict(sorted(by_format.items())),
         "by_difficulty": dict(sorted(by_difficulty.items())),
+        "by_archetype": dict(sorted(by_archetype.items())),
     }
 
 
@@ -632,6 +892,7 @@ def build_sft_dataset(
     n_train_docs: int = 480,
     n_val_docs: int = 60,
     repair_ratio: float = 0.30,
+    realistic_ratio: float = 0.0,
     seed: int = 42,
     keysets: Sequence[str] = TRAIN_KEYSETS,
     min_retention: float = 0.94,
@@ -648,6 +909,7 @@ def build_sft_dataset(
             n_docs=n_train_docs,
             keysets=validated_keysets,
             repair_ratio=repair_ratio,
+            realistic_ratio=realistic_ratio,
             base_seed=seed,
             used_seeds=used_seeds,
             min_retention=min_retention,
@@ -659,6 +921,7 @@ def build_sft_dataset(
             n_docs=n_val_docs,
             keysets=validated_keysets,
             repair_ratio=repair_ratio,
+            realistic_ratio=realistic_ratio,
             base_seed=seed,
             used_seeds=used_seeds,
             min_retention=min_retention,
@@ -671,9 +934,10 @@ def build_sft_dataset(
     val_sha = _write_jsonl(val_path, val_records)
 
     manifest: dict[str, Any] = {
-        "builder_version": "sft-builder-v1",
+        "builder_version": "sft-builder-v2" if realistic_ratio > 0.0 else "sft-builder-v1",
         "seed": seed,
         "repair_ratio": repair_ratio,
+        "realistic_ratio": realistic_ratio,
         "train_keysets": list(validated_keysets),
         "ood_eval_keysets_excluded": sorted(OOD_EVAL_KEYSETS),
         "reserved_eval_seed_min": RESERVED_EVAL_SEED_MIN,
@@ -702,6 +966,12 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument("--n-train-docs", type=int, default=480)
     parser.add_argument("--n-val-docs", type=int, default=60)
     parser.add_argument("--repair-ratio", type=float, default=0.30)
+    parser.add_argument(
+        "--realistic-ratio",
+        type=float,
+        default=0.0,
+        help="Fraction of docs generated with realistic v2 archetypes (e.g., 0.50 for v2 training)",
+    )
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument(
         "--keysets",
@@ -719,6 +989,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         n_train_docs=args.n_train_docs,
         n_val_docs=args.n_val_docs,
         repair_ratio=args.repair_ratio,
+        realistic_ratio=args.realistic_ratio,
         seed=args.seed,
         keysets=ks,
     )

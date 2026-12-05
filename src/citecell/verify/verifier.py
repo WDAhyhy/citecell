@@ -71,7 +71,7 @@ from citecell.models import (
 )
 from citecell.textnorm import Matcher, Normalizer
 from citecell.values import ValueNormalizerV1
-from citecell.values.units import UNIT_CANON, match_unit
+from citecell.values.units import UNIT_CANON, canon_unit, exact_convert, match_unit
 from citecell.verify.localizer import LocalizerV1
 from citecell.verify.render_noise import strip_render_noise
 
@@ -98,7 +98,7 @@ _NEGATION_TYPES = frozenset({ValueType.BOOLEAN, ValueType.ENUM, ValueType.TEXT})
 #: 构成“数值记号”的字符：数字、ASCII 字母、数字间分隔符、中文数字与数量单位（个月天年日号）。
 #: 引文边界若把两个相邻的记号字符拆开（如 “1|1,200”、“12|个月”、“0|万”），即截断了记号。
 #: 非记号字符（如 “币|1”、“元|整”、“为|1”）处的边界不算截断。
-_TOKEN_EXTRA = frozenset(".,-－/%¥．，" + "零〇一二三四五六七八九十百千万亿壹贰叁肆伍陆柒捌玖拾佰仟两" + "个月天年日号")
+_TOKEN_EXTRA = frozenset(".,-－/%¥．，" + "零〇一二三四五六七八九十百千万亿萬億壹贰貳叁參叄肆伍陆陸柒捌玖拾佰仟两兩" + "个個月天年日号號")
 
 
 def _is_token_char(ch: str) -> bool:
@@ -511,22 +511,34 @@ def _is_label_candidate(text: str, ctx: "_Ctx", index: int, a: int, b: int, colo
     return colon_abs is not None and a < colon_abs
 
 
-def _char_before_skip(text: str, p: int) -> str | None:
+def _char_before_skip_idx(text: str, p: int) -> tuple[str, int] | None:
     i = p - 1
     while i >= 0 and _is_skip(text[i]):
         i -= 1
-    return text[i] if i >= 0 else None
+    return (text[i], i) if i >= 0 else None
 
 
-def _char_after_skip(text: str, q: int) -> str | None:
+def _char_after_skip_idx(text: str, q: int) -> tuple[str, int] | None:
     j = q
     while j < len(text) and _is_skip(text[j]):
         j += 1
-    return text[j] if j < len(text) else None
+    return (text[j], j) if j < len(text) else None
+
+
+def _char_before_skip(text: str, p: int) -> str | None:
+    hit = _char_before_skip_idx(text, p)
+    return hit[0] if hit is not None else None
+
+
+def _char_after_skip(text: str, q: int) -> str | None:
+    hit = _char_after_skip_idx(text, q)
+    return hit[0] if hit is not None else None
 
 
 def _quote_cut(text: str, qs: int, qe: int, ctx: "_Ctx", index: int) -> bool:
-    """数字边界截断：引文边缘字符是数字，且紧邻的（跳过空白后的）外侧字符是数字或连接符。
+    """数字边界截断：引文边缘字符是数字，且紧邻的（跳过空白后的）外侧字符是数字，
+    或是另一侧也紧邻数字的数值连接符（如 ``11, 200``、``12.5.3``），
+    避免把中文子句逗号（如 ``中国北京，2025年4月17日``）误判为数字截断。
 
     引文起点在块首时，同页（或带 CONTINUED 标记）的上一块末尾字符也计入。
     """
@@ -534,15 +546,33 @@ def _quote_cut(text: str, qs: int, qe: int, ctx: "_Ctx", index: int) -> bool:
         return False
     inner_first, inner_last = text[qs], text[qe - 1]
     if inner_first.isdigit():
-        before = _char_before_skip(text, qs)
-        if before is None and qs == 0:
-            before = ctx.prev_tail(index)
-        if before is not None and (before.isdigit() or before in _BOUNDARY_SEPARATORS):
-            return True
+        hit = _char_before_skip_idx(text, qs)
+        if hit is not None:
+            before, bpos = hit
+            if before.isdigit():
+                return True
+            if before in _BOUNDARY_SEPARATORS:
+                prev2 = _char_before_skip(text, bpos)
+                if prev2 is not None and prev2.isdigit():
+                    return True
+        elif qs == 0:
+            pair = ctx.prev_tail_pair(index)
+            if pair is not None:
+                before, prev2 = pair
+                if before.isdigit():
+                    return True
+                if before in _BOUNDARY_SEPARATORS and (prev2 is not None and prev2.isdigit()):
+                    return True
     if inner_last.isdigit():
-        after = _char_after_skip(text, qe)
-        if after is not None and (after.isdigit() or after in _BOUNDARY_SEPARATORS):
-            return True
+        hit = _char_after_skip_idx(text, qe)
+        if hit is not None:
+            after, apos = hit
+            if after.isdigit():
+                return True
+            if after in _BOUNDARY_SEPARATORS:
+                next2 = _char_after_skip(text, apos + 1)
+                if next2 is not None and next2.isdigit():
+                    return True
     return False
 
 
@@ -809,6 +839,11 @@ class _Ctx:
 
     def prev_tail(self, i: int) -> str | None:
         """块 i 之前一块的末尾有效字符，仅当两块可以相连（同页、或前一块带 CONTINUED 标记，或非 PDF）。"""
+        pair = self.prev_tail_pair(i)
+        return pair[0] if pair is not None else None
+
+    def prev_tail_pair(self, i: int) -> tuple[str, str | None] | None:
+        """块 i 之前一块的末尾最后两个有效字符 (last, second_last)。"""
         j = i - 1
         if j < 0 or not self.available(j):
             return None
@@ -821,7 +856,11 @@ class _Ctx:
         if a.page_number != b.page_number and BlockFlag.CONTINUED_ON_NEXT_PAGE not in bj.flags:
             return None
         text = self.blocks[j].text
-        return _char_before_skip(text, len(text))
+        hit = _char_before_skip_idx(text, len(text))
+        if hit is None:
+            return None
+        prev2 = _char_before_skip(text, hit[1])
+        return hit[0], prev2
 
     def available(self, i: int) -> bool:
         return (self._include_hidden or not self._hidden[i]) and not self._long[i]
@@ -941,10 +980,26 @@ def _split_pages(block: Block, start: int, end: int) -> list[tuple[int, int]]:
 
 def _unit_conflict(value: NormalizedValue, bearing: list[_Draft], spec_unit: str) -> bool:
     """单位冲突：值本身带单位与键单位不同，或某个值区间内提及的单位与键单位不同。
-    只有写出了单位才算冲突。"""
-    if isinstance(value, NumberValue) and value.unit is not None and value.unit != spec_unit:
+    只有写出了单位才算冲突；当且仅当 value 已显式归一化到 spec_unit 且提及单位存在严格精确换算
+    （如 年→月 ×12、周→天 ×7）时，允许该精确换算而不视为冲突。"""
+    target = canon_unit(spec_unit)
+    val_has_target = (
+        isinstance(value, NumberValue)
+        and value.unit is not None
+        and canon_unit(value.unit) == target
+    )
+    if isinstance(value, NumberValue) and value.unit is not None and canon_unit(value.unit) != target:
         return True
-    return any(d.mention_unit is not None and d.mention_unit != spec_unit for d in bearing)
+    for d in bearing:
+        if d.mention_unit is None:
+            continue
+        mu = canon_unit(d.mention_unit)
+        if mu == target:
+            continue
+        if val_has_target and exact_convert(value.value, mu, target) is not None:
+            continue
+        return True
+    return False
 
 
 # ---------------------------------------------------------------------------
@@ -1094,6 +1149,15 @@ class Verifier:
         hdr_hidden = False
         try:
             value = self._values.parse_value(value_text, spec)
+            if (
+                isinstance(value, NumberValue)
+                and value.unit is not None
+                and spec.unit is not None
+                and canon_unit(value.unit) != canon_unit(spec.unit)
+            ):
+                converted = exact_convert(value.value, value.unit, spec.unit)
+                if converted is not None:
+                    value = NumberValue(value=converted, unit=canon_unit(spec.unit))
         except (ValueError, ArithmeticError):
             hv = _header_money(self._values, value_text, spec, drafts, ctx)
             if hv is not None:

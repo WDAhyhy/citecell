@@ -20,15 +20,16 @@ from citecell.values.numerals import parse_cn_integer
 
 _CN_YEAR_DIGITS = "〇零一二三四五六七八九"
 _YEAR = rf"(?:[0-9]{{4}}|[{_CN_YEAR_DIGITS}]{{4}})"
-_MD = r"(?:[0-9]{1,2}|[一二三四五六七八九十零〇壹贰叁肆伍陆柒捌玖拾两]{1,3})"
+# 月、日允许 PDF 字距产生的单次空白（受 年/月/日 边界约束，不会吞并相邻词）。
+_MD = r"(?:[0-9]\s?[0-9]|[0-9]|[一二三四五六七八九十零〇壹贰貳叁參叄肆伍陆陸柒捌玖拾两兩]{1,3})"
 
 _CN_DATE_FULL = re.compile(
-    rf"^(?P<y>{_YEAR})年(?:(?P<m>{_MD})月(?:(?P<d>{_MD})[日号])?)?$"
+    rf"^(?P<y>{_YEAR})\s*年(?:\s*(?P<m>{_MD})\s*月(?:\s*(?P<d>{_MD})\s*[日号號])?)?$"
 )
 _SEP_DATE_FULL = re.compile(r"^(?P<y>[0-9]{4})(?P<sep>[-/.])(?P<m>[0-9]{1,2})(?:(?P=sep)(?P<d>[0-9]{1,2}))?$")
 
 # 查找用（之后用 parse 验证）
-_CN_DATE_FIND = re.compile(rf"(?<![0-9A-Za-z]){_YEAR}年(?:{_MD}月(?:{_MD}[日号])?)?")
+_CN_DATE_FIND = re.compile(rf"(?<![0-9A-Za-z]){_YEAR}\s*年(?:\s*{_MD}\s*月(?:\s*{_MD}\s*[日号號])?)?")
 _SEP_DATE_FIND = re.compile(r"(?<![0-9A-Za-z.\-/])[0-9]{4}([-/.])[0-9]{1,2}(?:\1[0-9]{1,2})?(?![0-9])")
 
 
@@ -41,9 +42,10 @@ def _year(text: str) -> int:
 
 
 def _month_or_day(text: str) -> int:
-    if text.isascii() and text.isdigit():
-        return int(text)
-    return parse_cn_integer(text)
+    compact = re.sub(r"\s+", "", text)
+    if compact.isascii() and compact.isdigit():
+        return int(compact)
+    return parse_cn_integer(compact)
 
 
 def _build(year: int, month: int | None, day: int | None) -> DateValue:

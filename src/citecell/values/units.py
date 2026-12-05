@@ -12,24 +12,29 @@
 from __future__ import annotations
 
 import re
+from decimal import Decimal
 from typing import NamedTuple
 
 from citecell.values._common import CN_NUMERAL_CHARS, width_fold
 
 UNIT_WINDOW = 8
 
-# 原始写法 → 规范单位。键不含前缀「个」（识别时会去掉）。
+# 原始写法 → 规范单位。键不含前缀「个/個」（识别时会去掉）。
 UNIT_CANON: dict[str, str] = {
     # 月
     "月": "月",
     "月份": "月",
     "month": "月",
     "months": "月",
-    # 天（自然日）
+    # 天（自然日 / 日历天）
     "天": "天",
     "日": "天",
     "自然日": "天",
+    "自然天": "天",
     "日历日": "天",
+    "日历天": "天",
+    "日曆日": "天",
+    "日曆天": "天",
     "day": "天",
     "days": "天",
     # 工作日：与「天」区分，见模块 docstring
@@ -41,29 +46,53 @@ UNIT_CANON: dict[str, str] = {
     "years": "年",
     # 周
     "周": "周",
+    "週": "周",
     "星期": "周",
     "week": "周",
     "weeks": "周",
     # 小时
     "小时": "小时",
+    "小時": "小时",
     "时": "小时",
+    "時": "小时",
     "hour": "小时",
     "hours": "小时",
 }
 
+# 严格精确的数学单位换算系数（绝不包含 月↔天、年↔天、工作日↔天 等非恒等换算）。
+EXACT_UNIT_FACTORS: dict[tuple[str, str], Decimal] = {
+    ("年", "月"): Decimal(12),
+    ("周", "天"): Decimal(7),
+}
+
+
+def exact_convert(value: Decimal, from_unit: str, to_unit: str) -> Decimal | None:
+    """若 (from_unit -> to_unit) 存在严格数学恒等换算（如 1年 = 12月），返回换算值，否则 None。"""
+    u_from = canon_unit(from_unit)
+    u_to = canon_unit(to_unit)
+    if u_from == u_to:
+        return value
+    factor = EXACT_UNIT_FACTORS.get((u_from, u_to))
+    if factor is not None:
+        return value * factor
+    return None
+
+
 _WORDS = sorted(UNIT_CANON, key=len, reverse=True)
 _TABLE_RE = re.compile(
-    r"\s*\(?\s*(?:个\s*)?(?P<word>"
+    r"\s*\(?\s*(?:[个個]\s*)?(?P<word>"
     + "|".join(re.escape(w) for w in _WORDS)
     + r")(?![A-Za-z])\s*\)?",
     re.IGNORECASE,
 )
-_GENERIC_RE = re.compile(r"\s*\(?\s*(?:个\s*)?(?P<raw>[一-鿿]{1,2})(?![一-鿿])\s*\)?")
+_GENERIC_RE = re.compile(r"\s*\(?\s*(?:[个個]\s*)?(?P<raw>[一-鿿]{1,2})(?![一-鿿])\s*\)?")
 
 
 def canon_unit(raw: str) -> str:
-    """把单位原文归一化到规范形式；表外写法原样返回（去掉前缀「个」与首尾空白）。"""
-    key = raw.strip().removeprefix("个").strip()
+    """把单位原文归一化到规范形式；表外写法原样返回（去掉前缀「个/個」与首尾空白）。"""
+    key = raw.strip()
+    if key.startswith(("个", "個")):
+        key = key[1:].strip()
     return UNIT_CANON.get(key.casefold(), key)
 
 
@@ -87,8 +116,8 @@ def match_unit(folded: str, pos: int) -> tuple[int, str] | None:
 # 「年」后接「级」视为非单位。
 _CN_KNOWN_RE = re.compile(
     r"\s*\(?\s*(?:"
-    r"(?P<pre>个)\s*(?P<w1>月份|月|天|工作日|年|周|星期|小时)"
-    r"|(?P<w2>天|工作日|年|周|星期|小时)(?!级)"
+    r"(?P<pre>[个個])\s*(?P<w1>月份|月|天|日历天|日曆天|自然日|日历日|工作日|年|周|週|星期|小时|小時)"
+    r"|(?P<w2>天|日历天|日曆天|自然日|日历日|工作日|年|周|週|星期|小时|小時)(?!级)"
     r")\s*\)?"
 )
 
