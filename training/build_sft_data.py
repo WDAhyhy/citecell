@@ -44,6 +44,7 @@ for _p in (str(REPO_ROOT), str(SRC_ROOT)):
 
 from citecell.backends import NoisyOracleBackend, OracleBackend  # noqa: E402
 from citecell.models import (  # noqa: E402
+    BackendInfo,
     Candidate,
     ChatRequest,
     ContextWindow,
@@ -402,6 +403,399 @@ def _maybe_corrupt_clause_as_value(
     return json.dumps({"fields": mutated_fields}, ensure_ascii=False, separators=(",", ":"))
 
 
+def _maybe_corrupt_glossary_alias_as_value(
+    comp_text: str,
+    ask_specs: Sequence[KeySpec],
+    rng: random.Random,
+) -> str | None:
+    """Create a realistic `VALUE_NOT_IN_QUOTE` failure where the model echoed `本公司`/short alias
+    while citing a glossary block containing the full legal name on the RHS.
+    """
+    obj = json.loads(comp_text)
+    spec_by = {s.key: s for s in ask_specs}
+    candidates = [
+        f
+        for f in obj.get("fields", [])
+        if f.get("value") is not None
+        and f.get("evidence")
+        and spec_by[f["key"]].value_type == ValueType.TEXT
+        and len(str(f["value"])) >= 6
+        and (
+            "指" in f["evidence"][0].get("quote", "")
+            or "「" in f["evidence"][0].get("quote", "")
+            or "有限公司" in str(f["value"])
+        )
+    ]
+    if not candidates:
+        return None
+    picked = rng.choice(candidates)
+    mutated_fields = []
+    for f in obj["fields"]:
+        nf = dict(f)
+        if f["key"] == picked["key"]:
+            ev0 = dict(f["evidence"][0])
+            # Trim LHS alias from quote (keeping full legal name) while echoing `本公司` as value
+            # so CoreVerifier deterministically flags VALUE_NOT_IN_QUOTE!
+            ev0["quote"] = str(f["value"])
+            nf["evidence"] = [ev0]
+            nf["value"] = "本公司"
+        mutated_fields.append(nf)
+    return json.dumps({"fields": mutated_fields}, ensure_ascii=False, separators=(",", ":"))
+
+
+def _corrupt_real_completion(
+    comp_text: str,
+    parsed_doc: ParsedDocument,
+    ask_specs: Sequence[KeySpec],
+    rng: random.Random,
+) -> str | None:
+    """Synthesize a realistic retryable error on a real-public document completion."""
+    obj = json.loads(comp_text)
+    fields = obj.get("fields", [])
+    if not fields:
+        return None
+    # Try clause-in-value or glossary-alias corruption first
+    if rng.random() < 0.35:
+        c = _maybe_corrupt_glossary_alias_as_value(comp_text, ask_specs, rng)
+        if c is not None:
+            return c
+    if rng.random() < 0.45:
+        c = _maybe_corrupt_clause_as_value(comp_text, ask_specs, rng)
+        if c is not None:
+            return c
+    # Otherwise corrupt a present field (wrong block_id / paraphrased quote) or drop a key / hallucinate on null
+    non_null = [i for i, f in enumerate(fields) if f.get("value") is not None and f.get("evidence")]
+    mutated = [dict(f) for f in fields]
+    if non_null and rng.random() < 0.70:
+        idx = rng.choice(non_null)
+        f = dict(mutated[idx])
+        ev0 = dict(f["evidence"][0])
+        mode = rng.choice(["wrong_block", "bad_quote", "missing_key"])
+        if mode == "missing_key" and len(mutated) > 1:
+            mutated.pop(idx)
+        elif mode == "wrong_block" and len(parsed_doc.blocks) > 1:
+            other_bids = [b.block_id for b in parsed_doc.blocks if b.block_id != ev0["block_id"]]
+            ev0["block_id"] = rng.choice(other_bids)
+            f["evidence"] = [ev0]
+            mutated[idx] = f
+        else:
+            ev0["quote"] = "原文未逐字匹配的改写引文片段"
+            f["evidence"] = [ev0]
+            mutated[idx] = f
+    else:
+        # On all-null or sparse docs: hallucinate a non-existent quote on 1 key or omit 1 key
+        idx = rng.randrange(len(mutated))
+        if len(mutated) > 1 and rng.random() < 0.45:
+            mutated.pop(idx)
+        else:
+            f = dict(mutated[idx])
+            f["value"] = "示例虚构值2026"
+            f["evidence"] = [{"block_id": parsed_doc.blocks[0].block_id, "quote": "不存在的合同条款引文2026"}]
+            mutated[idx] = f
+    return json.dumps({"fields": mutated}, ensure_ascii=False, separators=(",", ":"))
+
+
+def validate_real_train_disjointness(
+    *,
+    real_annotations_path: Path,
+    real_raw_dir: Path,
+    eval_manifest_path: Path,
+    allowed_keysets: Sequence[str],
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Enforce zero overlap (SHA-256 & URL) with held-out real eval manifest, PII=0, and TRAIN_KEYSETS only."""
+    if not real_annotations_path.is_file():
+        raise FileNotFoundError(f"Real annotations file not found: {real_annotations_path}")
+    if not eval_manifest_path.is_file():
+        raise FileNotFoundError(f"Held-out eval manifest not found: {eval_manifest_path}")
+
+    eval_bytes = eval_manifest_path.read_bytes()
+    eval_rows = [json.loads(line) for line in eval_bytes.decode("utf-8").splitlines() if line.strip()]
+    eval_shas = {str(r["sha256"]) for r in eval_rows if r.get("sha256")}
+    eval_urls = {str(r["url"]) for r in eval_rows if r.get("url")}
+
+    ann_bytes = real_annotations_path.read_bytes()
+    ann = json.loads(ann_bytes.decode("utf-8"))
+    docs = ann.get("documents") or []
+    if not docs:
+        raise ValueError(f"No documents found in {real_annotations_path}")
+
+    ptr_path = real_annotations_path.parent / "pointer_manifest.jsonl"
+    ptr_by_id: dict[str, dict[str, Any]] = {}
+    ptr_sha = None
+    if ptr_path.is_file():
+        ptr_bytes = ptr_path.read_bytes()
+        ptr_sha = hashlib.sha256(ptr_bytes).hexdigest()
+        for line in ptr_bytes.decode("utf-8").splitlines():
+            if line.strip():
+                r = json.loads(line)
+                ptr_by_id[str(r["doc_id"])] = r
+
+    allowed_set = set(allowed_keysets)
+    sha_overlaps = 0
+    url_overlaps = 0
+    split_counts: Counter[str] = Counter()
+
+    for d in docs:
+        did = str(d["doc_id"])
+        ks_name = str(d["keyset_name"])
+        if ks_name in OOD_EVAL_KEYSETS:
+            raise ValueError(f"Real training doc {did} uses forbidden OOD eval keyset: {ks_name}")
+        if ks_name not in allowed_set:
+            raise ValueError(f"Real training doc {did} uses disallowed keyset {ks_name}; allowed={sorted(allowed_set)}")
+        sha = str(d["sha256"])
+        if sha in eval_shas:
+            sha_overlaps += 1
+            raise ValueError(
+                f"Real training document {did} (sha256={sha[:16]}) overlaps with held-out eval manifest!"
+            )
+        fp = real_raw_dir / f"{did}.{d['format']}"
+        if not fp.is_file():
+            raise FileNotFoundError(f"Missing real training file: {fp}")
+        actual_sha = hashlib.sha256(fp.read_bytes()).hexdigest()
+        if actual_sha != sha:
+            raise ValueError(f"SHA-256 mismatch for {fp}: expected {sha}, got {actual_sha}")
+        if did in ptr_by_id:
+            ptr = ptr_by_id[did]
+            if ptr.get("sha256") != sha:
+                raise ValueError(f"Pointer manifest SHA-256 mismatch for {did}")
+            url = str(ptr.get("url") or "")
+            if url and url in eval_urls:
+                url_overlaps += 1
+                raise ValueError(f"Real training document {did} URL overlaps with held-out eval manifest: {url}")
+            if int(ptr.get("pii_hits", 0)) != 0:
+                raise ValueError(f"Real training document {did} has non-zero PII hits: {ptr.get('pii_hits')}")
+        split_counts[str(d.get("split", "train"))] += 1
+
+    try:
+        eval_rel = str(eval_manifest_path.resolve().relative_to(REPO_ROOT.resolve()))
+    except ValueError:
+        eval_rel = str(eval_manifest_path)
+
+    audit: dict[str, Any] = {
+        "eval_manifest": eval_rel,
+        "eval_manifest_sha256": hashlib.sha256(eval_bytes).hexdigest(),
+        "eval_doc_count": len(eval_rows),
+        "real_annotations_sha256": hashlib.sha256(ann_bytes).hexdigest(),
+        "real_pointer_manifest_sha256": ptr_sha,
+        "real_train_doc_count": split_counts["train"],
+        "real_val_doc_count": split_counts["val"],
+        "sha256_overlap_count": sha_overlaps,
+        "url_overlap_count": url_overlaps,
+    }
+    return ann, audit
+
+
+def _build_real_split_samples(
+    *,
+    split: str,
+    ann: dict[str, Any],
+    real_raw_dir: Path,
+    views_per_doc: int,
+    repair_ratio: float,
+    base_seed: int,
+) -> tuple[list[dict[str, Any]], int, int, int]:
+    """Build CoreVerifier-certified `extract_v1` & `retry_v1` samples from strictly disjoint real docs."""
+    rng = random.Random(f"citecell-sft-real-v3|{base_seed}|{split}")
+    registry = build_default_registry()
+    planner = DefaultContextPlanner()
+    renderer = PromptRendererV1()
+    verifier = CoreVerifier(include_hidden_cells=True)
+
+    docs = [d for d in ann["documents"] if str(d.get("split", "train")) == split]
+    if not docs:
+        return [], 0, 0, 0
+
+    samples: list[dict[str, Any]] = []
+    attempted = 0
+    dropped = 0
+    n_views = max(1, views_per_doc if split == "train" else min(2, views_per_doc))
+    dummy_backend = BackendInfo(backend_id="sft:real_v3", provider="oracle", model="annotated_real_v3")
+
+    for doc_idx, d in enumerate(docs):
+        did = str(d["doc_id"])
+        ks_name = str(d["keyset_name"])
+        full_ks = load_keyset(ks_name)
+        fp = real_raw_dir / f"{did}.{d['format']}"
+        parsed_doc = registry.for_path(fp).parse(fp)
+        field_map: dict[str, dict[str, str]] = d.get("fields") or {}
+        source_family = str(d.get("source_family", "real"))
+        arch_label = f"real_public_{source_family}"
+
+        for view_idx in range(n_views):
+            if view_idx == 0:
+                ask_specs = list(full_ks.keys)
+            else:
+                ask_specs = _sample_sub_keyset(full_ks, rng)
+            table_style = "cell_lines" if (view_idx == 0 or rng.random() < 0.75) else "row_lines"
+            run_cfg = RunConfig(
+                backend=dummy_backend,
+                context_budget_tokens=12000,
+                table_style=table_style,  # type: ignore[arg-type]
+            )
+            windows = planner.plan(parsed_doc, ask_specs, budget_tokens=12000, config=run_cfg)
+            # Use full-document window (budget=12000 keeps all 27 real docs in 1 window)
+            window = windows[0]
+            spec_by = {s.key: s for s in ask_specs}
+            win_specs = [spec_by[k] for k in window.keys]
+            bundle = renderer.render_extraction(parsed_doc, window, win_specs, run_cfg)
+
+            comp_fields = []
+            for spec in win_specs:
+                if spec.key in field_map:
+                    fd = field_map[spec.key]
+                    comp_fields.append(
+                        {
+                            "key": spec.key,
+                            "evidence": [{"block_id": fd["block_id"], "quote": fd["quote"]}],
+                            "value": fd["value"],
+                        }
+                    )
+                else:
+                    comp_fields.append({"key": spec.key, "evidence": [], "value": None})
+            comp_text = json.dumps({"fields": comp_fields}, ensure_ascii=False, separators=(",", ":"))
+
+            attempted += 1
+            ok, _, reason = certify_completion(comp_text, parsed_doc, win_specs, verifier)
+            if not ok:
+                dropped += 1
+                raise RuntimeError(
+                    f"Real training doc {did} (view {view_idx}) failed CoreVerifier gate: {reason}"
+                )
+
+            sample_id = f"{split}_real_{did}_v{view_idx}"
+            samples.append(
+                {
+                    "id": f"{sample_id}_extract",
+                    "task": "extract_v1",
+                    "domain": ks_name,
+                    "format": str(d["format"]),
+                    "difficulty": "real_public",
+                    "archetype": arch_label,
+                    "messages": [{"role": m.role, "content": m.content} for m in bundle.messages],
+                    "completion": comp_text,
+                }
+            )
+
+            # Generate certified retry_v1 self-repair turn for real docs
+            if repair_ratio > 0.0 and rng.random() < max(repair_ratio, 0.35):
+                noisy_text = _corrupt_real_completion(comp_text, parsed_doc, win_specs, rng)
+                if noisy_text is None:
+                    continue
+                ask_keys = [s.key for s in win_specs]
+                parsed_noisy, parse_issues = parse_llm_output(noisy_text, ask_keys)
+                round_records: dict[str, list[ExtractionRecord]] = {k: [] for k in ask_keys}
+                round_issues: dict[str, list[Issue]] = {k: [] for k in ask_keys}
+                if parsed_noisy is None:
+                    for k in ask_keys:
+                        round_issues[k] = list(parse_issues)
+                else:
+                    produced: set[str] = set()
+                    for f in parsed_noisy.fields:
+                        try:
+                            cand = Candidate(
+                                doc_id=parsed_doc.info.doc_id,
+                                key=f.key,
+                                value_text=f.value,
+                                evidence=list(f.evidence),
+                                method=ExtractionMethod.LLM,
+                                producer_id="sft:real_noisy",
+                                window_id=window.window_id,
+                            )
+                        except Exception:
+                            round_issues[f.key].append(
+                                Issue(
+                                    code=IssueCode.OUTPUT_SCHEMA_INVALID,
+                                    severity=Severity.ERROR,
+                                    message="字段超出长度限制",
+                                )
+                            )
+                            continue
+                        produced.add(f.key)
+                        round_records[f.key].append(verifier.verify(cand, parsed_doc, spec_by[f.key]))
+                    for k in ask_keys:
+                        if k not in produced and not round_issues[k]:
+                            round_issues[k] = [
+                                Issue(
+                                    code=IssueCode.KEY_MISSING_IN_OUTPUT,
+                                    severity=Severity.WARNING,
+                                    message="输出中缺少该键",
+                                )
+                            ]
+
+                retry_keys: list[str] = []
+                for k in ask_keys:
+                    recs = round_records[k]
+                    if any(r.status == Status.GROUNDED for r in recs):
+                        continue
+                    if recs:
+                        if any(
+                            r.status in (Status.NEEDS_REVIEW, Status.FAILED)
+                            and any(i.code in RETRYABLE_ISSUE_CODES for i in r.issues)
+                            for r in recs
+                        ):
+                            retry_keys.append(k)
+                    else:
+                        retry_keys.append(k)
+                if not retry_keys:
+                    continue
+
+                retry_records: list[ExtractionRecord] = []
+                for k in retry_keys:
+                    recs = round_records[k]
+                    if recs:
+                        retry_records.extend(recs)
+                    else:
+                        issues = round_issues[k]
+                        status = (
+                            Status.FAILED
+                            if any(i.severity == Severity.ERROR for i in issues)
+                            else Status.NEEDS_REVIEW
+                        )
+                        retry_records.append(
+                            ExtractionRecord(doc_id=parsed_doc.info.doc_id, key=k, status=status, issues=issues)
+                        )
+                ask_window = window.model_copy(update={"keys": retry_keys})
+                retry_specs = [spec_by[k] for k in retry_keys]
+                retry_bundle = renderer.render_retry(
+                    parsed_doc, ask_window, retry_specs, retry_records, bundle, noisy_text, run_cfg
+                )
+                repair_fields = []
+                for spec in retry_specs:
+                    if spec.key in field_map:
+                        fd = field_map[spec.key]
+                        repair_fields.append(
+                            {
+                                "key": spec.key,
+                                "evidence": [{"block_id": fd["block_id"], "quote": fd["quote"]}],
+                                "value": fd["value"],
+                            }
+                        )
+                    else:
+                        repair_fields.append({"key": spec.key, "evidence": [], "value": None})
+                repair_comp = json.dumps({"fields": repair_fields}, ensure_ascii=False, separators=(",", ":"))
+                attempted += 1
+                repair_ok, _, _ = certify_completion(repair_comp, parsed_doc, retry_specs, verifier)
+                if repair_ok:
+                    samples.append(
+                        {
+                            "id": f"{sample_id}_retry",
+                            "task": "retry_v1",
+                            "domain": ks_name,
+                            "format": str(d["format"]),
+                            "difficulty": "real_public",
+                            "archetype": arch_label,
+                            "messages": [
+                                {"role": m.role, "content": m.content} for m in retry_bundle.messages
+                            ],
+                            "completion": repair_comp,
+                        }
+                    )
+                else:
+                    dropped += 1
+
+    return samples, len(docs), attempted, dropped
+
+
 async def _build_window_samples(
     *,
     sample_prefix: str,
@@ -488,7 +882,9 @@ async def _build_window_samples(
     )
 
     for attempt_draw in range(4):
-        if attempt_draw == 0 and contextual_quote_prob > 0.0 and rng.random() < 0.35:
+        if attempt_draw == 0 and archetype in ("hkex_traditional", "hkex_glossary_explicit_rhs") and rng.random() < 0.50:
+            clause_corrupted = _maybe_corrupt_glossary_alias_as_value(comp_text, ask_specs, rng)
+        elif attempt_draw == 0 and contextual_quote_prob > 0.0 and rng.random() < 0.35:
             clause_corrupted = _maybe_corrupt_clause_as_value(comp_text, ask_specs, rng)
         else:
             clause_corrupted = None
@@ -649,9 +1045,13 @@ async def _generate_split(
     keysets: Sequence[str],
     repair_ratio: float,
     realistic_ratio: float,
+    realistic_version: str = "v2",
     base_seed: int,
     used_seeds: set[int],
     min_retention: float = 0.94,
+    real_ann: dict[str, Any] | None = None,
+    real_raw_dir: Path | None = None,
+    real_views_per_doc: int = 4,
 ) -> tuple[list[dict[str, Any]], dict[str, int | float]]:
     if n_docs < 1:
         raise ValueError(f"{split} n_docs must be >= 1")
@@ -659,6 +1059,8 @@ async def _generate_split(
         raise ValueError("repair_ratio must be in [0.0, 1.0]")
     if not 0.0 <= realistic_ratio <= 1.0:
         raise ValueError("realistic_ratio must be in [0.0, 1.0]")
+    if realistic_version not in ("v2", "v3"):
+        raise ValueError(f"Unsupported realistic_version={realistic_version!r}; expected 'v2' or 'v3'")
 
     rng = random.Random(f"citecell-sft-split|{base_seed}|{split}")
     registry = build_default_registry()
@@ -751,24 +1153,40 @@ async def _generate_split(
                     attempted_total += att
                     dropped_total += drp
 
-        # Realistic v2 archetypes (strictly TRAIN_KEYSETS & seeds < 100_000)
+        # Realistic v2/v3 archetypes (strictly TRAIN_KEYSETS & seeds < 100_000)
         if n_realistic > 0:
-            # Balanced archetype schedule: keeps executed-contract recall strong while covering
-            # pre-award negatives, long-range HKEX glossary resolution, seller role, and Excel sheets.
-            weighted_archetypes = (
-                "pre_execution_negative",
-                "listed_disclosure",
-                "listed_disclosure",
-                "hkex_traditional",
-                "hkex_traditional",
-                "seller_perspective",
-                "long_narrative_contract",
-                "realistic_xlsx",
-            )
+            if realistic_version == "v3":
+                # 10-archetype v3 schedule targeting HKEX RHS glossary, seller-issuer/buyer-absent,
+                # checkboxes/ID traps, amendment date/warranty contrasts, and balanced null priors.
+                weighted_archetypes: tuple[str, ...] = (
+                    "pre_execution_negative",
+                    "listed_disclosure",
+                    "hkex_traditional",
+                    "hkex_glossary_explicit_rhs",
+                    "hkex_glossary_explicit_rhs",
+                    "seller_perspective",
+                    "issuer_is_seller_buyer_absent",
+                    "issuer_is_seller_buyer_absent",
+                    "checkbox_and_dense_table",
+                    "amendment_and_ocr_noise",
+                    "long_narrative_contract",
+                    "realistic_xlsx",
+                )
+            else:
+                weighted_archetypes = (
+                    "pre_execution_negative",
+                    "listed_disclosure",
+                    "listed_disclosure",
+                    "hkex_traditional",
+                    "hkex_traditional",
+                    "seller_perspective",
+                    "long_narrative_contract",
+                    "realistic_xlsx",
+                )
             non_xlsx_fmts = (DocFormat.PDF, DocFormat.DOCX)
-            real_dir = Path(tmp_root) / "realistic_v2"
+            real_dir = Path(tmp_root) / f"realistic_{realistic_version}"
             real_seed = _derive_bucket_seed(
-                base_seed, split, "realistic_v2", "hard", "mixed", used_seeds
+                base_seed, split, f"realistic_{realistic_version}", "hard", "mixed", used_seeds
             )
             for idx in range(n_realistic):
                 domain = keysets[idx % len(keysets)]
@@ -838,6 +1256,20 @@ async def _generate_split(
                     attempted_total += att
                     dropped_total += drp
 
+    if real_ann is not None and real_raw_dir is not None:
+        real_samples, n_real_docs, real_att, real_drp = _build_real_split_samples(
+            split=split,
+            ann=real_ann,
+            real_raw_dir=real_raw_dir,
+            views_per_doc=real_views_per_doc,
+            repair_ratio=repair_ratio,
+            base_seed=base_seed,
+        )
+        samples.extend(real_samples)
+        doc_counter += n_real_docs
+        attempted_total += real_att
+        dropped_total += real_drp
+
     retained = attempted_total - dropped_total
     retained_rate = (retained / attempted_total) if attempted_total > 0 else 0.0
     if retained_rate < min_retention:
@@ -849,12 +1281,22 @@ async def _generate_split(
     if split == "train":
         rng.shuffle(samples)
 
-    stats = {
+    extract_total_fields = 0
+    extract_null_fields = 0
+    for r in samples:
+        if r.get("task") == "extract_v1":
+            fields = json.loads(r["completion"]).get("fields", [])
+            extract_total_fields += len(fields)
+            extract_null_fields += sum(1 for f in fields if f.get("value") is None)
+    null_rate = (extract_null_fields / extract_total_fields) if extract_total_fields > 0 else 0.0
+
+    stats: dict[str, int | float] = {
         "n_docs": doc_counter,
         "attempted_samples": attempted_total,
         "retained_samples": len(samples),
         "dropped_samples": dropped_total,
         "retention_rate": round(retained_rate, 6),
+        "extract_v1_null_rate": round(null_rate, 6),
     }
     return samples, stats
 
@@ -894,14 +1336,36 @@ def build_sft_dataset(
     n_val_docs: int = 60,
     repair_ratio: float = 0.30,
     realistic_ratio: float = 0.0,
+    realistic_version: str = "v2",
     seed: int = 42,
     keysets: Sequence[str] = TRAIN_KEYSETS,
     min_retention: float = 0.94,
+    real_annotations_path: Path | None = None,
+    real_raw_dir: Path | None = None,
+    real_views_per_doc: int = 4,
+    eval_manifest_path: Path | None = None,
 ) -> dict[str, Any]:
     """Build deterministic Verifier-certified `train.jsonl`, `val.jsonl`, and `dataset_manifest.json`."""
     validated_keysets = validate_training_guardrails(keysets=keysets, seed=seed)
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+
+    real_ann: dict[str, Any] | None = None
+    eval_audit: dict[str, Any] | None = None
+    if real_annotations_path is not None:
+        if real_raw_dir is None:
+            raise ValueError("real_raw_dir must be provided when real_annotations_path is set")
+        eff_eval_manifest = (
+            Path(eval_manifest_path)
+            if eval_manifest_path is not None
+            else REPO_ROOT / "data/manifest/pointer/multisource_real_v1/pointer_manifest.jsonl"
+        )
+        real_ann, eval_audit = validate_real_train_disjointness(
+            real_annotations_path=Path(real_annotations_path),
+            real_raw_dir=Path(real_raw_dir),
+            eval_manifest_path=eff_eval_manifest,
+            allowed_keysets=validated_keysets,
+        )
 
     used_seeds: set[int] = set()
     train_records, train_stats = asyncio.run(
@@ -911,9 +1375,13 @@ def build_sft_dataset(
             keysets=validated_keysets,
             repair_ratio=repair_ratio,
             realistic_ratio=realistic_ratio,
+            realistic_version=realistic_version,
             base_seed=seed,
             used_seeds=used_seeds,
             min_retention=min_retention,
+            real_ann=real_ann,
+            real_raw_dir=Path(real_raw_dir) if real_raw_dir is not None else None,
+            real_views_per_doc=real_views_per_doc,
         )
     )
     val_records, val_stats = asyncio.run(
@@ -923,9 +1391,13 @@ def build_sft_dataset(
             keysets=validated_keysets,
             repair_ratio=repair_ratio,
             realistic_ratio=realistic_ratio,
+            realistic_version=realistic_version,
             base_seed=seed,
             used_seeds=used_seeds,
             min_retention=min_retention,
+            real_ann=real_ann,
+            real_raw_dir=Path(real_raw_dir) if real_raw_dir is not None else None,
+            real_views_per_doc=real_views_per_doc,
         )
     )
 
@@ -934,11 +1406,19 @@ def build_sft_dataset(
     train_sha = _write_jsonl(train_path, train_records)
     val_sha = _write_jsonl(val_path, val_records)
 
+    if realistic_version == "v3" or real_ann is not None:
+        builder_ver = "sft-builder-v3"
+    elif realistic_ratio > 0.0:
+        builder_ver = "sft-builder-v2"
+    else:
+        builder_ver = "sft-builder-v1"
+
     manifest: dict[str, Any] = {
-        "builder_version": "sft-builder-v2" if realistic_ratio > 0.0 else "sft-builder-v1",
+        "builder_version": builder_ver,
         "seed": seed,
         "repair_ratio": repair_ratio,
         "realistic_ratio": realistic_ratio,
+        "realistic_version": realistic_version,
         "train_keysets": list(validated_keysets),
         "ood_eval_keysets_excluded": sorted(OOD_EVAL_KEYSETS),
         "reserved_eval_seed_min": RESERVED_EVAL_SEED_MIN,
@@ -954,6 +1434,8 @@ def build_sft_dataset(
             **_summarize_counts(val_records),
         },
     }
+    if eval_audit is not None:
+        manifest["eval_disjointness_audit"] = eval_audit
     manifest_text = json.dumps(manifest, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
     (out_dir / "dataset_manifest.json").write_text(manifest_text, encoding="utf-8")
     return manifest
@@ -971,13 +1453,40 @@ def build_arg_parser() -> argparse.ArgumentParser:
         "--realistic-ratio",
         type=float,
         default=0.0,
-        help="Fraction of docs generated with realistic v2 archetypes (e.g., 0.50 for v2 training)",
+        help="Fraction of docs generated with realistic archetypes (e.g., 0.50)",
+    )
+    parser.add_argument(
+        "--realistic-version",
+        choices=("v2", "v3"),
+        default="v2",
+        help="Realistic archetype set: v2 (6 archetypes) or v3 (10 archetypes)",
     )
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument(
         "--keysets",
         default=",".join(TRAIN_KEYSETS),
         help="Comma-separated training keyset names (OOD eval keysets are rejected)",
+    )
+    parser.add_argument(
+        "--real-annotations",
+        default=None,
+        help="Optional path to disjoint real-public annotations JSON (e.g., data/manifest/pointer/train_v3/annotations.json)",
+    )
+    parser.add_argument(
+        "--real-raw-dir",
+        default=None,
+        help="Directory holding the raw disjoint real-public files matching --real-annotations",
+    )
+    parser.add_argument(
+        "--real-views-per-doc",
+        type=int,
+        default=4,
+        help="Number of randomized keyset views generated per real training document (default: 4)",
+    )
+    parser.add_argument(
+        "--eval-manifest",
+        default=None,
+        help="Path to held-out eval pointer_manifest.jsonl for zero-overlap enforcement",
     )
     return parser
 
@@ -991,12 +1500,18 @@ def main(argv: Sequence[str] | None = None) -> int:
         n_val_docs=args.n_val_docs,
         repair_ratio=args.repair_ratio,
         realistic_ratio=args.realistic_ratio,
+        realistic_version=args.realistic_version,
         seed=args.seed,
         keysets=ks,
+        real_annotations_path=Path(args.real_annotations) if args.real_annotations else None,
+        real_raw_dir=Path(args.real_raw_dir) if args.real_raw_dir else None,
+        real_views_per_doc=args.real_views_per_doc,
+        eval_manifest_path=Path(args.eval_manifest) if args.eval_manifest else None,
     )
     print(
-        f"SFT dataset ready: train={manifest['train']['retained_samples']} "
-        f"(by_task={manifest['train']['by_task']}) "
+        f"SFT dataset ready ({manifest['builder_version']}): "
+        f"train={manifest['train']['retained_samples']} "
+        f"(null_rate={manifest['train']['extract_v1_null_rate']:.3f}, by_task={manifest['train']['by_task']}) "
         f"val={manifest['val']['retained_samples']} "
         f"train_sha256={manifest['train']['sha256'][:16]}"
     )
@@ -1016,6 +1531,7 @@ __all__ = [
     "certify_completion",
     "main",
     "tokenize_completion_only",
+    "validate_real_train_disjointness",
     "validate_training_guardrails",
 ]
 

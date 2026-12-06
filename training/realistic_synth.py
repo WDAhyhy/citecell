@@ -60,9 +60,9 @@ from citecell.synth.surface import (
 )
 from citecell.synth.writers import get_writer
 
-REALISTIC_GENERATOR_VERSION = "synth-v2-realistic-0.1.0"
+REALISTIC_GENERATOR_VERSION = "synth-v3-realistic-0.2.0"
 
-ARCHETYPES: tuple[str, ...] = (
+ARCHETYPES_V2: tuple[str, ...] = (
     "listed_disclosure",
     "hkex_traditional",
     "pre_execution_negative",
@@ -70,6 +70,15 @@ ARCHETYPES: tuple[str, ...] = (
     "seller_perspective",
     "realistic_xlsx",
 )
+
+ARCHETYPES_V3_EXTRA: tuple[str, ...] = (
+    "hkex_glossary_explicit_rhs",
+    "issuer_is_seller_buyer_absent",
+    "checkbox_and_dense_table",
+    "amendment_and_ocr_noise",
+)
+
+ARCHETYPES: tuple[str, ...] = ARCHETYPES_V2 + ARCHETYPES_V3_EXTRA
 
 # Fictional entity name pools (Simplified & Traditional) — strictly synthetic
 _SIMP_REGIONS = ("云澜", "青禾", "远山", "星海", "宏远", "华辰", "明德", "临川", "素湖", "赤岭", "白沙", "墨岚")
@@ -1023,6 +1032,461 @@ class _RealisticBuilder:
 
         return DocIR(fmt="xlsx", layout="perturbed", sheet_name="要素汇总", rows=rows, extra_sheets=extra_sheets), facts
 
+    # ------------------------------------------------------------------ Archetype 7 (v3): HKEX/CNINFO Explicit RHS Glossary
+    def build_hkex_glossary_explicit_rhs(self) -> tuple[DocIR, dict[str, Any]]:
+        """Long-range glossary resolution where body uses ONLY short aliases/本公司/買方/賣方
+        and full legal names appear ONLY on the RHS of a distant `釋義`/`释义` section.
+        Directly targets the 7/24 HKEX/CNINFO short-alias echo failure mode.
+        """
+        rng = self.rng
+        roles = self.roles
+        buyer_k, seller_k = roles["buyer"], roles["seller"]
+        money_k, date_k, id_k = roles["money"], roles["date"], roles["id"]
+        pct_k, dur_k, enum_k, bool_k = roles["percent"], roles["duration"], roles["enum"], roles["bool"]
+
+        trad = rng.random() < 0.70
+        facts, aliases = self._sample_realistic_facts(
+            missing_rate=rng.uniform(0.18, 0.34),
+            trad=trad,
+            forced_present={buyer_k, seller_k, date_k},
+        )
+        buyer_name = facts[buyer_k].text
+        seller_name = facts[seller_k].text
+        buyer_short = aliases[buyer_k]
+        seller_short = aliases[seller_k]
+
+        # 40% subsidiary acts as party (so issuer != buyer/seller, matching real HKEX announcements!)
+        use_subsidiary = rng.random() < 0.40
+        issuer_is_seller = rng.random() < 0.40
+        issuer_key = seller_k if issuer_is_seller else buyer_k
+        other_key = buyer_k if issuer_is_seller else seller_k
+        issuer_name = seller_name if issuer_is_seller else buyer_name
+        other_name = buyer_name if issuer_is_seller else seller_name
+        other_short = buyer_short if issuer_is_seller else seller_short
+
+        if use_subsidiary:
+            parent_full, _ = _fake_company(rng, trad=trad, allow_gov=False)
+            while parent_full in (buyer_name, seller_name):
+                parent_full, _ = _fake_company(rng, trad=trad, allow_gov=False)
+            sub_alias = ("買方" if not issuer_is_seller else "賣方") if trad else ("买方" if not issuer_is_seller else "卖方")
+            other_alias = ("賣方" if not issuer_is_seller else "買方") if trad else ("卖方" if not issuer_is_seller else "买方")
+            if rng.random() < 0.5:
+                sub_alias = aliases[issuer_key]
+                other_alias = other_short
+        else:
+            parent_full = issuer_name
+            sub_alias = "本公司"
+            other_alias = other_short
+
+        b_ref = other_alias if issuer_is_seller else sub_alias
+        s_ref = sub_alias if issuer_is_seller else other_alias
+        pdf_space = (self.fmt == "pdf") and (rng.random() < 0.45)
+
+        sign_d = _dt.date.fromisoformat(facts[date_k].iso)
+        hist_d = sign_d - _dt.timedelta(days=rng.randint(365, 1100))
+        announce_d = sign_d + _dt.timedelta(days=rng.randint(1, 3))
+        doc_title = roles["doc_type_trad"] if trad else roles["doc_type"]
+        gloss_title = "釋義" if trad else "释义"
+        clauses = _FILLER_CLAUSES_TRAD if trad else _FILLER_CLAUSES_SIMP
+
+        blocks: list[ParaIR | TableIR] = []
+        if trad:
+            blocks.append(ParaIR(["香港交易及結算所有限公司及香港聯合交易所有限公司對本公告的內容概不負責，對其準確性或完整性亦不發表任何聲明。"]))
+            blocks.append(ParaIR([f"須予披露交易 — 訂立新{doc_title}（股份代號：{rng.randint(1000, 9999)}）"], heading_level=1))
+            blocks.append(ParaIR([f"茲提述本公司日期為{_format_date_realistic(rng, hist_d, trad=True)}之公告，內容有關原協議。"]))
+            blocks.append(
+                ParaIR([
+                    "董事會欣然宣佈，於",
+                    self.add_span(date_k, "value", _format_date_realistic(rng, sign_d, trad=True, pdf_space=pdf_space)),
+                    f"，{b_ref}與{s_ref}訂立新{doc_title}，據此，{b_ref}同意採購及{s_ref}同意供應約定標的。",
+                ])
+            )
+            blocks.append(ParaIR([f"{doc_title}主要條款"], heading_level=2))
+            blocks.append(ParaIR([f"訂約方：(a) {b_ref}（作為{roles['buyer']}）；及 (b) {s_ref}（作為{roles['seller']}）。"]))
+        else:
+            blocks.append(ParaIR([f"证券代码：60{rng.randint(1000, 9999)} 公告编号：临2026-{rng.randint(10, 99)}"]))
+            blocks.append(ParaIR([f"关于签署日常经营{doc_title}的公告"], heading_level=1))
+            blocks.append(ParaIR([f"前期背景：公司曾于{_format_date_realistic(rng, hist_d)}就历史合作签署过原框架文件。"]))
+            blocks.append(
+                ParaIR([
+                    "现经协商一致，于",
+                    self.add_span(date_k, "value", _format_date_realistic(rng, sign_d, pdf_space=pdf_space)),
+                    f"，{b_ref}与{s_ref}正式签署《{doc_title}》，约定由{s_ref}向{b_ref}提供核心设备与服务。",
+                ])
+            )
+            blocks.append(ParaIR(["一、协议核心条款"], heading_level=2))
+            blocks.append(ParaIR([f"签约主体：{roles['buyer']}为{b_ref}；{roles['seller']}为{s_ref}。"]))
+
+        if facts[money_k] is not ABSENT:
+            m_surf = _format_money_realistic(rng, facts[money_k].amount, trad=trad, pdf_space=pdf_space)
+            m_segs: list[Seg] = [
+                "代價及價款：本協議固定總價款為" if trad else "合同总价：本协议固定总金额为",
+                self.add_span(money_k, "value", m_surf),
+            ]
+            if facts[bool_k] is not ABSENT:
+                b_surf = _format_enum_or_bool(rng, self.specs[bool_k], facts[bool_k], trad=trad)
+                m_segs.extend(["（" if trad else "（", self.add_span(bool_k, "value", b_surf), "口徑）" if trad else "口径）"])
+            m_segs.append("。")
+            blocks.append(ParaIR(m_segs))
+        else:
+            cap_wan = rng.randint(5000, 30000)
+            cap_txt = (
+                f"年度上限：截至本年度末，{b_ref}向{s_ref}採購之預計最高年度上限為人民幣{cap_wan:,}萬元（僅作上限控制，並非固定合同總價"
+                if trad
+                else f"年度上限：本协议项下预计年度交易金额上限为人民币{cap_wan:,}万元（属意向性上限，具体以另行订单为准"
+            )
+            cap_segs: list[Seg] = [cap_txt]
+            if facts[bool_k] is not ABSENT:
+                b_surf = _format_enum_or_bool(rng, self.specs[bool_k], facts[bool_k], trad=trad)
+                cap_segs.extend(["；结算均按", self.add_span(bool_k, "value", b_surf), "价执行"])
+            cap_segs.append("）。")
+            blocks.append(ParaIR(cap_segs))
+
+        if facts[id_k] is not ABSENT:
+            blocks.append(ParaIR([f"{roles['id']}：", self.add_span(id_k, "value", facts[id_k].text)]))
+        if facts[pct_k] is not ABSENT:
+            p_surf = percent_sign(facts[pct_k].value)
+            blocks.append(ParaIR([f"{roles['percent']}：總價款之" if trad else f"{roles['percent']}：总金额的", self.add_span(pct_k, "value", p_surf), "。"]))
+        if facts[dur_k] is not ABSENT:
+            dur_surf, dur_gold = _format_duration_realistic(rng, facts[dur_k], trad=trad)
+            facts[dur_k] = dur_gold
+            blocks.append(ParaIR([f"{roles['duration']}：自驗收合格起" if trad else f"{roles['duration']}：自验收合格起", self.add_span(dur_k, "value", dur_surf), "。"]))
+        if facts[enum_k] is not ABSENT:
+            e_surf = _format_enum_or_bool(rng, self.specs[enum_k], facts[enum_k], trad=trad)
+            blocks.append(ParaIR([f"{roles['enum']}：採用" if trad else f"{roles['enum']}：采用", self.add_span(enum_k, "value", e_surf), "方式確定。" if trad else "方式确定。"]))
+
+        # Long body separation (10-16 blocks) so model must resolve aliases across long distance
+        blocks.append(ParaIR(["交易理由及內部監控措施" if trad else "二、交易背景及对公司的影响"], heading_level=2))
+        for idx in range(rng.randint(9, 15)):
+            blocks.append(ParaIR([f"({idx + 1}) {b_ref}與{s_ref}按一般商業條款履約。" if trad else f"（{idx + 1}）{b_ref}与{s_ref}遵循公允定价原则。", clauses[idx % len(clauses)]]))
+
+        # Distant Glossary — paragraph lines (60%) OR table (40%), ALWAYS matching real HKEX/CNINFO RHS style!
+        blocks.append(ParaIR([gloss_title], heading_level=2))
+        blocks.append(ParaIR(["於本公告內，除文義另有所指外，下列詞彙具有以下涵義：" if trad else "本公告中，除非文义另有所指，下列简称具有如下含义："]))
+        if rng.random() < 0.60:
+            if use_subsidiary:
+                blocks.append(ParaIR([f"「本公司」 指 {parent_full}，一家於聯交所上市之公司" if trad else f"“本公司” 指 {parent_full}"]))
+            l_q, r_q = ("「", "」") if trad else ("“", "”")
+            sub_desc = "，一家依法註冊成立之有限責任公司" if trad else "，依法存续的有限责任公司"
+            other_desc = "，一家依法成立之獨立第三方企業" if trad else "，独立第三方交易对手"
+            blocks.append(ParaIR([f"{l_q}{sub_alias}{r_q} 指 ", self.add_span(issuer_key, "value", issuer_name, tags=("glossary_rhs",)), sub_desc]))
+            blocks.append(ParaIR([f"{l_q}{other_alias}{r_q} 指 ", self.add_span(other_key, "value", other_name, tags=("glossary_rhs",)), other_desc]))
+            blocks.append(ParaIR([f"{l_q}人民幣{r_q} 指 中華人民共和國法定貨幣人民幣" if trad else "“元、万元” 指 人民币元、人民币万元"]))
+        else:
+            g_rows: list[list[list[Seg]]] = [["詞彙" if trad else "简称", "涵義" if trad else "指代全称"]]
+            g_rows = [
+                [["詞彙" if trad else "简称"], ["涵義" if trad else "指代全称"]],
+                [[f"「{sub_alias}」" if trad else sub_alias], ["指 ", self.add_span(issuer_key, "value", issuer_name, tags=("glossary_rhs",))]],
+                [[f"「{other_alias}」" if trad else other_alias], ["指 ", self.add_span(other_key, "value", other_name, tags=("glossary_rhs",))]],
+            ]
+            if use_subsidiary:
+                g_rows.append([["「本公司」" if trad else "本公司"], [f"指 {parent_full}"]])
+            blocks.append(TableIR(rows=g_rows))
+
+        blocks.append(ParaIR([f"承董事會命 {parent_full}" if trad else f"{parent_full}董事会"]))
+        blocks.append(ParaIR([f"{_format_date_realistic(rng, announce_d, trad=trad)}"]))
+        return DocIR(fmt=self.fmt, layout="free", blocks=blocks), facts
+
+    # ------------------------------------------------------------------ Archetype 8 (v3): Seller-Issuer / Buyer-Absent
+    def build_issuer_is_seller_buyer_absent(self) -> tuple[DocIR, dict[str, Any]]:
+        """Listed seller/contractor announces winning a bid or signing a major sales contract,
+        where the issuer is strictly the SELLER (`乙方`/`出卖人`/`服务商`/`报价单位`) and the
+        BUYER is either exempt/omitted (`某客户`/ABSENT, 65%) or named only in a single inner clause (35%).
+        Directly targets the 5/24 seller-as-buyer role confusion cluster.
+        """
+        rng = self.rng
+        roles = self.roles
+        buyer_k, seller_k = roles["buyer"], roles["seller"]
+        money_k, date_k, id_k = roles["money"], roles["date"], roles["id"]
+        pct_k, dur_k, enum_k, bool_k = roles["percent"], roles["duration"], roles["enum"], roles["bool"]
+
+        buyer_is_absent = rng.random() < 0.65
+        forced_absent = {buyer_k} if buyer_is_absent else set()
+        forced_present = {seller_k, money_k} if buyer_is_absent else {buyer_k, seller_k, money_k}
+        if rng.random() < 0.55:
+            forced_absent.add(id_k)
+
+        facts, aliases = self._sample_realistic_facts(
+            missing_rate=rng.uniform(0.22, 0.38),
+            trad=False,
+            forced_absent=forced_absent,
+            forced_present=forced_present,
+        )
+        seller_name = facts[seller_k].text
+        seller_short = aliases[seller_k]
+        buyer_name = facts[buyer_k].text if facts[buyer_k] is not ABSENT else None
+        pdf_space = (self.fmt == "pdf") and (rng.random() < 0.45)
+
+        base_d = (
+            _dt.date.fromisoformat(facts[date_k].iso)
+            if facts[date_k] is not ABSENT
+            else _dt.date(2025, 6, 1) + _dt.timedelta(days=rng.randrange(0, 450))
+        )
+        announce_d = base_d + _dt.timedelta(days=rng.randint(1, 4))
+
+        blocks: list[ParaIR | TableIR] = [
+            ParaIR([f"证券代码：00{rng.randint(2000, 2999)} 证券简称：{seller_short} 公告编号：2026-{rng.randint(10, 180)}"]),
+            ParaIR([f"{seller_name}关于签订重大销售供货合同的公告"], heading_level=1),
+            ParaIR(["本公司及董事会全体成员保证信息披露内容的真实、准确、完整，没有虚假记载、误导性陈述或重大遗漏。"]),
+            ParaIR(["一、合同签署基本情况"], heading_level=2),
+        ]
+
+        exempt_label = rng.choice(["某重要客户", "客户A", "境内某国有企业客户", "特定行业客户"])
+        s1: list[Seg] = [
+            "近日，",
+            self.add_span(seller_k, "value", seller_name, tags=("seller_issuer",)),
+            f"（以下简称“公司”或“{seller_short}”，合同{roles['seller']}）",
+        ]
+        if facts[date_k] is not ABSENT:
+            s1.extend(["于", self.add_span(date_k, "value", _format_date_realistic(rng, base_d, pdf_space=pdf_space))])
+        if buyer_is_absent:
+            s1.append(f"与{exempt_label}正式签署了《{roles['doc_type']}》，由公司向该客户交付成套智能设备及配套技术服务。")
+        else:
+            s1.append(f"与客户签署了《{roles['doc_type']}》，由公司作为供货与实施主体向客户交付产品。")
+        blocks.append(ParaIR(s1))
+
+        blocks.append(ParaIR(["二、交易对手方说明"], heading_level=2))
+        if buyer_is_absent:
+            blocks.append(
+                ParaIR([
+                    f"因本次交易涉及商业秘密及客户保密要求，公司已按交易所规定履行信息豁免披露程序，豁免披露{exempt_label}的具体名称及基本情况。该客户资信良好，与公司不存在关联关系。"
+                ])
+            )
+        else:
+            blocks.append(
+                ParaIR([
+                    f"1、交易对手方（{roles['buyer']}）：",
+                    self.add_span(buyer_k, "value", buyer_name, tags=("distant_buyer",)),
+                    "。",
+                ])
+            )
+            blocks.append(ParaIR(["2、关联关系：公司与该交易对手方不存在关联关系，亦不构成重大资产重组。"]))
+
+        blocks.append(ParaIR(["三、合同主要条款"], heading_level=2))
+        if facts[id_k] is not ABSENT:
+            blocks.append(ParaIR([f"1、{roles['id']}：", self.add_span(id_k, "value", facts[id_k].text)]))
+        else:
+            blocks.append(ParaIR([f"1、项目备案号：JXBJ2026{rng.randint(10000, 99999)}（双方未编列独立正式合同号）"]))
+
+        m_surf = _format_money_realistic(rng, facts[money_k].amount, pdf_space=pdf_space)
+        m_segs: list[Seg] = [f"2、{roles['money']}：", self.add_span(money_k, "value", m_surf)]
+        if facts[bool_k] is not ABSENT:
+            b_surf = _format_enum_or_bool(rng, self.specs[bool_k], facts[bool_k])
+            m_segs.extend(["（", self.add_span(bool_k, "value", b_surf), "）"])
+        m_segs.append("。")
+        blocks.append(ParaIR(m_segs))
+
+        if facts[pct_k] is not ABSENT:
+            blocks.append(ParaIR([f"3、{roles['percent']}：合同生效后支付总价款的", self.add_span(pct_k, "value", percent_sign(facts[pct_k].value)), "。"]))
+        if facts[dur_k] is not ABSENT:
+            dur_surf, dur_gold = _format_duration_realistic(rng, facts[dur_k])
+            facts[dur_k] = dur_gold
+            blocks.append(ParaIR([f"4、{roles['duration']}：验收合格后", self.add_span(dur_k, "value", dur_surf), "。"]))
+        if facts[enum_k] is not ABSENT:
+            e_surf = _format_enum_or_bool(rng, self.specs[enum_k], facts[enum_k])
+            blocks.append(ParaIR([f"5、{roles['enum']}：", self.add_span(enum_k, "value", e_surf), "。"]))
+
+        blocks.append(ParaIR(["四、合同履行对上市公司的影响及风险提示"], heading_level=2))
+        for i in range(rng.randint(4, 7)):
+            blocks.append(ParaIR([_FILLER_CLAUSES_SIMP[i % len(_FILLER_CLAUSES_SIMP)]]))
+        blocks.append(ParaIR([f"{seller_name}董事会"]))
+        blocks.append(ParaIR([f"{_format_date_realistic(rng, announce_d)}"]))
+        return DocIR(fmt=self.fmt, layout="free", blocks=blocks), facts
+
+    # ------------------------------------------------------------------ Archetype 9 (v3): Checkbox & Dense Table
+    def build_checkbox_and_dense_table(self) -> tuple[DocIR, dict[str, Any]]:
+        """Enterprise procurement/order/SLA/quote approval form featuring checkbox selections
+        (`☑`/`□` and `（√）`/`（ ）`), dense summary tables, and announcement/project ID traps.
+        """
+        rng = self.rng
+        roles = self.roles
+        buyer_k, seller_k = roles["buyer"], roles["seller"]
+        money_k, date_k, id_k = roles["money"], roles["date"], roles["id"]
+        pct_k, dur_k, enum_k, bool_k = roles["percent"], roles["duration"], roles["enum"], roles["bool"]
+
+        facts, _ = self._sample_realistic_facts(
+            missing_rate=rng.uniform(0.15, 0.28),
+            trad=False,
+            forced_present={buyer_k, seller_k, money_k, enum_k, bool_k},
+        )
+        pdf_space = (self.fmt == "pdf") and (rng.random() < 0.35)
+
+        blocks: list[ParaIR | TableIR] = [
+            ParaIR([f"{roles['doc_type']}审批与要素确认表"], heading_level=1),
+            ParaIR([f"内部立项编号：HFBX2026{rng.randint(100, 999)} | 公告流水号：临2026-{rng.randint(10, 99)}"]),
+        ]
+
+        # Build checkbox string for enum (choosing options, marking ONLY the true value!)
+        # Note: `☑` is outside GBK/STSong-Light, so PDF uses `（√）` / `[√]` while DOCX uses `☑` / `（√）`.
+        enum_spec = self.specs[enum_k]
+        chosen_enum = facts[enum_k].value
+        all_opts = [o.value for o in (enum_spec.enum_options or [])]
+        use_paren_tick = (self.fmt == "pdf") or (rng.random() < 0.50)
+        enum_segs: list[Seg] = [f"{roles['enum']}："]
+        for idx, opt_val in enumerate(all_opts):
+            if idx > 0:
+                enum_segs.append("  /  " if use_paren_tick else "  ")
+            if opt_val == chosen_enum:
+                if use_paren_tick:
+                    enum_segs.extend([self.add_span(enum_k, "value", opt_val, tags=("checkbox_checked",)), "（√）"])
+                else:
+                    enum_segs.extend(["☑", self.add_span(enum_k, "value", opt_val, tags=("checkbox_checked",))])
+            else:
+                enum_segs.append(f"{opt_val}（ ）" if use_paren_tick else f"□{opt_val}")
+
+        # Build checkbox string for boolean — separate options with `；` to prevent cross-option negation bleed!
+        bool_spec = self.specs[bool_k]
+        t_lbl = [o.aliases[0] for o in (bool_spec.enum_options or []) if o.value == "true"][0]
+        f_lbl = [o.aliases[0] for o in (bool_spec.enum_options or []) if o.value == "false"][0]
+        bool_segs: list[Seg]
+        if facts[bool_k].value:
+            if use_paren_tick:
+                bool_segs = [f"{roles['bool']}：", self.add_span(bool_k, "value", t_lbl, tags=("checkbox_checked",)), "（√）；", f"{f_lbl}（ ）"]
+            else:
+                bool_segs = [f"{roles['bool']}：☑", self.add_span(bool_k, "value", t_lbl, tags=("checkbox_checked",)), f"；□{f_lbl}"]
+        else:
+            if use_paren_tick:
+                bool_segs = [f"{roles['bool']}：{t_lbl}（ ）；", self.add_span(bool_k, "value", f_lbl, tags=("checkbox_checked",)), "（√）"]
+            else:
+                bool_segs = [f"{roles['bool']}：□{t_lbl}；☑", self.add_span(bool_k, "value", f_lbl, tags=("checkbox_checked",))]
+
+        t_rows: list[list[list[Seg]]] = [
+            [["核心字段"], ["正式签约确认内容"]],
+            [[roles["buyer"]], [self.add_span(buyer_k, "value", facts[buyer_k].text)]],
+            [[roles["seller"]], [self.add_span(seller_k, "value", facts[seller_k].text)]],
+        ]
+        if facts[id_k] is not ABSENT:
+            t_rows.append([[roles["id"]], [self.add_span(id_k, "value", facts[id_k].text)]])
+        else:
+            t_rows.append([["项目招标编号"], [f"ZBCG-2026-{rng.randint(1000, 9999)}（非正式合同编号）"]])
+
+        m_surf = _format_money_realistic(rng, facts[money_k].amount, pdf_space=pdf_space)
+        budget_trap = _format_money_realistic(rng, facts[money_k].amount + Decimal(rng.randrange(50000, 300000, 10000)))
+        t_rows.append([[roles["money"]], [self.add_span(money_k, "value", m_surf)]])
+        t_rows.append([["前期预算控制价（参考）"], [budget_trap]])
+
+        if facts[date_k] is not ABSENT:
+            d_val = _dt.date.fromisoformat(facts[date_k].iso)
+            t_rows.append([[roles["date"]], [self.add_span(date_k, "value", _format_date_realistic(rng, d_val, pdf_space=pdf_space))]])
+        if facts[pct_k] is not ABSENT:
+            t_rows.append([[roles["percent"]], [self.add_span(pct_k, "value", percent_sign(facts[pct_k].value))]])
+        if facts[dur_k] is not ABSENT:
+            dur_surf, dur_gold = _format_duration_realistic(rng, facts[dur_k])
+            facts[dur_k] = dur_gold
+            t_rows.append([[roles["duration"]], [self.add_span(dur_k, "value", dur_surf)]])
+        blocks.append(TableIR(rows=t_rows))
+        blocks.append(ParaIR(["勾选确认项（以打勾项为准）："], heading_level=2))
+        blocks.append(ParaIR(enum_segs))
+        blocks.append(ParaIR(bool_segs))
+
+        for i in range(rng.randint(3, 6)):
+            blocks.append(ParaIR([_FILLER_CLAUSES_SIMP[i % len(_FILLER_CLAUSES_SIMP)]]))
+        return DocIR(fmt=self.fmt, layout="free", blocks=blocks), facts
+
+    # ------------------------------------------------------------------ Archetype 10 (v3): Amendment & OCR/PDF Noise
+    def build_amendment_and_ocr_noise(self) -> tuple[DocIR, dict[str, Any]]:
+        """Supplemental / renewal agreement contrasting a historical original-contract date
+        against the current signing date (or absent current signing date!), validity period vs
+        warranty period, and realistic PDF layout whitespace noise.
+        """
+        rng = self.rng
+        roles = self.roles
+        buyer_k, seller_k = roles["buyer"], roles["seller"]
+        money_k, date_k, id_k = roles["money"], roles["date"], roles["id"]
+        pct_k, dur_k, enum_k, bool_k = roles["percent"], roles["duration"], roles["enum"], roles["bool"]
+
+        # 35% of amendments omit the current signing date so model must return null rather than pick historical date!
+        omit_current_date = rng.random() < 0.35
+        facts, _ = self._sample_realistic_facts(
+            missing_rate=rng.uniform(0.20, 0.32),
+            trad=False,
+            forced_absent={date_k} if omit_current_date else set(),
+            forced_present={buyer_k, seller_k, money_k},
+        )
+        cur_d = (
+            _dt.date.fromisoformat(facts[date_k].iso)
+            if facts[date_k] is not ABSENT
+            else _dt.date(2025, 8, 1) + _dt.timedelta(days=rng.randrange(0, 300))
+        )
+        orig_d = cur_d - _dt.timedelta(days=rng.randint(380, 1200))
+        pub_d = cur_d + _dt.timedelta(days=rng.randint(1, 5))
+
+        blocks: list[ParaIR | TableIR] = [
+            ParaIR([f"{roles['doc_type']}之补充与续签协议"], heading_level=1),
+            ParaIR([
+                f"{roles['buyer']}：", self.add_span(buyer_k, "value", facts[buyer_k].text),
+            ]),
+            ParaIR([
+                f"{roles['seller']}：", self.add_span(seller_k, "value", facts[seller_k].text),
+            ]),
+        ]
+        if facts[id_k] is not ABSENT:
+            blocks.append(ParaIR([f"本协议{roles['id']}：", self.add_span(id_k, "value", facts[id_k].text), f"（原历史合同号：OLD-{orig_d.year}-{rng.randint(100,999)}）"]))
+        else:
+            blocks.append(ParaIR([f"关联历史归档号：OLD-{orig_d.year}-{rng.randint(100, 999)}（本补充协议未另设正式编号）"]))
+
+        # Historical contract date distractor in recital!
+        blocks.append(
+            ParaIR([
+                f"鉴于：双方曾于{_format_date_realistic(rng, orig_d, pdf_space=True)}签署原合作协议，现因原协议履约届满且业务规模扩展，经双方友好协商，就新一期合作条款达成如下正式约定："
+            ])
+        )
+
+        # Money with deliberate PDF whitespace noise + historical amount distractor
+        old_amt = facts[money_k].amount + Decimal(rng.randrange(100000, 500000, 10000))
+        m_surf = _format_money_realistic(rng, facts[money_k].amount, pdf_space=True)
+        m_segs: list[Seg] = [
+            f"一、价款变更：原合同历史结算金额为{_format_money_realistic(rng, old_amt)}；经本次调整，本协议最终{roles['money']}确定为",
+            self.add_span(money_k, "value", m_surf),
+        ]
+        if facts[bool_k] is not ABSENT:
+            b_surf = _format_enum_or_bool(rng, self.specs[bool_k], facts[bool_k])
+            m_segs.extend(["（上述价款为", self.add_span(bool_k, "value", b_surf), "价）"])
+        m_segs.append("。")
+        blocks.append(ParaIR(m_segs))
+
+        if facts[pct_k] is not ABSENT:
+            blocks.append(ParaIR([f"二、结算节点：协议生效后支付新合同总额的", self.add_span(pct_k, "value", percent_sign(facts[pct_k].value)), "。"]))
+
+        # Validity period vs Warranty/Duration contrast!
+        valid_yr = rng.choice([2, 3, 5])
+        if facts[dur_k] is not ABSENT:
+            dur_surf, dur_gold = _format_duration_realistic(rng, facts[dur_k])
+            facts[dur_k] = dur_gold
+            blocks.append(
+                ParaIR([
+                    f"三、期限区分：本协议整体有效期限为{valid_yr}年；其中明确约定的{roles['duration']}为",
+                    self.add_span(dur_k, "value", dur_surf),
+                    "。",
+                ])
+            )
+        else:
+            blocks.append(
+                ParaIR([
+                    f"三、协议有效期：本补充协议有效期为{valid_yr}年，到期后双方另行协商续期事宜（未另行设定{roles['duration']}）。"
+                ])
+            )
+
+        if facts[enum_k] is not ABSENT:
+            e_surf = _format_enum_or_bool(rng, self.specs[enum_k], facts[enum_k])
+            blocks.append(ParaIR([f"四、{roles['enum']}：按", self.add_span(enum_k, "value", e_surf), "执行。"]))
+
+        for i in range(rng.randint(4, 7)):
+            blocks.append(ParaIR([_FILLER_CLAUSES_SIMP[i % len(_FILLER_CLAUSES_SIMP)]]))
+
+        if facts[date_k] is not ABSENT:
+            blocks.append(
+                ParaIR([
+                    f"本补充协议{roles['date']}：",
+                    self.add_span(date_k, "value", _format_date_realistic(rng, cur_d, pdf_space=True)),
+                    f"（公告披露日期：{_format_date_realistic(rng, pub_d)}）",
+                ])
+            )
+        else:
+            blocks.append(ParaIR([f"（本协议正文未载明具体签署日期；公告发布日期：{_format_date_realistic(rng, pub_d)}）"]))
+
+        return DocIR(fmt=self.fmt, layout="free", blocks=blocks), facts
+
 
 def generate_realistic_doc(
     *,
@@ -1059,6 +1523,14 @@ def generate_realistic_doc(
         ir, facts = builder.build_long_narrative_contract()
     elif archetype == "realistic_xlsx":
         ir, facts = builder.build_realistic_xlsx()
+    elif archetype == "hkex_glossary_explicit_rhs":
+        ir, facts = builder.build_hkex_glossary_explicit_rhs()
+    elif archetype == "issuer_is_seller_buyer_absent":
+        ir, facts = builder.build_issuer_is_seller_buyer_absent()
+    elif archetype == "checkbox_and_dense_table":
+        ir, facts = builder.build_checkbox_and_dense_table()
+    elif archetype == "amendment_and_ocr_noise":
+        ir, facts = builder.build_amendment_and_ocr_noise()
     else:
         raise ValueError(f"Unknown realistic archetype: {archetype!r}")
 

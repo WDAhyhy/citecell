@@ -1,0 +1,606 @@
+{
+  "dataset_id": "train_v3_real_public",
+  "version": "1",
+  "eval_disjoint_from": "data/manifest/pointer/multisource_real_v1/pointer_manifest.jsonl",
+  "allowed_keysets": [
+    "procurement_v1",
+    "sales_order_v1",
+    "service_sla_v1",
+    "equipment_quote_v1"
+  ],
+  "documents": [
+    {
+      "doc_id": "c8dd6003a00aef9a",
+      "sha256": "c8dd6003a00aef9a45d8a4d1c0341c4a760a489aeee733c6b566ced688a9dd8e",
+      "format": "pdf",
+      "source_family": "cninfo",
+      "split": "train",
+      "keyset_name": "procurement_v1",
+      "notes": "Executed GPU/server purchase disclosure (2 anonymous suppliers -> 乙方 null, combined total 48,001.37万元 含税)",
+      "fields": {
+        "甲方": {
+          "value": "欧昊新能源电力（甘肃）有限责任公司",
+          "block_id": "p2-b8",
+          "quote": "买方：欧昊新能源电力（甘肃）有限责任公司"
+        },
+        "合同金额": {
+          "value": "人民币48,001.37万元",
+          "block_id": "p1-b8",
+          "quote": "本次购买资产合计成交金额为人民币48,001.37万元"
+        },
+        "是否含税": {
+          "value": "含税",
+          "block_id": "p1-b8",
+          "quote": "合计总金 额为 48,001.37 万元（含税）"
+        }
+      }
+    },
+    {
+      "doc_id": "ba1c3c0244246ae6",
+      "sha256": "ba1c3c0244246ae6017f03deb15956b9ff24d759fe644a6423348732fd8f1ac7",
+      "format": "pdf",
+      "source_family": "cninfo",
+      "split": "train",
+      "keyset_name": "service_sla_v1",
+      "notes": "AI token service contract (20亿 is indicative cap -> 服务费总额 null; 60个月 duration)",
+      "fields": {
+        "委托方": {
+          "value": "新丝路控股集团有限公司",
+          "block_id": "p2-b1",
+          "quote": "甲方：新丝路控股集团有限公司"
+        },
+        "服务商": {
+          "value": "行云科技股份有限公司",
+          "block_id": "p2-b1",
+          "quote": "乙方：行云科技股份有限公司"
+        },
+        "服务周期": {
+          "value": "60个月",
+          "block_id": "p2-b1",
+          "quote": "3.合同期限：60个月"
+        }
+      }
+    },
+    {
+      "doc_id": "f35ca55085930595",
+      "sha256": "f35ca55085930595a0bad9bcdab78df4da0fe9a10b4cbaf4695c97d78a5b3c20",
+      "format": "pdf",
+      "source_family": "cninfo",
+      "split": "train",
+      "keyset_name": "sales_order_v1",
+      "notes": "Seller is labeled 供方（甲方） and buyer is 需方（乙方）; teaches semantic buyer/seller role disambiguation",
+      "fields": {
+        "买受人": {
+          "value": "杭州非德新能源科技有限公司",
+          "block_id": "p4-b2",
+          "quote": "需方（乙方）：杭州非德新能源科技有限公司"
+        },
+        "出卖人": {
+          "value": "深圳市宝鹰建设控股集团股份有限公司",
+          "block_id": "p4-b2",
+          "quote": "供方（甲方）：深圳市宝鹰建设控股集团股份有限公司"
+        },
+        "订单总额": {
+          "value": "人民币2,430万元",
+          "block_id": "p4-b2",
+          "quote": "4.合计含税总价：人民币2,430万元"
+        },
+        "交货期": {
+          "value": "30日",
+          "block_id": "p4-b2",
+          "quote": "签订合同30日内，乙方应当完成提 货"
+        }
+      }
+    },
+    {
+      "doc_id": "797365f0667dd48b",
+      "sha256": "797365f0667dd48b7c91fec8c18f1efe5618274f2138bf788b236ffcaac1da68",
+      "format": "pdf",
+      "source_family": "cninfo",
+      "split": "train",
+      "keyset_name": "procurement_v1",
+      "notes": "Overseas sales supplement with CNY equivalent and foreign-language legal entities",
+      "fields": {
+        "甲方": {
+          "value": "GRAÇAARANHASILVÂNIATRASMIS SORADE ENERGIAS .A",
+          "block_id": "p2-b2",
+          "quote": "1、买方：GRAÇAARANHASILVÂNIATRASMIS SORADE ENERGIAS .A"
+        },
+        "乙方": {
+          "value": "SHEMARPOWERPTEBRASILLTDA.",
+          "block_id": "p2-b2",
+          "quote": "3、新卖方：SHEMARPOWERPTEBRASILLTDA."
+        },
+        "合同金额": {
+          "value": "人民币7,249.12万元",
+          "block_id": "p2-b2",
+          "quote": "约人民币7,249.12万元"
+        }
+      }
+    },
+    {
+      "doc_id": "a6453d5ca9453e9b",
+      "sha256": "a6453d5ca9453e9b8893c3ab038277b43e6b64e6133d336a48d06f80022ec845",
+      "format": "pdf",
+      "source_family": "cninfo",
+      "split": "train",
+      "keyset_name": "procurement_v1",
+      "notes": "Long 107-block BOOT franchise agreement; project total investment & 40yr franchise period are NOT contract price/warranty",
+      "fields": {
+        "甲方": {
+          "value": "和顺县市政园林服务中心",
+          "block_id": "p3-b5",
+          "quote": "甲方：和顺县市政园林服务中心"
+        },
+        "乙方": {
+          "value": "和顺开源环保能源有限公司",
+          "block_id": "p3-b6",
+          "quote": "乙方：和顺开源环保能源有限公司"
+        }
+      }
+    },
+    {
+      "doc_id": "ba1c4f82e57c4495",
+      "sha256": "ba1c4f82e57c4495673f8f3094095dc96be7c0654c94cef4262a4031d4186176",
+      "format": "pdf",
+      "source_family": "cninfo",
+      "split": "train",
+      "keyset_name": "service_sla_v1",
+      "notes": "Proposed framework agreement (no fee obligation, 5 historical contract amounts as distractors)",
+      "fields": {
+        "委托方": {
+          "value": "上海市北高新（集团）有限公司",
+          "block_id": "p4-b4",
+          "quote": "甲方：上海市北高新（集团）有限公司"
+        },
+        "服务商": {
+          "value": "上海市北高新股份有限公司",
+          "block_id": "p4-b4",
+          "quote": "乙方：上海市北高新股份有限公司"
+        }
+      }
+    },
+    {
+      "doc_id": "ceeafbcb6c407cc5",
+      "sha256": "ceeafbcb6c407cc52decff41141ffcd1a0c9e038bb3e6c5cb8f84c16aa5d85e0",
+      "format": "pdf",
+      "source_family": "cninfo",
+      "split": "train",
+      "keyset_name": "procurement_v1",
+      "notes": "Seller-issuer disclosure with exempt buyer (某客户 -> 甲方 null!)",
+      "fields": {
+        "乙方": {
+          "value": "深圳光启尖端技术有限责任公司",
+          "block_id": "p1-b7",
+          "quote": "全资子公司深圳光启尖端技术有限责任公司（以下简称“光启尖端”）"
+        },
+        "合同金额": {
+          "value": "1,790,400,000.00元人民币",
+          "block_id": "p2-b1",
+          "quote": "合同含税金额：1,790,400,000.00元人民币"
+        },
+        "签订日期": {
+          "value": "2026年11月13日",
+          "block_id": "p1-b7",
+          "quote": "光启尖端于2026年11月13日与某客户签署了《采购框架合同》"
+        },
+        "是否含税": {
+          "value": "含税",
+          "block_id": "p1-b6",
+          "quote": "合同含税金额为179,040万元人民币"
+        }
+      }
+    },
+    {
+      "doc_id": "e0b25bc550f67bb9",
+      "sha256": "e0b25bc550f67bb9d9cf22c1ea057ae676a454193a50e4d1a01aa327edd5e003",
+      "format": "pdf",
+      "source_family": "cninfo",
+      "split": "train",
+      "keyset_name": "service_sla_v1",
+      "notes": "Executed compute service contract with explicit anonymized code name H1公司 and 60-month term",
+      "fields": {
+        "委托方": {
+          "value": "H1公司",
+          "block_id": "p2-b1",
+          "quote": "甲方：H1公司"
+        },
+        "服务商": {
+          "value": "杰创智能科技股份有限公司",
+          "block_id": "p2-b1",
+          "quote": "乙方：杰创智能科技股份有限公司"
+        },
+        "服务费总额": {
+          "value": "491,520.00万元",
+          "block_id": "p2-b1",
+          "quote": "合同暂定总价为491,520.00万元（含税）"
+        },
+        "服务周期": {
+          "value": "60个月",
+          "block_id": "p2-b1",
+          "quote": "每批次订单服务期限为60个月"
+        }
+      }
+    },
+    {
+      "doc_id": "f1c132cf83823a46",
+      "sha256": "f1c132cf83823a46072afde183322b3b128dd38305655cd670b178ead2ad15c6",
+      "format": "pdf",
+      "source_family": "cninfo",
+      "split": "train",
+      "keyset_name": "procurement_v1",
+      "notes": "Pre-signing bidirectional 5-framework bundle with 2027-2029 annual caps awaiting shareholder vote -> all null",
+      "fields": {}
+    },
+    {
+      "doc_id": "19673d1275dd3a24",
+      "sha256": "19673d1275dd3a24bb41944442dffc3df4a961e568ac26495e01118a76ad028c",
+      "format": "pdf",
+      "source_family": "cninfo",
+      "split": "train",
+      "keyset_name": "procurement_v1",
+      "notes": "Distribution agreement termination notice with historical 2024 dates -> all procurement fields null",
+      "fields": {}
+    },
+    {
+      "doc_id": "b4176fc5d7d92bf5",
+      "sha256": "b4176fc5d7d92bf5fdac275a87574cb23c51df573a37fca84b985d3cc69d4165",
+      "format": "pdf",
+      "source_family": "hkex",
+      "split": "train",
+      "keyset_name": "procurement_v1",
+      "notes": "HKEX Traditional annual-cap revision with 釋義 glossary RHS resolution & seller-issuer role",
+      "fields": {
+        "甲方": {
+          "value": "寧德時代新能源科技股份有限公司",
+          "block_id": "p7-b7",
+          "quote": "「寧德時代」指寧德時代新能源科技股份有 限公司"
+        },
+        "乙方": {
+          "value": "江蘇龍蟠科技集團股份有限公司",
+          "block_id": "p8-b1",
+          "quote": "「本公司」指江蘇龍蟠科技集團股份有 限公司"
+        },
+        "签订日期": {
+          "value": "2026年1月15日",
+          "block_id": "p1-b9",
+          "quote": "本公司日期為2026年1月15日的公告，內容有關 現 行寧德時代採購框架 協議"
+        }
+      }
+    },
+    {
+      "doc_id": "87c8a850b20bf2cb",
+      "sha256": "87c8a850b20bf2cbddfcf8a4fdde2eb8b869ff14006573ba006a70b28247c1d2",
+      "format": "pdf",
+      "source_family": "hkex",
+      "split": "train",
+      "keyset_name": "procurement_v1",
+      "notes": "HKEX/SSE multi-project winning-bid batch summary (19 bids, issuer is bidder, no buyer) -> all null",
+      "fields": {}
+    },
+    {
+      "doc_id": "e1fe68428e12b73c",
+      "sha256": "e1fe68428e12b73ce38435a2d48df42caa421b0a12dc292edc66def9bd6f9469",
+      "format": "pdf",
+      "source_family": "hkex",
+      "split": "train",
+      "keyset_name": "procurement_v1",
+      "notes": "HKEX Traditional equipment procurement (USD price -> 合同金额 null; 40% prepayment; 2年 defect liability -> 24月)",
+      "fields": {
+        "甲方": {
+          "value": "Ruashi SAS",
+          "block_id": "p2-b9",
+          "quote": "(i) Ruashi SAS"
+        },
+        "乙方": {
+          "value": "Simag Logistics",
+          "block_id": "p2-b10",
+          "quote": "(ii) Simag Logistics"
+        },
+        "签订日期": {
+          "value": "二零二三年十月二十七日",
+          "block_id": "p2-b7",
+          "quote": "二零二三年十月二十七日"
+        },
+        "付款比例": {
+          "value": "40%",
+          "block_id": "p3-b10",
+          "quote": "預付款項：合約價格之40%"
+        },
+        "质保期": {
+          "value": "2年",
+          "block_id": "p4-b1",
+          "quote": "為期2年之缺陷責任期"
+        }
+      }
+    },
+    {
+      "doc_id": "da503f1401442f54",
+      "sha256": "da503f1401442f54118f2b85eaee6983bf848940b4feba2077da5bfbb2075402",
+      "format": "pdf",
+      "source_family": "hkex",
+      "split": "train",
+      "keyset_name": "procurement_v1",
+      "notes": "Textbook HKEX 釋義 resolution: body uses only 買方/賣方; full legal names appear ONLY in p6 釋義",
+      "fields": {
+        "甲方": {
+          "value": "都都鮮美肉業（深圳）有限公司",
+          "block_id": "p6-b6",
+          "quote": "「買方」 都都鮮美肉業（深圳）有限公司"
+        },
+        "乙方": {
+          "value": "深圳市樂家鮮肉業有限公司",
+          "block_id": "p6-b10",
+          "quote": "「賣方」 深圳市樂家鮮肉業有限公司"
+        },
+        "合同金额": {
+          "value": "人民幣5,633,700元",
+          "block_id": "p2-b7",
+          "quote": "收購事項代價為人民幣5,633,700元"
+        },
+        "签订日期": {
+          "value": "二零二四年三月二十二日",
+          "block_id": "p2-b3",
+          "quote": "日期： 二零二四年三月二十二日"
+        }
+      }
+    },
+    {
+      "doc_id": "93257dae314017c5",
+      "sha256": "93257dae314017c5af3e07f5cd7cfb642ae64e1809db641f12fda300b6a30792",
+      "format": "pdf",
+      "source_family": "hkex",
+      "split": "train",
+      "keyset_name": "sales_order_v1",
+      "notes": "HKEX purchase order with 釋義 resolution (節能元件（香港）/釷烽), USD price -> null, 50% deposit, 電匯",
+      "fields": {
+        "买受人": {
+          "value": "節能元件（香港）有限公司",
+          "block_id": "p4-b9",
+          "quote": "「節能元件（香港）」 指 節能元件（香港）有限公司"
+        },
+        "出卖人": {
+          "value": "釷烽科技有限公司",
+          "block_id": "p5-b3",
+          "quote": "「釷烽」 指 釷烽科技有限公司"
+        },
+        "预付款比例": {
+          "value": "50%",
+          "block_id": "p2-b5",
+          "quote": "50%的代價為訂金"
+        },
+        "结算方式": {
+          "value": "電匯",
+          "block_id": "p2-b6",
+          "quote": "代價將以電匯轉賬方式支付"
+        }
+      }
+    },
+    {
+      "doc_id": "5aa37aa256083892",
+      "sha256": "5aa37aa256083892391b3312cf0eadef0fa2bfb0159207117a4ff5d5e4bd0eb3",
+      "format": "pdf",
+      "source_family": "hkex",
+      "split": "train",
+      "keyset_name": "procurement_v1",
+      "notes": "HKEX dual equipment contracts with 釋義 resolution (本公司/天津機電), 15% prepayment, 12個月 warranty, 公開招標",
+      "fields": {
+        "甲方": {
+          "value": "天津創業環保集團股份有限公司",
+          "block_id": "p6-b6",
+          "quote": "「本公司」 天津創業環保集團股份有限公司"
+        },
+        "乙方": {
+          "value": "天津機電進出口有限公司",
+          "block_id": "p7-b7",
+          "quote": "「天津機電」 天津機電進出口有限公司"
+        },
+        "签订日期": {
+          "value": "2017年5月12日",
+          "block_id": "p2-b6",
+          "quote": "日期： 2017年5月12日"
+        },
+        "付款比例": {
+          "value": "15%",
+          "block_id": "p3-b6",
+          "quote": "總代價的15%（即15%的設備款和15%的備品備件款）作為預付款"
+        },
+        "质保期": {
+          "value": "12個月",
+          "block_id": "p3-b11",
+          "quote": "駿工驗收報告出具之日起計12個月屆滿後支付"
+        },
+        "采购方式": {
+          "value": "公開招標",
+          "block_id": "p5-b6",
+          "quote": "兩份設備採購合同乃於本公司的公開招標程序後訂立"
+        }
+      }
+    },
+    {
+      "doc_id": "5dbe7f4ca8823d0d",
+      "sha256": "5dbe7f4ca8823d0d7771b2c0af6022f342dc2cfc52acaca4973701c948982735",
+      "format": "pdf",
+      "source_family": "hkex",
+      "split": "train",
+      "keyset_name": "procurement_v1",
+      "notes": "Long 129-block HKEX renewal with historical 2020-12-29 date distractor, annual caps, and p9-p10 釋義 resolution",
+      "fields": {
+        "甲方": {
+          "value": "華潤醫藥集團有限公司",
+          "block_id": "p9-b11",
+          "quote": "「本公司」 指 華潤醫藥集團有限公司"
+        },
+        "乙方": {
+          "value": "華潤（集團）有限公司",
+          "block_id": "p10-b2",
+          "quote": "「華潤集團」 指 華潤（集團）有限公司"
+        },
+        "签订日期": {
+          "value": "2022年12月30日",
+          "block_id": "p2-b9",
+          "quote": "2022年12月30日"
+        }
+      }
+    },
+    {
+      "doc_id": "468a80878df5a907",
+      "sha256": "468a80878df5a907793f8daf1dca4586ff9bf8c22e653a988c26c11cf99395bf",
+      "format": "pdf",
+      "source_family": "hkex",
+      "split": "train",
+      "keyset_name": "procurement_v1",
+      "notes": "Long 143-block HKEX renewal where subsidiary 中玻投資 (NOT 本公司) is buyer; p11-p12 釋義 resolution; 服務期3年 != 质保期",
+      "fields": {
+        "甲方": {
+          "value": "中玻投資有限公司",
+          "block_id": "p11-b7",
+          "quote": "「中玻投資」 指 中玻投資有限公司"
+        },
+        "乙方": {
+          "value": "安徽華光光電材料科技集團有限公司",
+          "block_id": "p12-b6",
+          "quote": "「華光集團」 指 安徽華光光電材料科技集團有限公司"
+        },
+        "签订日期": {
+          "value": "二零二二年十月二十一日",
+          "block_id": "p3-b9",
+          "quote": "二零二二年十月二十一日"
+        }
+      }
+    },
+    {
+      "doc_id": "271d399e55a93458",
+      "sha256": "271d399e55a93458773c83021edb9b5ea8b316ec831cc5846fcba03a84c03223",
+      "format": "xlsx",
+      "source_family": "gov",
+      "split": "train",
+      "keyset_name": "procurement_v1",
+      "notes": "Municipal fiscal performance review sheet -> all contract fields null",
+      "fields": {}
+    },
+    {
+      "doc_id": "45b889ab6667a26f",
+      "sha256": "45b889ab6667a26f2e2d772c54832e6b815e5523fd14753b838e1df5ad7e4986",
+      "format": "xlsx",
+      "source_family": "gov",
+      "split": "train",
+      "keyset_name": "procurement_v1",
+      "notes": "Municipal budget target sheet with 97 blocks of budget figures/KPIs -> all contract fields null",
+      "fields": {}
+    },
+    {
+      "doc_id": "2858aa1417f8ca70",
+      "sha256": "2858aa1417f8ca70a5279ee300d188a243a321af646ecef85dce93918a694d70",
+      "format": "xlsx",
+      "source_family": "gov",
+      "split": "train",
+      "keyset_name": "sales_order_v1",
+      "notes": "Blank project investment expenditure template -> all fields null",
+      "fields": {}
+    },
+    {
+      "doc_id": "44baad058cf30de1",
+      "sha256": "44baad058cf30de1d912a3625d68c6ce2ef1a027271951454eba796c3b02b486",
+      "format": "xlsx",
+      "source_family": "edu_hosp",
+      "split": "train",
+      "keyset_name": "equipment_quote_v1",
+      "notes": "Blank hospital equipment market survey registration template -> all fields null",
+      "fields": {}
+    },
+    {
+      "doc_id": "5f25d72b74cd79ef",
+      "sha256": "5f25d72b74cd79ef52b1e8832743d3f60c83c45ec90d5ab5d78ccb2bab38d11a",
+      "format": "pdf",
+      "source_family": "cninfo",
+      "split": "val",
+      "keyset_name": "sales_order_v1",
+      "notes": "Related-party vehicle sales contract (70.48万元, board date != delivery date)",
+      "fields": {
+        "买受人": {
+          "value": "段坤良",
+          "block_id": "p2-b14",
+          "quote": "甲方：段坤良"
+        },
+        "出卖人": {
+          "value": "怀化宝悦汽车销售服务有限公司",
+          "block_id": "p2-b15",
+          "quote": "乙方：怀化宝悦汽车销售服务有限公司"
+        },
+        "订单总额": {
+          "value": "70.48 万元",
+          "block_id": "p2-b18",
+          "quote": "成交价：70.48 万元"
+        }
+      }
+    },
+    {
+      "doc_id": "9ae3a92a1a961a41",
+      "sha256": "9ae3a92a1a961a414fa6ff1a94c413dd7e2e617b45a45a0f2f24490a76e02105",
+      "format": "pdf",
+      "source_family": "cninfo",
+      "split": "val",
+      "keyset_name": "service_sla_v1",
+      "notes": "Compute service progress notice (anonymous buyer -> 委托方 null; 374.90亿 cap -> null; 60个月 duration)",
+      "fields": {
+        "服务商": {
+          "value": "协创智算科技(深圳)有限公司",
+          "block_id": "p1-b5",
+          "quote": "全资子公司协创智算科技(深圳)有限公司（以下简称“协创智算”）"
+        },
+        "服务周期": {
+          "value": "60个月",
+          "block_id": "p2-b1",
+          "quote": "单批次算力服务的服务期限为该批次验收通过且客户出具验收报告次日起60个月"
+        }
+      }
+    },
+    {
+      "doc_id": "61164ce43eabea63",
+      "sha256": "61164ce43eabea638cb92b2cf8679844b899303be0a58a3a9beafe4c961fac73",
+      "format": "pdf",
+      "source_family": "hkex",
+      "split": "val",
+      "keyset_name": "service_sla_v1",
+      "notes": "HKEX IT service framework with spaced CJK 釋義 resolution & effective date 2025-01-01",
+      "fields": {
+        "委托方": {
+          "value": "華潤醫藥集團有限公司",
+          "block_id": "p5-b1",
+          "quote": "「本公司」 指 華潤醫藥集團有限公司"
+        },
+        "服务商": {
+          "value": "華潤數字科技有限公司",
+          "block_id": "p5-b1",
+          "quote": "「華潤數科」 指 華 潤 數 字 科 技 有 限 公 司"
+        },
+        "生效日期": {
+          "value": "2025年1月1日",
+          "block_id": "p2-b10",
+          "quote": "由2025年1月1日起至2027年12月31日"
+        }
+      }
+    },
+    {
+      "doc_id": "8a922e6beb8902d2",
+      "sha256": "8a922e6beb8902d2fa18563e2964bc87b96b8c843e0a84465c0cfe526d8cd600",
+      "format": "pdf",
+      "source_family": "hkex",
+      "split": "val",
+      "keyset_name": "procurement_v1",
+      "notes": "HKEX/SSE multi-project winning-bid batch summary (23 bids, issuer is bidder, no buyer) -> all null",
+      "fields": {}
+    },
+    {
+      "doc_id": "a87fe33b13c420e0",
+      "sha256": "a87fe33b13c420e06bdf1dd89ddddede68490202b1f06b312133785852239815",
+      "format": "xlsx",
+      "source_family": "gov",
+      "split": "val",
+      "keyset_name": "equipment_quote_v1",
+      "notes": "Provincial agricultural machinery subsidy schedule -> all equipment quote fields null",
+      "fields": {}
+    }
+  ]
+}

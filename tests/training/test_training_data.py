@@ -41,6 +41,7 @@ from training.build_sft_data import (  # noqa: E402
     TRAIN_KEYSETS,
     build_sft_dataset,
     certify_completion,
+    validate_real_train_disjointness,
 )
 from training.masking import (  # noqa: E402
     IGNORE_INDEX,
@@ -374,6 +375,93 @@ def test_sft_v2_realistic_augmentation_guardrails_and_certification(tmp_path: Pa
         assert row["domain"] not in OOD_EVAL_KEYSETS
         comp_obj = json.loads(row["completion"])
         assert "fields" in comp_obj and len(comp_obj["fields"]) >= 1
+
+
+def test_sft_v3_archetypes_and_real_disjointness_guardrail(tmp_path: Path) -> None:
+    """Verify v3 10-archetype builder & strict zero-overlap guardrail against held-out eval manifest."""
+    import hashlib
+
+    out_v3 = tmp_path / "sft_v3"
+    manifest = build_sft_dataset(
+        out_dir=out_v3,
+        n_train_docs=36,
+        n_val_docs=16,
+        repair_ratio=0.30,
+        realistic_ratio=0.67,
+        realistic_version="v3",
+        seed=104,
+    )
+    assert manifest["builder_version"] == "sft-builder-v3"
+    assert manifest["realistic_version"] == "v3"
+    assert manifest["max_used_doc_seed"] < 100_000 < RESERVED_EVAL_SEED_MIN
+    assert manifest["train"]["retention_rate"] >= 0.94
+    assert 0.0 <= manifest["train"]["extract_v1_null_rate"] <= 1.0
+
+    by_arch = manifest["train"]["by_archetype"]
+    for req_arch in (
+        "hkex_glossary_explicit_rhs",
+        "issuer_is_seller_buyer_absent",
+        "checkbox_and_dense_table",
+        "amendment_and_ocr_noise",
+    ):
+        assert by_arch.get(req_arch, 0) > 0, f"Expected v3 archetype {req_arch} in train"
+
+    # Guardrail test: overlapping SHA-256 with held-out eval manifest MUST raise ValueError
+    raw_dir = tmp_path / "raw"
+    raw_dir.mkdir()
+    sample_bytes = b"dummy-eval-file"
+    sample_sha = hashlib.sha256(sample_bytes).hexdigest()
+    (raw_dir / "0123456789abcdef.pdf").write_bytes(sample_bytes)
+
+    eval_manifest = tmp_path / "eval_manifest.jsonl"
+    eval_manifest.write_text(
+        json.dumps({"doc_id": "0123456789abcdef", "sha256": sample_sha, "url": "https://example.org/a.pdf"}) + "\n",
+        encoding="utf-8",
+    )
+    bad_ann = tmp_path / "bad_ann.json"
+    bad_ann.write_text(
+        json.dumps({
+            "documents": [{
+                "doc_id": "0123456789abcdef",
+                "sha256": sample_sha,
+                "format": "pdf",
+                "keyset_name": "procurement_v1",
+                "split": "train",
+                "fields": {},
+            }]
+        }),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="overlaps with held-out eval manifest"):
+        validate_real_train_disjointness(
+            real_annotations_path=bad_ann,
+            real_raw_dir=raw_dir,
+            eval_manifest_path=eval_manifest,
+            allowed_keysets=TRAIN_KEYSETS,
+        )
+
+    # Guardrail test: OOD keyset in real annotations MUST raise ValueError
+    bad_ood_ann = tmp_path / "bad_ood_ann.json"
+    bad_ood_ann.write_text(
+        json.dumps({
+            "documents": [{
+                "doc_id": "0123456789abcdef",
+                "sha256": "a" * 64,
+                "format": "pdf",
+                "keyset_name": "bidding_award_v1",
+                "split": "train",
+                "fields": {},
+            }]
+        }),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="forbidden OOD eval keyset"):
+        validate_real_train_disjointness(
+            real_annotations_path=bad_ood_ann,
+            real_raw_dir=raw_dir,
+            eval_manifest_path=eval_manifest,
+            allowed_keysets=TRAIN_KEYSETS,
+        )
 
 
 def test_certify_completion_rejects_hallucinations(tmp_path: Path) -> None:
