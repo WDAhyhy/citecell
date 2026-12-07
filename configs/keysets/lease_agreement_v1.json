@@ -1,0 +1,73 @@
+{
+  "name": "lease_agreement_v1",
+  "version": "1",
+  "keys": [
+    {
+      "key": "租赁合同编号",
+      "description": "房屋、场地或设备租赁合同的正式编号",
+      "value_type": "text",
+      "aliases": ["租赁编号", "租约编号"]
+    },
+    {
+      "key": "出租方",
+      "description": "提供租赁标的物的出租方名称",
+      "value_type": "text",
+      "aliases": ["出租人", "房东"]
+    },
+    {
+      "key": "承租方",
+      "description": "承租标的物并支付租金的承租方名称",
+      "value_type": "text",
+      "aliases": ["承租人", "租户"]
+    },
+    {
+      "key": "租金总额",
+      "description": "租赁合同约定总租金金额，统一换算为元",
+      "value_type": "money",
+      "aliases": ["总租金", "租赁总金额", "租金总计"],
+      "currency": "CNY"
+    },
+    {
+      "key": "起租日期",
+      "description": "租赁期限正式开始计算的日期",
+      "value_type": "date",
+      "aliases": ["租赁起始日期", "租赁开始日期"]
+    },
+    {
+      "key": "押金比例",
+      "description": "租赁押金或履约保证金占租金总额的百分比",
+      "value_type": "percent",
+      "aliases": ["保证金比例", "租赁保证金占比"]
+    },
+    {
+      "key": "租期",
+      "description": "合同约定的租赁期限总月数",
+      "value_type": "number",
+      "unit": "月",
+      "aliases": ["租赁期限", "租赁期"]
+    },
+    {
+      "key": "租金支付周期",
+      "description": "租金结算与支付的时间周期",
+      "value_type": "enum",
+      "aliases": ["租金支付方式", "付租周期"],
+      "enum_options": [
+        {"value": "按月支付", "aliases": ["按月", "每月支付", "按月结算", "月付"]},
+        {"value": "按季支付", "aliases": ["按季", "每季度支付", "按季度支付", "季付"]},
+        {"value": "按半年支付", "aliases": ["按半年", "每半年支付", "半年付"]},
+        {"value": "按年支付", "aliases": ["按年", "每年支付", "按年度支付", "年付"]},
+        {"value": "一次性支付", "aliases": ["一次性付清", "一次性结算"]}
+      ]
+    },
+    {
+      "key": "转租允许",
+      "description": "合同是否允许承租方转租租赁物",
+      "value_type": "boolean",
+      "aliases": ["转租约定", "转租权限"],
+      "enum_options": [
+        {"value": "true", "aliases": ["允许转租", "可以转租"]},
+        {"value": "false", "aliases": ["不得转租", "禁止转租"]}
+      ]
+    }
+  ]
+}

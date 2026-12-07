@@ -102,3 +102,17 @@ python3 training/train_lora.py \
   --max-seq-length 6144 --per-device-batch-size 1 --grad-accum 16 \
   --save-steps 40 --eval-steps 40 --logging-steps 5 --seed 104 --qlora
 ```
+
+---
+
+## 5. 一次盲测泛化验证留痕（`blind_real_v1`，未改任何代码或权重）
+
+在 v3 认证（`2a76a2c`）之后，我们在两个**全新未见领域与未见 KeySet**（`lease_agreement_v1`、`construction_contract_v1`）及 20 份与既有 64 份真实文档 **0 重合** 的全新公开文档（180 条盲测记录，PII=0，独立 `pdfminer.six` 标注）上，于 Colab **NVIDIA L4 (22.0 GB)** 进行了严格一次盲测，详细结果见 [BLIND_BENCHMARK_RESULTS.md](BLIND_BENCHMARK_RESULTS.md)：
+
+| 模型 | 盲测汇总 F1 [95% CI] | 首轮 F1 | 定位准确率 | 静默错误率 | 缺失幻觉率 |
+|---|---:|---:|---:|---:|---:|
+| `oracle_ceiling` | **96.8%** `[92.7, 98.6]` | 96.8% | 98.7% | 0.0% | 0.0% |
+| `qwen3_4b_lora_v3` | **74.1%** `[66.8, 80.2]` | **73.6%** | **91.7%** | **25.3%** | **13.0%** |
+| `qwen3_1_7b_lora_v3` | **74.4%** `[67.4, 80.4]` | 73.3% | 87.5% | 30.1% | 22.0% |
+| `qwen3_4b_base` | 62.3% `[55.1, 69.0]` | 30.9% | 78.9% | 43.2% | 37.0% |
+| `qwen3_8b_ref` (NF4) | 56.9% `[49.9, 63.6]` | 47.5% | 87.5% | 42.5% | 51.0% |

@@ -1,0 +1,4619 @@
+[
+  {
+    "doc_sha256": "acb81a00be2f0c678173973a7cc1ea39193e58fcf175df8b44c1ec2c165ba5d9",
+    "format": "pdf",
+    "source": "pointer",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-08-28/1225516066.PDF",
+    "license_note": "public_disclosure_pointer_only",
+    "generator": null,
+    "keyset_name": "lease_agreement_v1",
+    "keyset_version": "1",
+    "records": [
+      {
+        "key": "租赁合同编号",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "出租方",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "湖北广济药业股份有限公司"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 201.24,
+                  "y0": 103.156,
+                  "x1": 393.826,
+                  "y1": 119.106
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "湖北广济药业股份有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 114.0,
+                  "y0": 225.937,
+                  "x1": 258.0,
+                  "y1": 237.937
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "湖北广济药业股份有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 3,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 210.0,
+                  "y0": 672.218,
+                  "x1": 354.0,
+                  "y1": 684.218
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "湖北广济药业股份有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 5,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 325.32,
+                  "y0": 545.737,
+                  "x1": 469.32,
+                  "y1": 557.737
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "湖北广济药业股份有限公司"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "承租方",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "湖北长江瑞益医药科技有限公司"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 174.0,
+                  "y0": 319.537,
+                  "x1": 342.0,
+                  "y1": 331.537
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "湖北长江瑞益医药科技有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 186.0,
+                  "y0": 77.737,
+                  "x1": 354.0,
+                  "y1": 89.737
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "湖北长江瑞益医药科技有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 3,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 210.0,
+                  "y0": 695.618,
+                  "x1": 378.0,
+                  "y1": 707.618
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "湖北长江瑞益医药科技有限公司"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "租金总额",
+        "expected": "present",
+        "value": {
+          "type": "money",
+          "amount": "3378641.76",
+          "currency": "CNY"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 412.32,
+                  "y0": 413.137,
+                  "x1": 499.319,
+                  "y1": 425.137
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "3,378,641. 76元"
+          }
+        ],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 4,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 177.24,
+                  "y0": 288.337,
+                  "x1": 246.24,
+                  "y1": 300.337
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "93,851.16元"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 4,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 213.359,
+                  "y0": 311.737,
+                  "x1": 288.48,
+                  "y1": 323.737
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "281,553.48元"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 4,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 90.0,
+                  "y0": 428.737,
+                  "x1": 165.12,
+                  "y1": 440.737
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "281,553.48元"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 5,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 129.0,
+                  "y0": 311.737,
+                  "x1": 216.0,
+                  "y1": 323.737
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "6,629,280.49元"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "起租日期",
+        "expected": "present",
+        "value": {
+          "type": "date",
+          "iso": "2026-07-01",
+          "precision": "day"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 406.08,
+                  "y0": 389.737,
+                  "x1": 493.2,
+                  "y1": 401.737
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2026年7月1日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 4,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 177.0,
+                  "y0": 218.137,
+                  "x1": 264.0,
+                  "y1": 230.137
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2026年7月1日"
+          }
+        ],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 388.32,
+                  "y0": 225.937,
+                  "x1": 481.319,
+                  "y1": 237.937
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2026年8月26日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 164.4,
+                  "y0": 530.137,
+                  "x1": 254.4,
+                  "y1": 542.137
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2026年8月26日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 5,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 412.32,
+                  "y0": 569.137,
+                  "x1": 505.319,
+                  "y1": 581.137
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2026年8月28日"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "押金比例",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "租期",
+        "expected": "present",
+        "value": {
+          "type": "number",
+          "value": "36",
+          "unit": "月"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 247.08,
+                  "y0": 413.137,
+                  "x1": 286.08,
+                  "y1": 425.137
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "36个 月"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "租金支付周期",
+        "expected": "present",
+        "value": {
+          "type": "enum",
+          "value": "按季支付"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 4,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 138.0,
+                  "y0": 381.937,
+                  "x1": 198.0,
+                  "y1": 393.937
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "按季度支付"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "转租允许",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      }
+    ]
+  },
+  {
+    "doc_sha256": "d9d3da3e27f01d05add5ec748c0e51463923697844a99f549eadce3687081d3b",
+    "format": "pdf",
+    "source": "pointer",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-08-26/1225502107.PDF",
+    "license_note": "public_disclosure_pointer_only",
+    "generator": null,
+    "keyset_name": "lease_agreement_v1",
+    "keyset_version": "1",
+    "records": [
+      {
+        "key": "租赁合同编号",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "出租方",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "承租方",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "深圳瑞捷技术股份有限公司"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 201.24,
+                  "y0": 126.747,
+                  "x1": 393.826,
+                  "y1": 142.697
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "深圳瑞捷技术股份有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 199.917,
+                  "y0": 601.058,
+                  "x1": 332.994,
+                  "y1": 613.058
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "深圳瑞捷技术股份有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 4,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 325.32,
+                  "y0": 319.777,
+                  "x1": 469.32,
+                  "y1": 331.777
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "深圳瑞捷技术股份有限公司"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "租金总额",
+        "expected": "present",
+        "value": {
+          "type": "money",
+          "amount": "684000",
+          "currency": "CNY"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 416.04,
+                  "y0": 417.314,
+                  "x1": 463.21,
+                  "y1": 429.248
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "68.40万元"
+          }
+        ],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 276.6,
+                  "y0": 417.314,
+                  "x1": 318.49,
+                  "y1": 429.248
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "1.90万元"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 3,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 326.28,
+                  "y0": 258.218,
+                  "x1": 374.28,
+                  "y1": 271.922
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "57,00 0元"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 3,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 369.0,
+                  "y0": 585.818,
+                  "x1": 423.0,
+                  "y1": 599.522
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "321,138元"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "起租日期",
+        "expected": "present",
+        "value": {
+          "type": "date",
+          "iso": "2026-09-01",
+          "precision": "day"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 90.0,
+                  "y0": 369.577,
+                  "x1": 177.0,
+                  "y1": 383.281
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2026年9月1日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 481.2,
+                  "y0": 157.681,
+                  "x1": 505.2,
+                  "y1": 169.681
+                },
+                {
+                  "x0": 90.0,
+                  "y0": 179.377,
+                  "x1": 150.0,
+                  "y1": 193.081
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2026年9月1日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 3,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 237.0,
+                  "y0": 227.018,
+                  "x1": 324.0,
+                  "y1": 240.722
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2026年9月1日"
+          }
+        ],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 132.24,
+                  "y0": 455.377,
+                  "x1": 225.959,
+                  "y1": 469.081
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2026年8月24日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 4,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 412.32,
+                  "y0": 350.977,
+                  "x1": 505.319,
+                  "y1": 364.681
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2026年8月26日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 323.04,
+                  "y0": 311.977,
+                  "x1": 410.04,
+                  "y1": 325.681
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2026年7月1日"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "押金比例",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "租期",
+        "expected": "present",
+        "value": {
+          "type": "number",
+          "value": "36",
+          "unit": "月"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 3,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 468.0,
+                  "y0": 227.018,
+                  "x1": 492.0,
+                  "y1": 239.018
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "三年"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "租金支付周期",
+        "expected": "present",
+        "value": {
+          "type": "enum",
+          "value": "按季支付"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 3,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 195.6,
+                  "y0": 312.818,
+                  "x1": 243.6,
+                  "y1": 324.818
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "按季支付"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "转租允许",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      }
+    ]
+  },
+  {
+    "doc_sha256": "0d5e82e25fe480114ba898df684d214066077f8694b1bf0951f7c1f2d530fb3a",
+    "format": "pdf",
+    "source": "pointer",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-08-15/1225475823.PDF",
+    "license_note": "public_disclosure_pointer_only",
+    "generator": null,
+    "keyset_name": "lease_agreement_v1",
+    "keyset_version": "1",
+    "records": [
+      {
+        "key": "租赁合同编号",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "出租方",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "无锡芯朋科技发展有限公司"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 198.0,
+                  "y0": 484.37,
+                  "x1": 342.0,
+                  "y1": 496.37
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "无锡芯朋科技发展有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 234.0,
+                  "y0": 498.889,
+                  "x1": 378.0,
+                  "y1": 510.889
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "无锡芯朋科技发展有限公司"
+          }
+        ],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 180.24,
+                  "y0": 133.129,
+                  "x1": 414.959,
+                  "y1": 151.129
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "无锡芯朋微电子股份有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 3,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 313.32,
+                  "y0": 545.689,
+                  "x1": 469.32,
+                  "y1": 557.689
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "无锡芯朋微电子股份有限公司"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "承租方",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "江苏海辉律师事务所"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 184.8,
+                  "y0": 507.77,
+                  "x1": 292.8,
+                  "y1": 519.77
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "江苏海辉律师事务所"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 150.0,
+                  "y0": 531.17,
+                  "x1": 258.0,
+                  "y1": 543.17
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "江苏海辉律师事务所"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 282.0,
+                  "y0": 554.57,
+                  "x1": 390.0,
+                  "y1": 566.57
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "江苏海辉律师事务所"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 144.6,
+                  "y0": 624.77,
+                  "x1": 252.6,
+                  "y1": 636.77
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "江苏海辉律师事务所"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 192.0,
+                  "y0": 147.889,
+                  "x1": 300.0,
+                  "y1": 159.889
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "江苏海辉律师事务所"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 372.84,
+                  "y0": 288.289,
+                  "x1": 481.199,
+                  "y1": 300.289
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "江苏海辉律师事务所"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "租金总额",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 114.0,
+                  "y0": 639.289,
+                  "x1": 216.0,
+                  "y1": 653.281
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "人民币47,575.50元"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "起租日期",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 153.0,
+                  "y0": 694.97,
+                  "x1": 246.0,
+                  "y1": 708.841
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2026年8月13日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 3,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 412.32,
+                  "y0": 569.089,
+                  "x1": 505.319,
+                  "y1": 583.081
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2026年8月15日"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "押金比例",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "租期",
+        "expected": "present",
+        "value": {
+          "type": "number",
+          "value": "60",
+          "unit": "月"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 192.0,
+                  "y0": 592.489,
+                  "x1": 213.0,
+                  "y1": 606.481
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "5年"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "租金支付周期",
+        "expected": "present",
+        "value": {
+          "type": "enum",
+          "value": "按季支付"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 216.0,
+                  "y0": 662.689,
+                  "x1": 276.0,
+                  "y1": 674.689
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "按季度支付"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "转租允许",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      }
+    ]
+  },
+  {
+    "doc_sha256": "804f7aeb2a7885dffa59ce87b37e2f88db176fdd88b29910392f537001a3b3fd",
+    "format": "pdf",
+    "source": "pointer",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-08-05/1225458240.PDF",
+    "license_note": "public_disclosure_pointer_only",
+    "generator": null,
+    "keyset_name": "lease_agreement_v1",
+    "keyset_version": "1",
+    "records": [
+      {
+        "key": "租赁合同编号",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "出租方",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "深圳市万禾天诺产业运营管理有限公司"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 431.999,
+                  "y0": 354.53,
+                  "x1": 505.078,
+                  "y1": 366.53
+                },
+                {
+                  "x0": 90.0,
+                  "y0": 377.81,
+                  "x1": 224.158,
+                  "y1": 389.81
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "深圳市万禾天诺产业运营管理有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 173.4,
+                  "y0": 685.263,
+                  "x1": 351.844,
+                  "y1": 695.713
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "深圳市万禾天诺产业运营管理有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 4,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 204.0,
+                  "y0": 217.85,
+                  "x1": 408.0,
+                  "y1": 229.85
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "深圳市万禾天诺产业运营管理有限公司"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "承租方",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "深圳市禾望电气股份有限公司"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 193.2,
+                  "y0": 142.347,
+                  "x1": 401.866,
+                  "y1": 158.297
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "深圳市禾望电气股份有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 132.0,
+                  "y0": 354.53,
+                  "x1": 290.397,
+                  "y1": 366.53
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "深圳市禾望电气股份有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 3,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 173.4,
+                  "y0": 319.503,
+                  "x1": 309.845,
+                  "y1": 329.953
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "深圳市禾望电气股份有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 4,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 204.0,
+                  "y0": 249.05,
+                  "x1": 360.0,
+                  "y1": 261.05
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "深圳市禾望电气股份有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 6,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 313.32,
+                  "y0": 536.93,
+                  "x1": 469.32,
+                  "y1": 548.93
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "深圳市禾望电气股份有限公司"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "租金总额",
+        "expected": "present",
+        "value": {
+          "type": "money",
+          "amount": "8367600",
+          "currency": "CNY"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 311.4,
+                  "y0": 447.889,
+                  "x1": 372.24,
+                  "y1": 461.762
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "836.76万元"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 391.559,
+                  "y0": 174.889,
+                  "x1": 452.52,
+                  "y1": 188.881
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "836.76万元"
+          }
+        ],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 105.24,
+                  "y0": 471.17,
+                  "x1": 166.08,
+                  "y1": 485.162
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "201.16万元"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 178.44,
+                  "y0": 198.289,
+                  "x1": 239.28,
+                  "y1": 212.162
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "201.16万元"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 398.4,
+                  "y0": 689.21,
+                  "x1": 468.48,
+                  "y1": 703.081
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "5,780.26万元"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 410.52,
+                  "y0": 462.889,
+                  "x1": 480.72,
+                  "y1": 476.881
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "5,780.26万元"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 6,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 179.04,
+                  "y0": 447.289,
+                  "x1": 249.24,
+                  "y1": 461.281
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "5,780.26万元"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 6,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 389.88,
+                  "y0": 268.37,
+                  "x1": 459.96,
+                  "y1": 282.241
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "4,350.77万元"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 6,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 117.48,
+                  "y0": 392.81,
+                  "x1": 187.56,
+                  "y1": 406.802
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "4,350.77万元"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 4,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 343.92,
+                  "y0": 502.01,
+                  "x1": 414.0,
+                  "y1": 516.002
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "129,729.53元"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "起租日期",
+        "expected": "present",
+        "value": {
+          "type": "date",
+          "iso": "2026-08-15",
+          "precision": "day"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 328.92,
+                  "y0": 424.489,
+                  "x1": 424.559,
+                  "y1": 438.481
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2026年8月15日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 410.759,
+                  "y0": 151.61,
+                  "x1": 505.08,
+                  "y1": 165.481
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2026年8月15日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 4,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 179.64,
+                  "y0": 393.05,
+                  "x1": 275.28,
+                  "y1": 406.922
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2026年8月15日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 4,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 166.32,
+                  "y0": 564.289,
+                  "x1": 260.759,
+                  "y1": 578.281
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2026年8月15日"
+          }
+        ],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 114.359,
+                  "y0": 260.57,
+                  "x1": 202.68,
+                  "y1": 274.562
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2026年8月4日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 5,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 114.359,
+                  "y0": 649.73,
+                  "x1": 202.68,
+                  "y1": 663.722
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2026年8月4日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 6,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 418.32,
+                  "y0": 568.13,
+                  "x1": 505.319,
+                  "y1": 582.002
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2026年8月5日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 6,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 105.24,
+                  "y0": 268.37,
+                  "x1": 199.559,
+                  "y1": 282.241
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2021年8月30日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 6,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 192.48,
+                  "y0": 369.53,
+                  "x1": 288.0,
+                  "y1": 383.402
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2021年8月30日"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "押金比例",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "租期",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 156.6,
+                  "y0": 447.889,
+                  "x1": 199.199,
+                  "y1": 461.762
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "7.5个月"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 238.32,
+                  "y0": 174.889,
+                  "x1": 280.92,
+                  "y1": 188.881
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "7.5个月"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 4,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 489.959,
+                  "y0": 394.922,
+                  "x1": 505.2,
+                  "y1": 406.922
+                },
+                {
+                  "x0": 90.0,
+                  "y0": 416.33,
+                  "x1": 114.24,
+                  "y1": 428.33
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "7.5个月"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "租金支付周期",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "转租允许",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      }
+    ]
+  },
+  {
+    "doc_sha256": "25806385ceb6d6ea2058bfc18365f8a3d76214cbefbd3b99bcf6b7a1e65407cf",
+    "format": "pdf",
+    "source": "pointer",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-07-16/1225426001.PDF",
+    "license_note": "public_disclosure_pointer_only",
+    "generator": null,
+    "keyset_name": "lease_agreement_v1",
+    "keyset_version": "1",
+    "records": [
+      {
+        "key": "租赁合同编号",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "出租方",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "承租方",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "租金总额",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "起租日期",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 189.84,
+                  "y0": 706.537,
+                  "x1": 277.44,
+                  "y1": 720.362
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2025年4月1日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 4,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 307.44,
+                  "y0": 623.497,
+                  "x1": 394.44,
+                  "y1": 637.322
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2025年4月1日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 3,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 326.88,
+                  "y0": 645.458,
+                  "x1": 413.88,
+                  "y1": 659.402
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2026年7月1日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 4,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 294.12,
+                  "y0": 689.497,
+                  "x1": 381.12,
+                  "y1": 703.322
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2026年7月1日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 5,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 420.12,
+                  "y0": 485.018,
+                  "x1": 513.12,
+                  "y1": 498.962
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2026年7月16日"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "押金比例",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "租期",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 310.92,
+                  "y0": 442.537,
+                  "x1": 346.92,
+                  "y1": 454.537
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "二十年"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 477.12,
+                  "y0": 486.578,
+                  "x1": 513.12,
+                  "y1": 498.578
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "二十年"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 494.88,
+                  "y0": 686.402,
+                  "x1": 512.88,
+                  "y1": 698.402
+                },
+                {
+                  "x0": 89.88,
+                  "y0": 706.537,
+                  "x1": 114.0,
+                  "y1": 718.537
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "236 个月"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "租金支付周期",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "转租允许",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      }
+    ]
+  },
+  {
+    "doc_sha256": "08b9a6673d04c861bab385aa15edb80d8ef99225c249b1c8e54b3fc39dd4430a",
+    "format": "pdf",
+    "source": "pointer",
+    "url": "https://static.cninfo.com.cn/finalpage/2026-06-30/1225397677.PDF",
+    "license_note": "public_disclosure_pointer_only",
+    "generator": null,
+    "keyset_name": "lease_agreement_v1",
+    "keyset_version": "1",
+    "records": [
+      {
+        "key": "租赁合同编号",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "出租方",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "广州禾信仪器股份有限公司"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 207.24,
+                  "y0": 111.59,
+                  "x1": 387.838,
+                  "y1": 126.59
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "广州禾信仪器股份有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 87.0,
+                  "y0": 309.65,
+                  "x1": 231.0,
+                  "y1": 321.65
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "广州禾信仪器股份有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 277.32,
+                  "y0": 606.05,
+                  "x1": 421.32,
+                  "y1": 618.05
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "广州禾信仪器股份有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 3,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 168.0,
+                  "y0": 311.689,
+                  "x1": 312.0,
+                  "y1": 323.689
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "广州禾信仪器股份有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 6,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 361.32,
+                  "y0": 147.889,
+                  "x1": 505.32,
+                  "y1": 159.889
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "广州禾信仪器股份有限公司"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "承租方",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "广州市粤港澳大湾区全国高校区域技术转移转化高端科学仪器中心"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 385.32,
+                  "y0": 489.049,
+                  "x1": 541.32,
+                  "y1": 501.049
+                },
+                {
+                  "x0": 54.0,
+                  "y0": 512.449,
+                  "x1": 246.478,
+                  "y1": 524.449
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "广州市粤港澳大湾区全国高校区域技术转移转化高端科学仪器中心"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 132.0,
+                  "y0": 288.289,
+                  "x1": 480.0,
+                  "y1": 300.289
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "广州市粤港澳大湾区全国高校区域技术转移转化高端科学仪器中心"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "租金总额",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 451.076,
+                  "y0": 147.889,
+                  "x1": 541.2,
+                  "y1": 159.889
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "人民币2,300万元"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 5,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 456.6,
+                  "y0": 725.089,
+                  "x1": 519.6,
+                  "y1": 737.089
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "358.20万元"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "起租日期",
+        "expected": "present",
+        "value": {
+          "type": "date",
+          "iso": "2026-01-01",
+          "precision": "day"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 249.6,
+                  "y0": 559.249,
+                  "x1": 321.6,
+                  "y1": 571.249
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2026年1月1日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 3,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 293.159,
+                  "y0": 545.689,
+                  "x1": 380.159,
+                  "y1": 557.689
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2026年1月1日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 3,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 201.0,
+                  "y0": 569.089,
+                  "x1": 288.0,
+                  "y1": 581.089
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2026年1月1日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 3,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 314.4,
+                  "y0": 615.889,
+                  "x1": 402.0,
+                  "y1": 627.889
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2026年1月1日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 3,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 204.0,
+                  "y0": 639.289,
+                  "x1": 291.0,
+                  "y1": 651.289
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2026年1月1日"
+          }
+        ],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 5,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 117.0,
+                  "y0": 452.089,
+                  "x1": 210.0,
+                  "y1": 464.089
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2026年6月29日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 6,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 448.32,
+                  "y0": 171.289,
+                  "x1": 541.32,
+                  "y1": 183.289
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2026年6月30日"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "押金比例",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "租期",
+        "expected": "present",
+        "value": {
+          "type": "number",
+          "value": "34",
+          "unit": "月"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 3,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 247.68,
+                  "y0": 615.889,
+                  "x1": 286.92,
+                  "y1": 627.889
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "34个月"
+          }
+        ],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 208.8,
+                  "y0": 559.249,
+                  "x1": 226.8,
+                  "y1": 571.249
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "3年"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 3,
+              "page_width": 595.3,
+              "page_height": 841.9,
+              "regions": [
+                {
+                  "x0": 246.0,
+                  "y0": 545.689,
+                  "x1": 267.0,
+                  "y1": 557.689
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "3年"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "租金支付周期",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "转租允许",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=cninfo",
+          "blind_domain=real_lease_blind"
+        ]
+      }
+    ]
+  },
+  {
+    "doc_sha256": "a43ca33a2f464542afb52696464eba6260fdfef78d825ebfcfb0cc4890a870ea",
+    "format": "pdf",
+    "source": "pointer",
+    "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0319/2025031900883_c.pdf",
+    "license_note": "public_disclosure_pointer_only",
+    "generator": null,
+    "keyset_name": "lease_agreement_v1",
+    "keyset_version": "1",
+    "records": [
+      {
+        "key": "租赁合同编号",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=hkex",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "出租方",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "720 Fifth USA, LLC"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 4,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 240.948,
+                  "y0": 545.191,
+                  "x1": 358.954,
+                  "y1": 557.191
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "720 Fifth USA, LLC"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=hkex",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "承租方",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "PRADA USA Corp."
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 5,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 240.948,
+                  "y0": 245.191,
+                  "x1": 351.816,
+                  "y1": 257.191
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "PRADA USA Corp."
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=hkex",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "租金总额",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=hkex",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "起租日期",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 75.524,
+                  "y0": 329.832,
+                  "x1": 203.732,
+                  "y1": 341.832
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "二零二五年三月十八日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 69.305,
+                  "y0": 84.011,
+                  "x1": 194.813,
+                  "y1": 96.011
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "二零二五年三月十八日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 212.598,
+                  "y0": 230.011,
+                  "x1": 336.654,
+                  "y1": 242.011
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "二零二五年三月十八日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 4,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 240.953,
+                  "y0": 695.119,
+                  "x1": 365.009,
+                  "y1": 707.119
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "二零二五年三月十八日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 5,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 426.995,
+                  "y0": 115.119,
+                  "x1": 538.601,
+                  "y1": 127.119
+                },
+                {
+                  "x0": 240.945,
+                  "y0": 135.119,
+                  "x1": 252.945,
+                  "y1": 147.119
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "二零二五年三月十八日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 5,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 374.448,
+                  "y0": 635.119,
+                  "x1": 505.007,
+                  "y1": 647.119
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "二零二五年三月十八日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 379.899,
+                  "y0": 369.832,
+                  "x1": 494.619,
+                  "y1": 381.832
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "二零二五年六月一日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 344.484,
+                  "y0": 120.011,
+                  "x1": 460.548,
+                  "y1": 132.011
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "二零二五年六月一日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 475.638,
+                  "y0": 258.011,
+                  "x1": 538.566,
+                  "y1": 270.011
+                },
+                {
+                  "x0": 212.598,
+                  "y0": 276.012,
+                  "x1": 261.948,
+                  "y1": 288.012
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "二零二五年六月一日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 5,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 513.262,
+                  "y0": 325.118,
+                  "x1": 538.576,
+                  "y1": 337.118
+                },
+                {
+                  "x0": 240.945,
+                  "y0": 345.118,
+                  "x1": 327.645,
+                  "y1": 357.118
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "二零二五年六月一日"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=hkex",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "押金比例",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=hkex",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "租期",
+        "expected": "present",
+        "value": {
+          "type": "number",
+          "value": "36",
+          "unit": "月"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 3,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 359.311,
+                  "y0": 289.355,
+                  "x1": 384.187,
+                  "y1": 301.355
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "三年"
+          }
+        ],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 398.924,
+                  "y0": 389.832,
+                  "x1": 431.612,
+                  "y1": 401.904
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "6個月"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 350.477,
+                  "y0": 138.011,
+                  "x1": 382.889,
+                  "y1": 150.083
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "6個月"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 251.442,
+                  "y0": 368.012,
+                  "x1": 283.836,
+                  "y1": 380.084
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "6個月"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=hkex",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "租金支付周期",
+        "expected": "present",
+        "value": {
+          "type": "enum",
+          "value": "按月支付"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 338.238,
+                  "y0": 488.012,
+                  "x1": 362.802,
+                  "y1": 500.012
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "按月"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=hkex",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "转租允许",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=hkex",
+          "blind_domain=real_lease_blind"
+        ]
+      }
+    ]
+  },
+  {
+    "doc_sha256": "a0b9c4bdf1209de887752ba66b11500986b4415de6462f758744ef41f3ee1ee0",
+    "format": "pdf",
+    "source": "pointer",
+    "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/1215/2022121501095_c.pdf",
+    "license_note": "public_disclosure_pointer_only",
+    "generator": null,
+    "keyset_name": "lease_agreement_v1",
+    "keyset_version": "1",
+    "records": [
+      {
+        "key": "租赁合同编号",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=hkex",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "出租方",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "中關村科技租賃股份有限公司"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 172.112,
+                  "y0": 189.924,
+                  "x1": 423.312,
+                  "y1": 205.924
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "中關村科技租賃股份有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 4,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 255.118,
+                  "y0": 241.607,
+                  "x1": 423.198,
+                  "y1": 252.607
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "中關村科技租賃股份有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 5,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 357.737,
+                  "y0": 166.519,
+                  "x1": 523.837,
+                  "y1": 177.519
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "中關村科技租賃股份有限公司"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=hkex",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "承租方",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "北京動力源科技股份有限公司"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 4,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 255.118,
+                  "y0": 488.474,
+                  "x1": 423.198,
+                  "y1": 499.474
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "北京動力源科技股份有限公司"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=hkex",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "租金总额",
+        "expected": "present",
+        "value": {
+          "type": "money",
+          "amount": "31681322",
+          "currency": "CNY"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 507.967,
+                  "y0": 392.375,
+                  "x1": 518.967,
+                  "y1": 403.375
+                },
+                {
+                  "x0": 76.785,
+                  "y0": 408.375,
+                  "x1": 164.587,
+                  "y1": 419.441
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "人民幣31,681,322元"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 500.116,
+                  "y0": 618.407,
+                  "x1": 524.408,
+                  "y1": 629.407
+                },
+                {
+                  "x0": 70.866,
+                  "y0": 634.407,
+                  "x1": 148.141,
+                  "y1": 645.473
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "人民幣31,681,322元"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 266.12,
+                  "y0": 604.218,
+                  "x1": 369.912,
+                  "y1": 615.284
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "人民幣31,681,322元"
+          }
+        ],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 428.509,
+                  "y0": 376.375,
+                  "x1": 518.985,
+                  "y1": 387.441
+                },
+                {
+                  "x0": 76.785,
+                  "y0": 392.375,
+                  "x1": 87.785,
+                  "y1": 403.375
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "人民幣30,000,000元"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 288.898,
+                  "y0": 408.375,
+                  "x1": 389.196,
+                  "y1": 419.441
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "人民幣30,000,000元"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 433.072,
+                  "y0": 602.407,
+                  "x1": 524.405,
+                  "y1": 613.473
+                },
+                {
+                  "x0": 70.866,
+                  "y0": 618.407,
+                  "x1": 81.866,
+                  "y1": 629.407
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "人民幣30,000,000元"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 281.051,
+                  "y0": 634.407,
+                  "x1": 385.136,
+                  "y1": 645.473
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "人民幣30,000,000元"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 513.404,
+                  "y0": 604.218,
+                  "x1": 524.404,
+                  "y1": 615.218
+                },
+                {
+                  "x0": 70.866,
+                  "y0": 620.218,
+                  "x1": 161.077,
+                  "y1": 631.284
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "人民幣30,000,000元"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 133.49,
+                  "y0": 424.375,
+                  "x1": 230.84,
+                  "y1": 435.441
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "人民幣1,681,322元"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 127.571,
+                  "y0": 650.407,
+                  "x1": 224.921,
+                  "y1": 661.473
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "人民幣1,681,322元"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 370.212,
+                  "y0": 620.218,
+                  "x1": 467.639,
+                  "y1": 631.284
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "人民幣1,681,322元"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 3,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 354.24,
+                  "y0": 88.021,
+                  "x1": 451.719,
+                  "y1": 99.087
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "人民幣2,700,000元"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 70.866,
+                  "y0": 444.438,
+                  "x1": 173.991,
+                  "y1": 455.504
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "人民幣76,757,500元"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 4,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 368.143,
+                  "y0": 458.3,
+                  "x1": 471.268,
+                  "y1": 469.366
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "人民幣76,757,500元"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=hkex",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "起租日期",
+        "expected": "present",
+        "value": {
+          "type": "date",
+          "iso": "2022-12-15",
+          "precision": "day"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 189.689,
+                  "y0": 360.375,
+                  "x1": 276.314,
+                  "y1": 371.441
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2022年12月15日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 186.982,
+                  "y0": 586.407,
+                  "x1": 273.607,
+                  "y1": 597.473
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2022年12月15日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 136.063,
+                  "y0": 166.604,
+                  "x1": 188.038,
+                  "y1": 177.67
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2022年12月15日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 273.816,
+                  "y0": 546.706,
+                  "x1": 360.441,
+                  "y1": 557.772
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2022年12月15日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 4,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 359.31,
+                  "y0": 333.954,
+                  "x1": 445.935,
+                  "y1": 345.02
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2022年12月15日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 5,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 132.191,
+                  "y0": 229.924,
+                  "x1": 218.816,
+                  "y1": 240.99
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2022年12月15日"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=hkex",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "押金比例",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=hkex",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "租期",
+        "expected": "present",
+        "value": {
+          "type": "number",
+          "value": "24",
+          "unit": "月"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 378.416,
+                  "y0": 392.375,
+                  "x1": 415.706,
+                  "y1": 403.441
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "24個月"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 371.154,
+                  "y0": 618.407,
+                  "x1": 408.372,
+                  "y1": 629.473
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "24個月"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 212.766,
+                  "y0": 546.706,
+                  "x1": 249.616,
+                  "y1": 557.772
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "24個月"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=hkex",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "租金支付周期",
+        "expected": "present",
+        "value": {
+          "type": "enum",
+          "value": "按季支付"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.276,
+              "page_height": 793.701,
+              "regions": [
+                {
+                  "x0": 468.769,
+                  "y0": 636.218,
+                  "x1": 493.002,
+                  "y1": 647.218
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "按季"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=hkex",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "转租允许",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=hkex",
+          "blind_domain=real_lease_blind"
+        ]
+      }
+    ]
+  },
+  {
+    "doc_sha256": "daeb465cd9c18f3a4497ae595147ee2b9d7efc4c25ce0962a753ebf22911e0d0",
+    "format": "pdf",
+    "source": "pointer",
+    "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2024/1121/2024112100876_c.pdf",
+    "license_note": "public_disclosure_pointer_only",
+    "generator": null,
+    "keyset_name": "lease_agreement_v1",
+    "keyset_version": "1",
+    "records": [
+      {
+        "key": "租赁合同编号",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=hkex",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "出租方",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "新鴻基地產（銷售及租賃）代理有限公司"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.32,
+              "page_height": 841.92,
+              "regions": [
+                {
+                  "x0": 175.46,
+                  "y0": 174.679,
+                  "x1": 409.337,
+                  "y1": 187.639
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "新鴻基地產（銷售及租賃）代理有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 4,
+              "page_width": 595.32,
+              "page_height": 841.92,
+              "regions": [
+                {
+                  "x0": 267.53,
+                  "y0": 424.909,
+                  "x1": 501.397,
+                  "y1": 437.869
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "新鴻基地產（銷售及租賃）代理有限公司"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=hkex",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "承租方",
+        "expected": "present",
+        "value": {
+          "type": "text",
+          "text": "金至尊珠寶（香港）有限公司"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.32,
+              "page_height": 841.92,
+              "regions": [
+                {
+                  "x0": 175.46,
+                  "y0": 212.719,
+                  "x1": 344.251,
+                  "y1": 225.679
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "金至尊珠寶（香港）有限公司"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 5,
+              "page_width": 595.32,
+              "page_height": 841.92,
+              "regions": [
+                {
+                  "x0": 267.53,
+                  "y0": 108.319,
+                  "x1": 431.306,
+                  "y1": 121.279
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "金至尊珠寶（香港）有限公司"
+          }
+        ],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=hkex",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "租金总额",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=hkex",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "起租日期",
+        "expected": "present",
+        "value": {
+          "type": "date",
+          "iso": "2024-12-03",
+          "precision": "day"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.32,
+              "page_height": 841.92,
+              "regions": [
+                {
+                  "x0": 128.66,
+                  "y0": 394.189,
+                  "x1": 229.37,
+                  "y1": 407.369
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2024 年 12 月 3 日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.32,
+              "page_height": 841.92,
+              "regions": [
+                {
+                  "x0": 124.82,
+                  "y0": 669.759,
+                  "x1": 225.53,
+                  "y1": 682.939
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2024 年 12 月 3 日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.32,
+              "page_height": 841.92,
+              "regions": [
+                {
+                  "x0": 175.46,
+                  "y0": 288.709,
+                  "x1": 276.17,
+                  "y1": 301.889
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2024 年 12 月 3 日"
+          }
+        ],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.32,
+              "page_height": 841.92,
+              "regions": [
+                {
+                  "x0": 143.54,
+                  "y0": 375.229,
+                  "x1": 250.37,
+                  "y1": 388.409
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2024 年 11 月 21 日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.32,
+              "page_height": 841.92,
+              "regions": [
+                {
+                  "x0": 139.1,
+                  "y0": 650.679,
+                  "x1": 252.53,
+                  "y1": 663.859
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2024 年 11 月 21 日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.32,
+              "page_height": 841.92,
+              "regions": [
+                {
+                  "x0": 175.46,
+                  "y0": 136.759,
+                  "x1": 282.17,
+                  "y1": 149.939
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2024 年 11 月 21 日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 5,
+              "page_width": 595.32,
+              "page_height": 841.92,
+              "regions": [
+                {
+                  "x0": 348.67,
+                  "y0": 58.619,
+                  "x1": 454.87,
+                  "y1": 71.799
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2024 年 11 月 21 日"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 5,
+              "page_width": 595.32,
+              "page_height": 841.92,
+              "regions": [
+                {
+                  "x0": 95.544,
+                  "y0": 290.389,
+                  "x1": 205.58,
+                  "y1": 303.569
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "2024 年 11 月 21 日"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=hkex",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "押金比例",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=hkex",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "租期",
+        "expected": "present",
+        "value": {
+          "type": "number",
+          "value": "36",
+          "unit": "月"
+        },
+        "mentions": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.32,
+              "page_height": 841.92,
+              "regions": [
+                {
+                  "x0": 498.58,
+                  "y0": 394.189,
+                  "x1": 524.604,
+                  "y1": 407.149
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "三年"
+          },
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 1,
+              "page_width": 595.32,
+              "page_height": 841.92,
+              "regions": [
+                {
+                  "x0": 498.684,
+                  "y0": 669.759,
+                  "x1": 524.707,
+                  "y1": 682.719
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "三年"
+          }
+        ],
+        "distractors": [
+          {
+            "locator": {
+              "format": "pdf",
+              "page_number": 2,
+              "page_width": 595.32,
+              "page_height": 841.92,
+              "regions": [
+                {
+                  "x0": 175.46,
+                  "y0": 573.729,
+                  "x1": 214.34,
+                  "y1": 586.689
+                }
+              ]
+            },
+            "char_start": null,
+            "char_end": null,
+            "surface_text": "一個月"
+          }
+        ],
+        "derivation": null,
+        "tags": [
+          "source=hkex",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "租金支付周期",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=hkex",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "转租允许",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=hkex",
+          "blind_domain=real_lease_blind"
+        ]
+      }
+    ]
+  },
+  {
+    "doc_sha256": "e7ad6638ae3f685726223068dda236788fd41d9c3b122e16693219891810d0e2",
+    "format": "xlsx",
+    "source": "pointer",
+    "url": "https://www.jiangmen.gov.cn/public/land_supply_2026.xlsx",
+    "license_note": "public_disclosure_pointer_only",
+    "generator": null,
+    "keyset_name": "lease_agreement_v1",
+    "keyset_version": "1",
+    "records": [
+      {
+        "key": "租赁合同编号",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=gov",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "出租方",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=gov",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "承租方",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=gov",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "租金总额",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=gov",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "起租日期",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=gov",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "押金比例",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=gov",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "租期",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=gov",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "租金支付周期",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=gov",
+          "blind_domain=real_lease_blind"
+        ]
+      },
+      {
+        "key": "转租允许",
+        "expected": "absent",
+        "value": null,
+        "mentions": [],
+        "distractors": [],
+        "derivation": null,
+        "tags": [
+          "source=gov",
+          "blind_domain=real_lease_blind"
+        ]
+      }
+    ]
+  }
+]
